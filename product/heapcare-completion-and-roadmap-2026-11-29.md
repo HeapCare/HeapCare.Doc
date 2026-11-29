@@ -476,3 +476,16 @@ These are exact-head automated test results, not manual hospital-user or product
 - [IPD module contract](https://github.com/HeapCare/HeapCare.Api/blob/main/docs/modules/inpatient/README.md)
 
 This report is a planning and source-review baseline dated 2026-11-29. Update the scores only when scope, acceptance evidence or delivered capability changes; do not increase them solely because a PR merged.
+
+## Delivery update — 2026-11-29 (M2/M3)
+
+**Merged:**
+- M2 independent membership role-assignment lifecycle and assignment-aware authorization/control-plane migration.
+- M3 secure tenant invitation API, EF migration `20261129173901_AddTenantInvitations`, role/scope snapshots, one-time hashed secrets, verified-email + OIDC subject acceptance, resend/revoke/expire lifecycle, rate limiting and append-only audit.
+- Local real-Keycloak acceptance against API `main`, including multi-role invitations with separate Hospital/Department scopes, single-use redemption, browser PKCE and six-role accessibility baseline.
+
+**Web administration:** Tenant invitation management is implemented in HeapCare.Web PR #119. It has passed unit tests, production build, browser E2E, Firefox/WebKit accessibility checks and Docker smoke verification; merge remains pending.
+
+**Still not complete:** production invitation email delivery/outbox and retry/bounce handling; remaining provider account recovery/session-revocation lifecycle; platform onboarding/user-directory polish; FacilitySite/branch/clinic decisions; IPD clinical permission/workflow approval; production identity-provider and deployment readiness. IPD permissions remain non-assignable and fail-closed.
+
+M3 should be reported as **partially delivered**, not 100% complete, until production delivery and provider lifecycle controls are implemented and verified.
