@@ -1,6 +1,6 @@
 # User-Management Redesign — Execution Plan
 
-**Status:** Active implementation — M0 compatibility baseline documented, M1 complete, M2 consumer migration underway; M3–M6 remain pending.  
+**Status:** M0 baseline documented, M1 complete, M2 complete; M3 provider administration and tenant invitations are now in implementation; M4–M6 remain pending.  
 **Owner:** HeapCare Product & Engineering.  
 **Primary repositories:** HeapCare.Api, HeapCare.Web, HeapCare.Local and HeapCare.Doc.  
 **Architecture decision:** [ADR-020 — User Identity, Tenant Membership and Scoped Role Assignments](../architecture/decisions/ADR-020-user-identity-membership-and-scoped-role-assignments.md).  
@@ -16,6 +16,7 @@
 - **API identity lifecycle and invitations:** [HeapCare.Api #160](https://github.com/HeapCare/HeapCare.Api/issues/160)
 - **Web administration workflows:** [HeapCare.Web #110](https://github.com/HeapCare/HeapCare.Web/issues/110)
 - **Local real-Keycloak and migration acceptance:** [HeapCare.Local #51](https://github.com/HeapCare/HeapCare.Local/issues/51)
+- **M3 invitation/provider contract:** [Tenant Invitation and Provider Lifecycle Implementation Plan](tenant-invitation-and-provider-lifecycle-implementation-plan.md)
 - **FacilitySite dependency:** [HeapCare.Doc #198](https://github.com/HeapCare/HeapCare.Doc/issues/198)
 - **Portfolio overview:** documented low-priority requirement in ADR-020; intentionally not an implementation issue in the current critical path.
 
@@ -79,7 +80,7 @@ This is a local-first engineering initiative. Do not select/configure production
 
 ### M2 — Multiple scoped role assignments
 
-**Status: In progress — M2 storage, request snapshot, evaluator and all 12 approved operational-consumer/control-plane service migrations are merged. Twelve of thirteen operational consumers are migrated; InpatientService remains deliberately fail-closed because all IPD permissions are non-assignable and hospital role/workflow approval is pending. TenantRoleAdministrationService (#172) and TenantMembershipAdministrationService (#173) now use assignment-aware resource and delegation checks. Explicit APIs for multiple independent role assignments and their lifecycle, permission/scope parity and Local real-Keycloak acceptance still block coordinated authorization cutover.**
+**Status: Complete for the approved M2 scope.** Additive assignment persistence/backfill, immutable request context, same-assignment permission/scope evaluation, all approved operational and control-plane migrations, independent multiple-role lifecycle APIs, membership administration UI, append-only before/after assignment history, and merged Local real-Keycloak acceptance are complete. InpatientService remains deliberately fail-closed: all IPD permissions remain non-assignable and ungranted until hospital workflow and role policy are approved.
 
 **Increment 1 — storage and compatibility:** [HeapCare.Api PR #162](https://github.com/HeapCare/HeapCare.Api/pull/162), merged as `e91bd75a352a41793ff16b39d38c5da692611097`.
 
@@ -189,22 +190,27 @@ PR #163 merged as `441889771a6fcf479a68b48e7974c64dee6d0023` after exact-head AP
 - Preserves self-change protection, last tenant-wide HospitalAdmin safeguards, actor attribution, role-assignment history and compatibility dual-write.
 - Exact-head validation after rebasing on #172 passed Release build/model drift, 23/23 unit, 288/288 PostgreSQL integration, Docker and migration rehearsal.
 
-**Remaining lifecycle API work:** these two increments migrate the existing legacy single-role administration endpoints. They do not expose independent add/remove/revoke/expire operations for multiple simultaneous assignments on one membership. Implement those explicit contracts and user workflows before M2 cutover.
+**Lifecycle API completion:** [HeapCare.Api PR #175](https://github.com/HeapCare/HeapCare.Api/pull/175), merged as `73e96da5903919381abfbcaffae4d544f47723cd`, adds separate list/create/scope-update/revoke/expire operations for independent assignments. It preserves compatibility columns while preventing legacy single-role updates from overwriting independent assignments.
 
-**Consumer migration plan:** [assignment-aware consumer migration plan](assignment-aware-consumer-migration-plan.md) records 13 operational service consumers plus 2 membership/role control-plane services, current route permission mapping (including Department/Ward/Room/Bed descendants), permission-specific list-query/resource-check requirements, migration order and negative/positive test matrix. A scan of all 119 production C# source files remains the source-backed inventory baseline. Facility, patient/MRN, staff, appointment/queue, OPD, Billing and Audit migrations are merged (12 of 13 operational consumers). Both TenantRoleAdministrationService (#172) and TenantMembershipAdministrationService (#173) are migrated to assignment-aware authorization; independent multi-assignment lifecycle endpoints remain to be built. IPD remains explicitly fail-closed pending approval. Operation-level before/after parity, non-HTTP path verification and coordinated Local real-Keycloak acceptance remain open.
+**Consumer migration and end-to-end evidence:** [assignment-aware consumer migration plan](assignment-aware-consumer-migration-plan.md) records 13 operational service consumers plus the membership/role control plane and the route permission matrix. Twelve operational consumers are migrated; InpatientService intentionally remains fail-closed behind non-assignable IPD grants. The merged Local full-stack acceptance verifies a real Keycloak principal holding multiple roles in one Tenant, same-assignment scope checks, sibling-department denial, compatibility updates, revocation/expiry, and the merged before/after audit history.
 
-**Still outstanding in M2:**
+**Remaining policy-gated boundary (not an M2 implementation defect):**
 
-- Add explicit multiple-assignment lifecycle APIs and contracts: add another role assignment to an existing membership, update its own scope, revoke/expire one assignment without disabling the membership, list assignments with their separate permissions/scopes, validate complete delegated grants on one assignment, and record actor/reason before/after audit. The existing role and membership control-plane services now use assignment-aware authorization, but still expose compatibility single-role membership CRUD.
-- Keep InpatientService fail-closed until the approved IPD role/workflow policy exists; all six IPD permissions remain non-assignable and ungranted.
-- Migrate any newly discovered non-HTTP scope-dependent readers/writers to the evaluator and complete the before/after authorization parity matrix.
-- Add/complete assignment-management contracts and lifecycle controls: assignment revocation/expiry, delegation validation, last-admin safeguards and append-only before/after audit.
-- Add cross-tenant, sibling-hospital, sibling-department, permission/scope-borrowing, membership-disablement and role-revocation regression coverage.
-- Complete Local real-Keycloak acceptance and Web organization user-directory / assignment-management workflows.
+- Keep InpatientService fail-closed until hospital representatives approve the six IPD permissions, role responsibilities, admission/transfer/cancellation/discharge workflow and patient/bed visibility rules. No IPD permission is assignable or granted.
+- Continue the non-HTTP reference scan and operation-level parity review as new services are introduced; any newly discovered reader/writer must use the shared same-assignment evaluator before it is exposed.
+- Do not add TenantAdmin, FacilitySite scope, production identity-provider settings, patient-sharing semantics or legacy membership-column deletion without the corresponding decision and separate migration.
 
 TenantAdmin remains gated on an approved permission/delegation matrix. No new clinical/IPD permissions, patient-visibility changes, FacilitySite scopes or legacy-column removal are part of these increments.
 
-**Exit:** no privilege expansion in backfill; assignment-aware authorization proves each permission against its own assignment scope; all services and management workflows are migrated and tested; exact-head API, Docker, PostgreSQL and Local acceptance are green.
+**Final M2 merge and verification evidence — 2026-11-29:**
+
+- **Independent role-assignment APIs:** [HeapCare.Api PR #175](https://github.com/HeapCare/HeapCare.Api/pull/175), merged as `73e96da5903919381abfbcaffae4d544f47723cd`. Exact-head validation passed Release build, EF model-drift, PostgreSQL integration (289), Docker and PostgreSQL migration rehearsal.
+- **Membership assignment UI:** [HeapCare.Web PR #118](https://github.com/HeapCare/HeapCare.Web/pull/118), merged as `efcaf75025e86a2f951d600acee99586d4a081fb`. Exact-head validation passed 156 unit tests, TypeScript/Vite production build, Chromium E2E, Docker smoke and Firefox/WebKit accessibility checks.
+- **Real Keycloak multiple-role acceptance:** [HeapCare.Local PR #53](https://github.com/HeapCare/HeapCare.Local/pull/53), merged as `7e2e01aef0dfcc4413ba80b4509748d93cee8cf9`. Full-stack run [#46233171701](https://github.com/HeapCare/HeapCare.Local/actions/runs/46233171701) passed against the merged API/Web `main` branches.
+- **Append-only before/after assignment history:** [HeapCare.Api PR #176](https://github.com/HeapCare/HeapCare.Api/pull/176), merged as `f847f0b91d4738251439bada2ebe75e9f372d0d0`. Added tenant-scoped JSONB snapshots, immutable audit persistence and a scope-protected paginated history API. Exact-head Release build, PostgreSQL tests, EF drift, Docker and migration rehearsal passed.
+- **Real Keycloak audit-history acceptance:** [HeapCare.Local PR #54](https://github.com/HeapCare/HeapCare.Local/pull/54), merged as `d69c876e3ec8373c8df0a8e67488ee444d52247f`. Full-stack run [#46234842372](https://github.com/HeapCare/HeapCare.Local/actions/runs/46234842372) passed, validating the actual Created → ScopesUpdated → Revoked snapshots, scopes, actor and reasons through the merged API.
+
+**Exit:** M2 implementation and merged acceptance are complete. API PRs #175/#176, Web PR #118 and Local PRs #53/#54 are merged; exact-head API Release build/integration/model-drift/Docker/migration checks and Local real-Keycloak/PostgreSQL/PKCE/accessibility acceptance passed.
 
 ### M3 — Identity-provider lifecycle and invitations
 
@@ -305,3 +311,30 @@ A designated HeapCare owner/operator may later need an informational, read-only 
 ## Progress reporting
 
 Update this plan and HeapCare.Doc roadmap when each milestone changes state. Report implemented code, merged PRs, exact CI/Local evidence, remaining blockers and any decisions requiring hospital/product input. A passing build alone is not milestone completion.
+
+## Implementation status update — 2026-11-29 (M2/M3 delivery)
+
+### Verified complete
+
+- **M2 independent role assignment lifecycle:** API persistence, assignment-aware authorization snapshots, same-assignment permission/scope evaluation, operational service migration, control-plane delegation, and independent list/create/scope-update/revoke/expire APIs are merged. Legacy membership Role/Scopes remain compatibility adapters; new assignment history is append-only.
+- **M3 invitation API and persistence:** HeapCare.Api PR #178 is merged. The EF migration `20261129173901_AddTenantInvitations` was generated from the live model. API Release build, EF model-drift check, PostgreSQL integration/unit suite (291 tests), Docker Integration Verification, and fresh/populated PostgreSQL migration rehearsal passed.
+- **M3 real identity acceptance:** HeapCare.Local PR #56 is merged. Full nine-service Compose acceptance passed against HeapCare.Api `main`, including real Keycloak-issued identities, verified-email matching, single-use redemption, multiple independently scoped role assignments, same-assignment scope isolation, Chromium PKCE browser acceptance, Firefox/WebKit accessibility baseline, and PostgreSQL backup/restore.
+- **M3 Web administration experience:** HeapCare.Web PR #119 adds invitation creation/list/resend/revoke/expire in the tenant membership workspace, including independent per-role scopes and explicit “delivery not configured” messaging. Unit tests, TypeScript production build, Chromium E2E, Firefox/WebKit accessibility checks, and Docker smoke checks passed on the PR head. Merge remains a release dependency for exposing the workspace change on Web main.
+
+### Security and delivery boundaries retained
+
+- Invitation routing email is not an identity key. Acceptance binds to the validated OIDC issuer + subject and exactly one verified email claim that matches the invitation.
+- The invitation secret is 256-bit high entropy, stored only as a SHA-256 hash, one-time, and rotated on resend. Secret disclosure is opt-in and Development-only; it is disabled by default.
+- No email is sent today: the API reports delivery as `NotConfigured` unless the local Development hand-off is explicitly enabled. SMTP/email provider integration is still open.
+- Invitation lifecycle history and membership role-assignment history are append-only; invitation acceptance and requested role assignment creation commit in the same audited transaction.
+- IPD permission definitions remain non-assignable and ungranted. No patient visibility expansion, TenantAdmin grant, FacilitySite schema change, production provider configuration, or deployment change is included.
+
+### Remaining M3/M4 work
+
+1. Configure and security-review a production invitation delivery provider (templates, retry/outbox, bounce/invalid-address handling, privacy-safe telemetry and rate limits).
+2. Complete provider account lifecycle operations that are still outside the current local provider-administration adapter, including approved recovery/session-revocation workflows and failure/retry behavior.
+3. Merge Web PR #119 and verify its deployment-independent runtime against the merged API contract.
+4. Add invitation access-review/reporting UX and administrative audit-history views.
+5. Continue the M4 platform onboarding and tenant user-directory experience; do not equate tenant, hospital, branch or clinic records.
+
+**Exit:** M3 is partially delivered, not fully closed, until delivery-provider operations and the outstanding provider identity lifecycle/recovery controls are implemented and verified. M4 remains in progress after the Web invitation panel is merged.
