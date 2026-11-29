@@ -109,13 +109,19 @@ Exact-head evidence:
 
 PR #163 remains draft and unmerged pending all three exact-head checks.
 
-**Increment 3 — assignment-aware evaluator and list scope projection:** [HeapCare.Api PR #164](https://github.com/HeapCare/HeapCare.Api/pull/164), rebased onto main; current exact head `a4f4c191a41b97822da7c606a5578c16a1f1249c`.
+**Increment 3 — assignment-aware evaluator and list scope projection:** [HeapCare.Api PR #164](https://github.com/HeapCare/HeapCare.Api/pull/164), merged as `1dff943ce82b11be43997208310965176cea26f4`.
 
 - Adds Tenant/Hospital/Department resource checks that require the permission and matching scope on the same assignment, preserving current legacy scope inheritance for the compatibility period.
 - Adds `GetAuthorizedScopes(permissionCodes)` for list-query filters. Scopes contribute only from assignments that grant every requested permission; permissions cannot be borrowed across assignments.
 - [API CI #46180242306](https://github.com/HeapCare/HeapCare.Api/actions/runs/46180242306): Release restore/build and EF model-drift guard passed; 22/22 unit tests and 278/278 PostgreSQL integration tests passed.
 - PR #164 remains draft. The separate Docker Integration Verification workflow did not trigger because the dependent PR targets a feature branch, not `main`; run it after the branch chain is retargeted to main.
 - The evaluator is not wired into existing API services or route policies.
+
+**Increment 4 — Facility hierarchy consumer migration:** [HeapCare.Api PR #165](https://github.com/HeapCare/HeapCare.Api/pull/165), branch `feature/m2-facility-assignment-authorization`, current exact head `e8a076e655ee88c0ac4e655644d0c7ea036bd843`.
+- Migrates Hospital, Department, Ward, Room and Bed reads/mutations to permission-specific assignment scope checks and query projections.
+- Department-scoped assignments remain limited to their exact Department for descendant resources; the parent Hospital identifier does not widen that assignment to sibling Departments.
+- Adds a PostgreSQL integration test using a broad legacy HospitalAdmin membership plus separate FacilityViewer and FacilityManager assignments to prove the new service boundary prevents permission/scope borrowing.
+- Exact-head API CI, Docker Integration Verification and PostgreSQL Migration Rehearsal are running; an earlier build failure from missing `HeapCare.Application.Tenancy` imports was diagnosed and fixed on the branch. Do not merge until the latest exact-head gates pass.
 
 **Consumer migration plan:** [assignment-aware consumer migration plan](assignment-aware-consumer-migration-plan.md) records 13 operational service consumers plus 2 membership/role control-plane services, current route permission mapping (including Department/Ward/Room/Bed descendants), permission-specific list-query/resource-check requirements, migration order and negative/positive test matrix. A scan of all 119 production C# source files is complete for current scope-context consumers; operation-level owner/query/audit mapping and non-HTTP path verification remain open. Consumer migration has not started; no existing authorization path has been switched.
 
