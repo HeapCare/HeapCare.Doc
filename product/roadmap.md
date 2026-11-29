@@ -41,7 +41,7 @@ HeapCare.Database establishes PostgreSQL/EF migration ownership, deployment/rele
 
 ## Phase 3 — Database, identity and security
 
-**Status: Core foundation, OIDC/tenant RBAC and persisted system/custom roles are implemented; global identity M1 is complete; multi-role M2 is in progress. The assignment-aware evaluator and Facility, patient/MRN, staff, appointment/queue, OPD, Billing and Audit consumer migrations are merged (12/13 operational services). InpatientService remains intentionally fail-closed because all six IPD permissions are non-assignable and ungranted pending issue #200. TenantRoleAdministrationService is in draft PR #172; TenantMembershipAdministrationService still needs multi-assignment lifecycle APIs. Permission/scope parity and integrated real-Keycloak acceptance remain release gates.
+**Status: Core foundation, OIDC/tenant RBAC and persisted system/custom roles are implemented; global identity M1 is complete; multi-role M2 is in progress. The assignment-aware evaluator and Facility, patient/MRN, staff, appointment/queue, OPD, Billing and Audit consumer migrations are merged (12/13 operational services). InpatientService remains intentionally fail-closed because all six IPD permissions are non-assignable and ungranted pending issue #200. TenantRoleAdministrationService is in draft PR #172; TenantMembershipAdministrationService still needs multi-assignment lifecycle APIs. Permission/scope parity and integrated real-Keycloak acceptance remain release gates.**
 
 ### Implemented foundation
 
