@@ -71,9 +71,9 @@ The route matrix is the canonical source for route permission identifiers. Where
 - Identified **2 additional control-plane consumers**: `TenantMembershipAdministrationService` and `TenantRoleAdministrationService`. Their scope and delegated-permission rules require a separate assignment-management treatment; do not mechanically convert them to clinical resource checks.
 - Cross-cutting request path: `TenantContextMiddleware`, `TenantMembershipReader`, `IOrganizationScopeContext` / `OrganizationScopeContext`, `ITenantPermissionContext` / `TenantPermissionContext`, and Application/Infrastructure dependency-injection registration.
 - Confirmed that the 13 operational services still consume the legacy single-role scope context. Some use direct `CanAccess/CanManage...` checks; others project `IsTenantWide`, `HospitalIds`, or `DepartmentIds` into SQL filters. Every such list projection must be replaced by permission-specific assignment scopes before cutover.
-- The route/permission matrix covers the primary modules, but Facility descendant endpoints and any newly added routes still need explicit route-to-service mapping. Background jobs, exports and event handlers remain a separate verification gate before coordinated cutover.
+- The route/permission matrix now also maps Department, Ward, Room and Bed descendants to facility.read/write/delete. Any newly introduced route must be added as it is discovered. Background jobs, exports and event handlers remain a separate verification gate before coordinated cutover.
 
-**Scan outcome:** the concrete API context-consumer inventory is complete for current `src/` C# files; operation-level mapping and non-HTTP path verification are still in progress. No authorization behavior has been changed by this scan.
+**Scan outcome:** the concrete API context-consumer inventory is complete for current `src/` C# files, and current endpoint route policies (including Facility descendants) are mapped. Operation-level owner lookup, query-filter and audit outcome mapping plus non-HTTP path verification are still in progress. No authorization behavior has been changed by this scan.
 
 ## 5. Migration sequence
 
