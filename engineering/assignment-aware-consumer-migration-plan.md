@@ -3,7 +3,7 @@
 **Status:** Execution plan — consumer migration not started.  
 **Owner:** HeapCare Product & Engineering.  
 **Dependencies:** ADR-020 (proposed), [assignment-aware authorization contract](assignment-aware-authorization-contract.md), [user-management compatibility inventory](user-management-compatibility-inventory.md), [current operation/permission route matrix](operation-permission-route-matrix.md), HeapCare.Api #159.  
-**Current implementation:** HeapCare.Api draft PRs #162 (assignment persistence), #163 (request snapshot), and #164 (assignment-aware evaluator).
+**Current implementation:** PR #162 (assignment persistence/backfill) and PR #163 (immutable request snapshot) are merged. PR #164 (assignment-aware evaluator) is in exact-head validation; no service consumer has been switched.
 
 ## 1. Goal and non-negotiable rule
 
@@ -19,9 +19,9 @@ The first cutover must preserve the current five system roles' effective permiss
 
 ## 2. New primitives available in the draft chain
 
-- **PR #162 — persistence/backfill:** one active assignment per existing membership, exact role/scope copy, legacy columns retained, compatibility dual-write. Validated on exact head with API, Docker and PostgreSQL migration workflows.
-- **PR #163 — request snapshot:** loads active, currently effective assignments and their own role permissions/scopes; immutable request-scoped context. Validated on exact head with 16 unit and 278 PostgreSQL integration tests plus migration rehearsal. Docker integration is deferred until the dependency branch is retargeted to main.
-- **PR #164 — evaluator:** provides same-assignment resource checks and permission-specific scope projection. Draft; validate exact head before accepting it. The evaluator is not wired into existing services.
+- **PR #162 — persistence/backfill (merged as `e91bd75a352a41793ff16b39d38c5da692611097`):** one active assignment per existing membership, exact role/scope copy, legacy columns retained, compatibility dual-write. Exact-head API CI (12 unit + 277 integration), Docker Integration Verification and PostgreSQL migration rehearsal all passed.
+- **PR #163 — request snapshot (merged as `441889771a6fcf479a68b48e7974c64dee6d0023`):** loads active, currently effective assignments and their own role permissions/scopes into an immutable request-scoped context. Rebased main-head `b1931b85965dc01296a85e491ef390377c077b39` passed API CI (16 unit + 278 integration), Docker Integration Verification and PostgreSQL migration rehearsal.
+- **PR #164 — evaluator:** provides same-assignment resource checks and permission-specific scope projection. Rebased to main; a read-only collection immutability test was added. Exact-head API CI and Docker Integration Verification are running on `a4f4c191a41b97822da7c606a5578c16a1f1249c`. The evaluator is not wired into existing services.
 
 The evaluator's query-list API is intended for one operation at a time:
 - `GetAuthorizedScopes("patient.read")` returns scopes only from assignments that each grant `patient.read`.
@@ -49,13 +49,41 @@ The route matrix is the canonical source for route permission identifiers. Where
 | `PatientIdentifierService` | `patient.identifier.read/assign`, `patient.identifier.policy.read/manage` | MRN policy and identifier read/assign operations remain hospital-scoped; separate policy codes must not inherit one another's scope. |
 | `PatientDuplicateDetectionService` | `patient.duplicate.review` | Candidate discovery and review require this permission and the same assignment's Hospital scope for the candidate registration. |
 
-## 4. Migration sequence
+## 4. Source-backed M2-A compatibility scan
+
+**Scan date:** 2026-11-29. **Repository head:** HeapCare.Api main after PR #162 and #163.
+
+- Scanned all **119 non-migration C# source files** under `src/` for `IOrganizationScopeContext`, `ITenantPermissionContext`, context member access, and related scope/permission use.
+- Identified **13 operational service consumers**:
+  1. `AppointmentQueueService`
+  2. `AppointmentSchedulingService`
+  3. `AuditEventQueryService`
+  4. `BillingService`
+  5. `OpdEncounterService`
+  6. `DepartmentFacilityService`
+  7. `FacilityService`
+  8. `HospitalFacilityService`
+  9. `InpatientService`
+  10. `PatientDuplicateDetectionService`
+  11. `PatientIdentifierService`
+  12. `PatientService`
+  13. `StaffManagementService`
+- Identified **2 additional control-plane consumers**: `TenantMembershipAdministrationService` and `TenantRoleAdministrationService`. Their scope and delegated-permission rules require a separate assignment-management treatment; do not mechanically convert them to clinical resource checks.
+- Cross-cutting request path: `TenantContextMiddleware`, `TenantMembershipReader`, `IOrganizationScopeContext` / `OrganizationScopeContext`, `ITenantPermissionContext` / `TenantPermissionContext`, and Application/Infrastructure dependency-injection registration.
+- Confirmed that the 13 operational services still consume the legacy single-role scope context. Some use direct `CanAccess/CanManage...` checks; others project `IsTenantWide`, `HospitalIds`, or `DepartmentIds` into SQL filters. Every such list projection must be replaced by permission-specific assignment scopes before cutover.
+- The route/permission matrix covers the primary modules, but Facility descendant endpoints and any newly added routes still need explicit route-to-service mapping. Background jobs, exports and event handlers remain a separate verification gate before coordinated cutover.
+
+**Scan outcome:** the concrete API context-consumer inventory is complete for current `src/` C# files; operation-level mapping and non-HTTP path verification are still in progress. No authorization behavior has been changed by this scan.
+
+## 5. Migration sequence
 
 ### M2-A — Complete the compatibility scan
 
-- Search all API projects for `IOrganizationScopeContext`, `CanAccessHospital`, `CanManageHospital`, `CanAccessDepartment`, `CanManageDepartment`, `IsTenantWide`, `HospitalIds`, `DepartmentIds`, direct `Scopes` and current permission context use.
+- [x] Scan all 119 current API production C# source files and record 13 operational service consumers plus 2 control-plane consumers.
+- [x] Record the middleware, membership reader, context interfaces/implementations and DI registrations.
+- [ ] Finish route-to-service mapping for Facility descendants and any unmapped endpoints.
 - Search every endpoint policy string against the route matrix; record routes without a canonical permission.
-- Inspect jobs, exports, background operations and event handlers that may bypass HTTP middleware.
+- [ ] Inspect jobs, exports, background operations and event handlers that may bypass HTTP middleware.
 - Record operation permission, resource owner lookup, scope level, list-query filter and audit outcome for every call site.
 - No service should be treated as complete from a class-level inspection alone; every scope-dependent call site must be tracked.
 
