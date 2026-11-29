@@ -23,7 +23,40 @@ Source: HeapCare.Api/src/HeapCare.Api/Endpoints/FacilityEndpoints.cs
 | PUT | /api/v1/hospitals/{id} | UpdateHospital | FacilityWrite | facility.write |
 | DELETE | /api/v1/hospitals/{id} | DeleteHospital | FacilityDelete | facility.delete |
 
-Facility descendants (departments, wards, rooms and beds) have their own endpoint contracts and use service-level ownership/scope checks; inventory every descendant mutation/read when migrating those service boundaries.
+### Department, ward, room and bed administration
+
+Sources:
+- HeapCare.Api/src/HeapCare.Api/Endpoints/DepartmentEndpoints.cs
+- HeapCare.Api/src/HeapCare.Api/Endpoints/WardEndpoints.cs
+- HeapCare.Api/src/HeapCare.Api/Endpoints/RoomEndpoints.cs
+- HeapCare.Api/src/HeapCare.Api/Endpoints/BedEndpoints.cs
+
+All descendants use the canonical facility permission family. The parent identifiers in the route must be resolved through the full hierarchy before applying the assignment scope.
+
+| HTTP | Route | Endpoint | Policy | Canonical permission |
+|---|---|---|---|---|
+| GET | /api/v1/hospitals/{hospitalId}/departments | ListDepartments | FacilityRead | facility.read |
+| GET | /api/v1/hospitals/{hospitalId}/departments/{id} | GetDepartment | FacilityRead | facility.read |
+| POST | /api/v1/hospitals/{hospitalId}/departments | CreateDepartment | FacilityWrite | facility.write |
+| PUT | /api/v1/hospitals/{hospitalId}/departments/{id} | UpdateDepartment | FacilityWrite | facility.write |
+| DELETE | /api/v1/hospitals/{hospitalId}/departments/{id} | DeleteDepartment | FacilityDelete | facility.delete |
+| GET | /api/v1/departments/{departmentId}/wards | ListWards | FacilityRead | facility.read |
+| GET | /api/v1/departments/{departmentId}/wards/{id} | GetWard | FacilityRead | facility.read |
+| POST | /api/v1/departments/{departmentId}/wards | CreateWard | FacilityWrite | facility.write |
+| PUT | /api/v1/departments/{departmentId}/wards/{id} | UpdateWard | FacilityWrite | facility.write |
+| DELETE | /api/v1/departments/{departmentId}/wards/{id} | DeleteWard | FacilityDelete | facility.delete |
+| GET | /api/v1/wards/{wardId}/rooms | ListRooms | FacilityRead | facility.read |
+| GET | /api/v1/wards/{wardId}/rooms/{id} | GetRoom | FacilityRead | facility.read |
+| POST | /api/v1/wards/{wardId}/rooms | CreateRoom | FacilityWrite | facility.write |
+| PUT | /api/v1/wards/{wardId}/rooms/{id} | UpdateRoom | FacilityWrite | facility.write |
+| DELETE | /api/v1/wards/{wardId}/rooms/{id} | DeleteRoom | FacilityDelete | facility.delete |
+| GET | /api/v1/rooms/{roomId}/beds | ListBeds | FacilityRead | facility.read |
+| GET | /api/v1/rooms/{roomId}/beds/{id} | GetBed | FacilityRead | facility.read |
+| POST | /api/v1/rooms/{roomId}/beds | CreateBed | FacilityWrite | facility.write |
+| PUT | /api/v1/rooms/{roomId}/beds/{id} | UpdateBed | FacilityWrite | facility.write |
+| DELETE | /api/v1/rooms/{roomId}/beds/{id} | DeleteBed | FacilityDelete | facility.delete |
+
+These methods are implemented as partial members of `FacilityService` in `DepartmentFacilityService`, `WardFacilityService`, `RoomFacilityService` and `BedFacilityService` source files. List operations use scoped SQL query helpers; the authorization migration must apply the permission-specific scope projection before pagination. Mutation operations must resolve the parent chain (Hospital → Department → Ward → Room → Bed) and check the exact endpoint permission on the same assignment that owns the covering scope.
 
 ## 3. Patient registration, search and duplicate review
 
@@ -201,4 +234,4 @@ The tenant membership/role group has additional service-layer delegation and ten
 
 ## 14. Source inventory and limitations
 
-The routes above were checked against endpoint source files on HeapCare.Api main on 2026-11-28. They describe the current route-level policy metadata. They are not a substitute for the service-level authorization/ownership checks mapped in the [compatibility inventory](user-management-compatibility-inventory.md). Facility descendant endpoints and any newly introduced routes must be added to this matrix as they are discovered or implemented.
+The routes above were checked against endpoint source files on HeapCare.Api main on 2026-11-28. They describe the current route-level policy metadata. They are not a substitute for the service-level authorization/ownership checks mapped in the [compatibility inventory](user-management-compatibility-inventory.md). The Department/Ward/Room/Bed descendant routes are now included above. Any newly introduced route must be added to this matrix as it is discovered or implemented.
