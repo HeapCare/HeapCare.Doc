@@ -16,6 +16,7 @@
 - **API identity lifecycle and invitations:** [HeapCare.Api #160](https://github.com/HeapCare/HeapCare.Api/issues/160)
 - **Web administration workflows:** [HeapCare.Web #110](https://github.com/HeapCare/HeapCare.Web/issues/110)
 - **Local real-Keycloak and migration acceptance:** [HeapCare.Local #51](https://github.com/HeapCare/HeapCare.Local/issues/51)
+- **M3 invitation/provider contract:** [Tenant Invitation and Provider Lifecycle Implementation Plan](tenant-invitation-and-provider-lifecycle-implementation-plan.md)
 - **FacilitySite dependency:** [HeapCare.Doc #198](https://github.com/HeapCare/HeapCare.Doc/issues/198)
 - **Portfolio overview:** documented low-priority requirement in ADR-020; intentionally not an implementation issue in the current critical path.
 
