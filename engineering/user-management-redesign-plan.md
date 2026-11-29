@@ -79,7 +79,7 @@ This is a local-first engineering initiative. Do not select/configure production
 
 ### M2 — Multiple scoped role assignments
 
-**Status: In progress — M2 storage, request snapshot and evaluator are merged; facility, patient/MRN, staff and appointment/queue consumer migrations are merged in API PRs #165–#168. Nine of thirteen operational consumers are migrated. OPD is the next consumer; Billing, Audit and IPD remain. The two control-plane migrations, parity checks and Local real-Keycloak acceptance still block coordinated authorization cutover.**
+**Status: In progress — M2 storage, request snapshot and evaluator are merged; facility, patient/MRN, staff, appointment/queue, OPD, Billing and Audit consumer migrations are merged in API PRs #165–#171. Twelve of thirteen operational consumers are migrated. IPD remains deliberately fail-closed because all IPD permissions are non-assignable and hospital role/workflow approval is pending. The two control-plane migrations, parity checks and Local real-Keycloak acceptance still block coordinated authorization cutover.**
 
 **Increment 1 — storage and compatibility:** [HeapCare.Api PR #162](https://github.com/HeapCare/HeapCare.Api/pull/162), merged as `e91bd75a352a41793ff16b39d38c5da692611097`.
 
@@ -152,13 +152,39 @@ PR #163 merged as `441889771a6fcf479a68b48e7974c64dee6d0023` after exact-head AP
 - Exact-head validation on `ecc4ac31db2a1d5de07a3c0bc5a33141693a6f1c` passed Release build, EF model-drift, 23/23 unit tests, 282/282 PostgreSQL integration tests, Docker Integration Verification and PostgreSQL Migration Rehearsal.
 
 
-**Consumer migration plan:** [assignment-aware consumer migration plan](assignment-aware-consumer-migration-plan.md) records 13 operational service consumers plus 2 membership/role control-plane services, current route permission mapping (including Department/Ward/Room/Bed descendants), permission-specific list-query/resource-check requirements, migration order and negative/positive test matrix. A scan of all 119 production C# source files is complete for current scope-context consumers; operation-level owner/query/audit mapping and non-HTTP path verification remain open. Facility, patient/MRN, staff and appointment/queue migrations are merged (9 of 13 operational service consumers). OPD is next; Billing, Audit and IPD remain. Both control-plane consumers remain on the legacy path.
+**Increment 8 — OPD encounter consumer migration:** [HeapCare.Api PR #169](https://github.com/HeapCare/HeapCare.Api/pull/169), merged as `7e06bf919f926755f97149d79b56e78fc8543e74`.
+
+- Migrates OpdEncounterService to separate `encounter.read`, `encounter.manage`, `encounter.sign` and `encounter.amend` permission checks, paired with the same assignment's Department/Hospital scope.
+- Preserves validated issuer/subject actor attribution, signed-note immutability and append-only, attributed amendments.
+- A split-Hospital PostgreSQL regression checks allowed Hospital A clinical flow and denies create/read/update/sign/amend/close/cancel at Hospital B when the legacy membership is broader.
+- Exact-head validation on `ca26c7ef791dc52664a0cdd7a179e106bb90028d` passed Release build, EF model-drift, 23/23 unit tests, 283/283 PostgreSQL integration tests, Docker verification and PostgreSQL migration rehearsal.
+
+**Increment 9 — Billing consumer migration:** [HeapCare.Api PR #170](https://github.com/HeapCare/HeapCare.Api/pull/170), merged as `3452b60abdaf134730eed4cdbf1a70b8ffda2802`.
+
+- Migrates catalogue create/update, invoice create/read, payment recording/history, receipts and daily reports to canonical billing permissions with same-assignment scope checks.
+- Preserves the verified catalogue list mapping to `invoice.read`; no new catalogue-read permission was inferred.
+- Retains invoice advisory locking, payment sequence/concurrency, audit transaction and financial lifecycle behavior.
+- Exact-head validation on `cd73ebface5098bce70319f3b51a61a84d7b4165` passed Release build/EF model-drift, 23/23 unit, 284/284 PostgreSQL integration, Docker and PostgreSQL migration rehearsal.
+
+**Increment 10 — Audit query and export consumer migration:** [HeapCare.Api PR #171](https://github.com/HeapCare/HeapCare.Api/pull/171), merged as `f0c83506532b8a567b311b17f602ed4ac58b4771`.
+
+- Migrates audit list and CSV export to require `audit.read` and Tenant scope on the same active assignment. Hospital/Department assignments cannot borrow the legacy tenant-wide membership scope.
+- Keeps validated TenantId filtering before pagination/export and leaves audit schema, append-only behavior, route policies and CSV format unchanged.
+- A PostgreSQL regression proves Hospital-scoped assignments are denied while Tenant-scoped assignment access sees only the current tenant's events.
+- Exact-head validation on `d3d57639bfb4a8add9ee2ee6d436f36011367e08` passed Release build/EF model-drift, 23/23 unit, 285/285 PostgreSQL integration, Docker and migration rehearsal. The first fixture attempt correctly tripped the tenant persistence guard; the test now seeds each tenant's audit event through its own validated DbContext.
+
+**IPD compatibility boundary:** `InpatientService` remains intentionally fail-closed under the existing route and permission gates. All six IPD permission definitions remain non-assignable and no system role receives them. Do not add an IPD grant or migrate its service boundary in a way that enables access until issue #200 and the approved admission-to-discharge role/workflow matrix are resolved.
+
+**Control-plane increment 11 — TenantRoleAdministrationService:** [HeapCare.Api PR #172](https://github.com/HeapCare/HeapCare.Api/pull/172), draft / validation pending. It moves tenant role-definition reads/changes and delegated-permission checks to same-assignment Tenant-scope evaluation. It adds tests for both legacy Tenant-scope borrowing and permission-combination across separate Tenant-scoped assignments. It does not yet add multiple-assignment membership lifecycle API operations.
+
+**Consumer migration plan:** [assignment-aware consumer migration plan](assignment-aware-consumer-migration-plan.md) records 13 operational service consumers plus 2 membership/role control-plane services, current route permission mapping (including Department/Ward/Room/Bed descendants), permission-specific list-query/resource-check requirements, migration order and negative/positive test matrix. A scan of all 119 production C# source files remains the source-backed inventory baseline. Facility, patient/MRN, staff, appointment/queue, OPD, Billing and Audit migrations are merged (12 of 13 operational consumers). IPD remains explicitly fail-closed pending approval. TenantRoleAdministrationService is in draft PR #172; TenantMembershipAdministrationService and multi-assignment lifecycle endpoints remain on the legacy path. Operation-level parity, non-HTTP path verification and coordinated Local real-Keycloak acceptance remain open.
 
 **Still outstanding in M2:**
 
-- Migrate OpdEncounterService using separate encounter.read, encounter.manage, encounter.sign and encounter.amend checks, preserving validated clinical actor attribution and signed-record/amendment invariants.
-- Migrate all scope-dependent API readers/writers and services in the compatibility inventory to the assignment-aware evaluator as a coordinated authorization change.
-- Add explicit assignment-management contracts and API operations; assignment revocation/expiry; delegation validation; last-admin safeguards; append-only before/after audit.
+- Complete the membership/role control-plane migration. PR #172 migrates TenantRoleAdministrationService to require membership.manage plus Tenant scope on the same assignment, and each delegated permission must share that assignment. TenantMembershipAdministrationService still needs explicit APIs for multiple independent role assignments, scope add/remove, revoke/expiry and lifecycle synchronization.
+- Keep InpatientService fail-closed until the approved IPD role/workflow policy exists; all six IPD permissions remain non-assignable and ungranted.
+- Migrate any newly discovered non-HTTP scope-dependent readers/writers to the evaluator and complete the before/after authorization parity matrix.
+- Add/complete assignment-management contracts and lifecycle controls: assignment revocation/expiry, delegation validation, last-admin safeguards and append-only before/after audit.
 - Add cross-tenant, sibling-hospital, sibling-department, permission/scope-borrowing, membership-disablement and role-revocation regression coverage.
 - Complete Local real-Keycloak acceptance and Web organization user-directory / assignment-management workflows.
 
