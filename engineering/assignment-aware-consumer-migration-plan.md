@@ -1,9 +1,9 @@
 # M2 Assignment-Aware API Consumer Migration Plan
 
-**Status:** Execution plan — consumer migration not started.  
+**Status:** Execution in progress — facility consumer migration merged; patient/duplicate/MRN consumer migration is under exact-head validation; remaining services and coordinated cutover are pending.  
 **Owner:** HeapCare Product & Engineering.  
 **Dependencies:** ADR-020 (proposed), [assignment-aware authorization contract](assignment-aware-authorization-contract.md), [user-management compatibility inventory](user-management-compatibility-inventory.md), [current operation/permission route matrix](operation-permission-route-matrix.md), HeapCare.Api #159.  
-**Current implementation:** PR #162 (assignment persistence/backfill) and PR #163 (immutable request snapshot) are merged. PR #164 (assignment-aware evaluator) is in exact-head validation; no service consumer has been switched.
+**Current implementation:** API PRs #162 (assignment persistence/backfill), #163 (immutable request snapshot) and #164 (same-assignment evaluator) are merged. Facility services migrated in PR #165 (merge commit `061d55419f7c74267ae09fa5b3615cb1a6cf5d41`). Patient, duplicate-review and MRN services are migrated in draft PR #166; exact-head validation is pending. Other operational services remain on legacy authorization.
 
 ## 1. Goal and non-negotiable rule
 
@@ -21,13 +21,20 @@ The first cutover must preserve the current five system roles' effective permiss
 
 - **PR #162 — persistence/backfill (merged as `e91bd75a352a41793ff16b39d38c5da692611097`):** one active assignment per existing membership, exact role/scope copy, legacy columns retained, compatibility dual-write. Exact-head API CI (12 unit + 277 integration), Docker Integration Verification and PostgreSQL migration rehearsal all passed.
 - **PR #163 — request snapshot (merged as `441889771a6fcf479a68b48e7974c64dee6d0023`):** loads active, currently effective assignments and their own role permissions/scopes into an immutable request-scoped context. Rebased main-head `b1931b85965dc01296a85e491ef390377c077b39` passed API CI (16 unit + 278 integration), Docker Integration Verification and PostgreSQL migration rehearsal.
-- **PR #164 — evaluator:** provides same-assignment resource checks and permission-specific scope projection. Rebased to main; a read-only collection immutability test was added. Exact-head API CI and Docker Integration Verification are running on `a4f4c191a41b97822da7c606a5578c16a1f1249c`. The evaluator is not wired into existing services.
+- **PR #164 — evaluator (merged):** provides same-assignment Tenant/Hospital/Department resource checks and permission-specific scope projection. Merged to main as `1dff943ce82b11be43997208310965176cea26f4`. Exact-head API CI passed 22/22 unit and 278/278 PostgreSQL integration tests; Docker Integration Verification passed. The evaluator is now used by facility PR #165 and is used in patient/MRN PR #166.
 
 The evaluator's query-list API is intended for one operation at a time:
 - `GetAuthorizedScopes("patient.read")` returns scopes only from assignments that each grant `patient.read`.
 - `GetAuthorizedScopes("patient.read", "patient.identity.read")` includes scopes only from assignments that grant both permissions together.
 - Do not cache that result across different permission codes or operation types.
 - Resource checks use permission-specific `CanAccess...` / `CanManage...` methods, not a broad union of membership scopes.
+
+### Consumer migration progress — 2026-11-29
+
+- **Merged — FacilityService, HospitalFacilityService and DepartmentFacilityService:** API PR [#165](https://github.com/HeapCare/HeapCare.Api/pull/165) migrated Hospital, Department, Ward, Room and Bed operations to assignment-aware operation-specific permission/scope checks. Exact-head API build/test, Docker Integration Verification and PostgreSQL Migration Rehearsal passed.
+- **Under validation — PatientService, PatientIdentifierService and PatientDuplicateDetectionService:** API PR [#166](https://github.com/HeapCare/HeapCare.Api/pull/166) pairs patient, duplicate-review and MRN operations with their own assignment scopes. Its regression test splits HospitalAdmin at Hospital A and FacilityViewer at Hospital B while leaving the legacy membership scopes broad, then verifies no scope borrowing. Merge remains blocked until exact-head API, Docker and migration checks pass.
+- **Not yet migrated:** StaffManagementService, AppointmentSchedulingService, AppointmentQueueService, OpdEncounterService, BillingService, AuditEventQueryService and InpatientService. The two control-plane consumers, TenantMembershipAdministrationService and TenantRoleAdministrationService, need a separate assignment lifecycle/delegation migration.
+- **Coordinated cutover remains pending:** current routes still use legacy membership permission claims as a coarse gate, and the non-migrated consumers continue to use legacy membership scopes. Do not switch runtime authority until every consumer, before/after permission-scope parity test, and Local real-Keycloak acceptance gate is complete.
 
 ## 3. Required service-by-service migration
 
@@ -71,9 +78,9 @@ The route matrix is the canonical source for route permission identifiers. Where
 - Identified **2 additional control-plane consumers**: `TenantMembershipAdministrationService` and `TenantRoleAdministrationService`. Their scope and delegated-permission rules require a separate assignment-management treatment; do not mechanically convert them to clinical resource checks.
 - Cross-cutting request path: `TenantContextMiddleware`, `TenantMembershipReader`, `IOrganizationScopeContext` / `OrganizationScopeContext`, `ITenantPermissionContext` / `TenantPermissionContext`, and Application/Infrastructure dependency-injection registration.
 - Confirmed that the 13 operational services still consume the legacy single-role scope context. Some use direct `CanAccess/CanManage...` checks; others project `IsTenantWide`, `HospitalIds`, or `DepartmentIds` into SQL filters. Every such list projection must be replaced by permission-specific assignment scopes before cutover.
-- The route/permission matrix now also maps Department, Ward, Room and Bed descendants to facility.read/write/delete. Any newly introduced route must be added as it is discovered. Background jobs, exports and event handlers remain a separate verification gate before coordinated cutover.
+- The route/permission matrix maps Department, Ward, Room and Bed descendants to facility.read/write/delete. API PR #165 has migrated those service operations to those permission-specific assignment scopes. Any newly introduced route must be added as it is discovered. Background jobs, exports and event handlers remain a separate verification gate before coordinated cutover.
 
-**Scan outcome:** the concrete API context-consumer inventory is complete for current `src/` C# files, and current endpoint route policies (including Facility descendants) are mapped. Operation-level owner lookup, query-filter and audit outcome mapping plus non-HTTP path verification are still in progress. No authorization behavior has been changed by this scan.
+**Scan outcome:** the concrete API context-consumer inventory is complete for current `src/` C# files, and current endpoint route policies (including Facility descendants) are mapped. The inventory scan remains the 2026-11-29 baseline; follow-up source review confirms the facility trio is migrated on main and the patient/MRN trio is in PR #166. Operation-level owner lookup, query-filter and audit outcome mapping plus non-HTTP path verification are still in progress.
 
 ## 5. Migration sequence
 
@@ -81,7 +88,7 @@ The route matrix is the canonical source for route permission identifiers. Where
 
 - [x] Scan all 119 current API production C# source files and record 13 operational service consumers plus 2 control-plane consumers.
 - [x] Record the middleware, membership reader, context interfaces/implementations and DI registrations.
-- [ ] Finish route-to-service mapping for Facility descendants and any unmapped endpoints.
+- [x] Map Facility descendants (Department, Ward, Room and Bed) to canonical read/write/delete permissions in the route matrix.
 - Search every endpoint policy string against the route matrix; record routes without a canonical permission.
 - [ ] Inspect jobs, exports, background operations and event handlers that may bypass HTTP middleware.
 - Record operation permission, resource owner lookup, scope level, list-query filter and audit outcome for every call site.
@@ -99,8 +106,8 @@ The route matrix is the canonical source for route permission identifiers. Where
 
 ### M2-C — Migrate consumers in dependency order
 
-1. Facilities and resource ownership helpers (establish canonical Tenant/Hospital/Department lookup behavior).
-2. Patient search/detail/registration, duplicate review and MRN (privacy-sensitive boundaries; complete negative cross-hospital tests).
+1. **Completed — facilities:** API PR #165 migrated Hospital, Department, Ward, Room and Bed services; same-assignment scope-borrowing and sibling-Department denials are covered.
+2. **In progress — patient and identifiers:** API PR #166 migrates patient registration/search/detail, duplicate review and MRN/identifier operations; finish exact-head API, Docker and migration gates before merge.
 3. Staff profiles and staff assignments.
 4. Availability, appointment booking/read/mutation, queue and OPD encounter workflows.
 5. Billing invoices, payments, catalogues and reports.
