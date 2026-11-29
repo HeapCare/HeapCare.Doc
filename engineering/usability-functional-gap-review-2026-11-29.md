@@ -10,7 +10,7 @@ HeapCare has a solid foundation for tenant isolation, scoped authorization, audi
 
 A patient journey currently spans patient search/registration, appointment booking, queue handling, clinical encounter and billing. Selected-patient state is held in the Web application's React state and is cleared when tenant/hospital context changes; there is no persistent longitudinal Patient Chart Hub. Some operational tables deliberately show tokens or opaque IDs rather than patient identity, while the Clinical workspace verifies patient identity after opening an encounter.
 
-The requested improvements are valid, but a number of them require new API contracts, authorization decisions and domain models. They must not be treated as only a CSS or component redesign.
+The requested improvements are valid, but a number of them require new API contracts, authorization decisions and domain models. One appointment finding needs correction: booking is already available under Appointments alongside schedule management; the remaining usability issue is discoverability and the navigation handoff from Reception. The larger gaps must not be treated as only a CSS or component redesign.
 
 ## 2. Findings by area
 
@@ -60,14 +60,14 @@ The requested improvements are valid, but a number of them require new API contr
 ### 2.3 Appointments
 
 **Confirmed gaps**
-- Reception renders the booking workspace. The primary Appointments navigation opens Appointment Management, which publishes provider availability and lists/reschedules/cancels bookings; it does not provide the initial-booking flow.
+- The Appointments navigation already renders both the initial-booking workspace and Appointment Management (schedule publishing, listing, rescheduling and cancellation). Reception is the patient search/selection workspace. The selected Patient is held in shared App state and remains available when navigating to Appointments, unless the tenant/hospital context or patient search is reset. The user still has to navigate from Reception to Appointments; there is no booking action directly on each Reception search result.
 - The booking session selector renders session times only. AvailabilitySessionDto exposes ProviderStaffId but not provider display name/designation.
 - The appointment list route requires DepartmentId and a single local date. It supports a status filter and pagination, but not patient ID/name/MRN, provider or date-range search.
 - Appointment list rows show truncated patient and provider IDs rather than readable display names.
 - In the booking workspace, the receptionist must select an existing patient, department and date, then explicitly find availability, select a session/slot and confirm booking.
 
 **Backlog**
-1. Create one coherent Appointments experience for booking, schedules, availability and booking management. Keep quick-book actions from Reception and Patient Chart.
+1. Keep booking and schedule management together under the existing Appointments navigation. Reduce the Reception-to-Appointments handoff with a clearly labelled “Book appointment” action after patient selection that navigates to the existing booking panel while preserving the selected patient. Add Patient Chart quick-book actions when the chart exists.
 2. Include provider display name and designation with session time, both when booking and rescheduling.
 3. Extend appointment search with patient, MRN, provider, date range and status while preserving tenant/hospital/department scope and permission checks.
 4. Provide inline prerequisite guidance: no eligible provider assignment, no schedule, no available slots, patient not selected or department not selected. Link the message to the appropriate setup action.
