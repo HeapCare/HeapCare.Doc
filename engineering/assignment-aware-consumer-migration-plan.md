@@ -1,9 +1,9 @@
 # M2 Assignment-Aware API Consumer Migration Plan
 
-**Status:** Execution in progress — facility, patient/duplicate/MRN and staff consumer migrations merged (7/13 operational consumers); appointment scheduling and queue are next; remaining services and coordinated cutover are pending.  
+**Status:** Execution in progress — facility, patient/duplicate/MRN, staff and appointment/queue consumer migrations merged (9/13 operational consumers); OPD is next; four operational services plus control-plane migrations and coordinated cutover remain.  
 **Owner:** HeapCare Product & Engineering.  
 **Dependencies:** ADR-020 (proposed), [assignment-aware authorization contract](assignment-aware-authorization-contract.md), [user-management compatibility inventory](user-management-compatibility-inventory.md), [current operation/permission route matrix](operation-permission-route-matrix.md), HeapCare.Api #159.  
-**Current implementation:** API PRs #162 (assignment persistence/backfill), #163 (immutable request snapshot), #164 (same-assignment evaluator), #165 (facility services), #166 (patient/duplicate/MRN services) and #167 (staff services) are merged. Patient migration merge commit: `755e7ba866b434676d2d043970c4405aa40f72d7`; staff migration merge commit: `09ca88440550c5f82e1bb3cbeaa5fb509383efec`. Other operational services remain on legacy authorization.
+**Current implementation:** API PRs #162 (assignment persistence/backfill), #163 (immutable request snapshot), #164 (same-assignment evaluator), #165 (facility services), #166 (patient/duplicate/MRN services), #167 (staff services) and #168 (appointment/queue services) are merged. Appointment/queue merge commit: `566668bace752d2721cb428738999813947f404f`. Nine of thirteen operational services are migrated; OPD, Billing, Audit and IPD remain on legacy authorization. The two membership/role control-plane services also remain pending.
 
 ## 1. Goal and non-negotiable rule
 
@@ -31,10 +31,13 @@ The evaluator's query-list API is intended for one operation at a time:
 
 ### Consumer migration progress — 2026-11-29
 
-- **Merged — FacilityService, HospitalFacilityService and DepartmentFacilityService:** API PR [#165](https://github.com/HeapCare/HeapCare.Api/pull/165) migrated Hospital, Department, Ward, Room and Bed operations to assignment-aware operation-specific permission/scope checks. Exact-head API build/test, Docker Integration Verification and PostgreSQL Migration Rehearsal passed.
-- **Merged — PatientService, PatientIdentifierService and PatientDuplicateDetectionService:** API PR [#166](https://github.com/HeapCare/HeapCare.Api/pull/166), merge commit `755e7ba866b434676d2d043970c4405aa40f72d7`, pairs patient, duplicate-review and MRN operations with their own assignment scopes. Its PostgreSQL regression splits HospitalAdmin at Hospital A and FacilityViewer at Hospital B while leaving legacy membership scopes broad, and verifies there is no scope borrowing. Exact-head Release build/EF model-drift passed, 23/23 unit tests and 280/280 PostgreSQL integration tests passed, and Docker plus PostgreSQL migration rehearsal passed.
-- **Not yet migrated:** AppointmentSchedulingService and AppointmentQueueService (next), OpdEncounterService, BillingService, AuditEventQueryService and InpatientService. The two control-plane consumers, TenantMembershipAdministrationService and TenantRoleAdministrationService, need a separate assignment lifecycle/delegation migration.
-- **Coordinated cutover remains pending:** current routes still use legacy membership permission claims as a coarse gate, and the non-migrated consumers continue to use legacy membership scopes. Do not switch runtime authority until every consumer, before/after permission-scope parity test, and Local real-Keycloak acceptance gate is complete.
+- **Merged — facility hierarchy:** API PR [#165](https://github.com/HeapCare/HeapCare.Api/pull/165) migrated Hospital, Department, Ward, Room and Bed operations to assignment-aware operation-specific permission/scope checks. Exact-head API build/test, Docker Integration Verification and PostgreSQL Migration Rehearsal passed.
+- **Merged — patient, duplicate review and MRN:** API PR [#166](https://github.com/HeapCare/HeapCare.Api/pull/166) merged as `755e7ba866b434676d2d043970c4405aa40f72d7`. Exact-head Release build/EF model-drift, 23/23 unit, 280/280 PostgreSQL integration, Docker and migration rehearsal passed.
+- **Merged — staff profiles and assignments:** API PR [#167](https://github.com/HeapCare/HeapCare.Api/pull/167) merged as `09ca88440550c5f82e1bb3cbeaa5fb509383efec`. Exact-head Release build/EF model-drift, 23/23 unit, 281/281 PostgreSQL integration, Docker and migration rehearsal passed. Profile-wide mutations remain denied when any linked assignment is outside the actor's management scopes.
+- **Merged — appointment scheduling and queue:** API PR [#168](https://github.com/HeapCare/HeapCare.Api/pull/168) merged as `566668bace752d2721cb428738999813947f404f`. Availability, appointment and queue operations now use their own canonical permission and same-assignment Hospital/Department scopes. Exact-head Release build/EF model-drift, 23/23 unit, 282/282 PostgreSQL integration, Docker and migration rehearsal passed.
+- **Next — OPD:** migrate OpdEncounterService with separate `encounter.read`, `encounter.manage`, `encounter.sign` and `encounter.amend` checks. Preserve issuer/subject actor attribution, signed-note immutability and amendment-only append behavior.
+- **Still pending after OPD:** BillingService, AuditEventQueryService and InpatientService (the latter remains fail-closed with no grants). TenantMembershipAdministrationService and TenantRoleAdministrationService require a separate assignment lifecycle/delegation migration.
+- **Coordinated cutover remains pending:** legacy route permission claims and legacy membership scopes remain in the runtime path for non-migrated consumers. Do not switch runtime authority until every operational and control-plane consumer, before/after permission-scope parity test, audit/delegation safeguards and Local real-Keycloak acceptance pass.
 
 ## 3. Required service-by-service migration
 
@@ -80,7 +83,7 @@ The route matrix is the canonical source for route permission identifiers. Where
 - Confirmed that the 13 operational services still consume the legacy single-role scope context. Some use direct `CanAccess/CanManage...` checks; others project `IsTenantWide`, `HospitalIds`, or `DepartmentIds` into SQL filters. Every such list projection must be replaced by permission-specific assignment scopes before cutover.
 - The route/permission matrix maps Department, Ward, Room and Bed descendants to facility.read/write/delete. API PR #165 has migrated those service operations to those permission-specific assignment scopes. Any newly introduced route must be added as it is discovered. Background jobs, exports and event handlers remain a separate verification gate before coordinated cutover.
 
-**Scan outcome:** the concrete API context-consumer inventory remains the 2026-11-29 baseline. Follow-up source review confirms the Facility, patient/MRN and staff consumers (7/13 operational services) are migrated on main. Appointment scheduling, queue, OPD, billing, audit and IPD are the six remaining operational consumers. Operation-level owner lookup, query-filter and audit outcome mapping plus non-HTTP path verification are still in progress.
+**Scan outcome:** the concrete API context-consumer inventory remains the 2026-11-29 baseline. Follow-up source review confirms the Facility, patient/MRN, staff and appointment/queue consumers (9/13 operational services) are migrated on main. OPD, Billing, Audit and IPD are the four remaining operational consumers. Operation-level owner lookup, query-filter and audit outcome mapping plus non-HTTP path verification are still in progress.
 
 ## 5. Migration sequence
 
@@ -109,11 +112,11 @@ The route matrix is the canonical source for route permission identifiers. Where
 1. **Completed — facilities:** API PR #165 migrated Hospital, Department, Ward, Room and Bed services; same-assignment scope-borrowing and sibling-Department denials are covered.
 2. **Completed — patient and identifiers:** API PR #166 migrated patient registration/search/detail, duplicate review and MRN/identifier operations; exact-head Release build/EF model-drift, 23 unit tests, 280 PostgreSQL integration tests, Docker and migration rehearsal passed.
 3. **Completed — staff profiles and assignments:** API PR #167 migrated StaffManagementService. Exact-head Release build/EF model-drift passed; 23/23 unit tests, 281/281 PostgreSQL integration tests, Docker verification and migration rehearsal passed.
-4. **Next — appointment and queue operations:** migrate AppointmentSchedulingService and AppointmentQueueService with separate availability, appointment and queue permission checks, preserving registration, concurrency, lifecycle and audit behavior.
-5. OPD encounter workflows.
-5. Billing invoices, payments, catalogues and reports.
-6. Audit queries/exports.
-7. IPD read and operations only as a fail-closed compatibility migration. Do not grant IPD permissions.
+4. **Completed — appointment and queue:** API PR #168 migrated availability, appointment and queue operations to operation-specific same-assignment checks. Exact-head validation passed 23 unit and 282 PostgreSQL integration tests, Docker verification and migration rehearsal.
+5. **Next — OPD encounter workflows:** migrate read/manage/sign/amend permissions without broadening clinical actor privileges.
+6. Billing invoices, payments, catalogues and reports.
+7. Audit queries/exports.
+8. IPD read and operations only as a fail-closed compatibility migration. Do not grant IPD permissions.
 
 Each module PR must include positive and negative tests for its own permission codes, Tenant/Hospital/Department boundaries, same-user multi-role behavior and route-to-service permission consistency. No module PR may independently enable new role grants.
 
