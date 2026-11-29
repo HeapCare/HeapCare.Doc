@@ -79,7 +79,7 @@ This is a local-first engineering initiative. Do not select/configure production
 
 ### M2 — Multiple scoped role assignments
 
-**Status: In progress — M2 storage, request snapshot and evaluator are merged; the first operational consumers are being migrated incrementally. Facility hierarchy authorization is merged in API PR #165; patient, duplicate-review and MRN authorization is under review in API PR #166. The coordinated authorization cutover remains blocked until every consumer and parity gate is complete.**
+**Status: In progress — M2 storage, request snapshot and evaluator are merged; facility hierarchy and patient/duplicate/MRN consumer migrations are now merged in API PRs #165 and #166. The next operational slice is StaffManagementService. Remaining service and control-plane consumers, parity checks and Local real-Keycloak acceptance still block coordinated authorization cutover.**
 
 **Increment 1 — storage and compatibility:** [HeapCare.Api PR #162](https://github.com/HeapCare/HeapCare.Api/pull/162), merged as `e91bd75a352a41793ff16b39d38c5da692611097`.
 
@@ -124,19 +124,19 @@ PR #163 merged as `441889771a6fcf479a68b48e7974c64dee6d0023` after exact-head AP
 - PostgreSQL integration coverage proves a permission from one assignment cannot borrow the scope of another.
 - Exact-head validation on `3308073e2a4f15ef4fbd1b44bf8e87edf4b7aee5` passed API build/test, Docker Integration Verification and PostgreSQL Migration Rehearsal. The initial undefined test-variable compile failure was corrected before the green exact-head run.
 
-**Increment 5 — Patient, duplicate-review and MRN consumer migration:** [HeapCare.Api PR #166](https://github.com/HeapCare/HeapCare.Api/pull/166), draft on `feature/m2-patient-assignment-authorization`, head `74d5277fea0e57f66a6619c7ef4a3fbbc9519b6f`.
+**Increment 5 — Patient, duplicate-review and MRN consumer migration:** [HeapCare.Api PR #166](https://github.com/HeapCare/HeapCare.Api/pull/166), merged as `755e7ba866b434676d2d043970c4405aa40f72d7`.
 
 - Migrates PatientService, PatientIdentifierService and PatientDuplicateDetectionService to permission-specific assignment scopes.
 - Hospital-wide patient access remains Tenant/Hospital scoped; Department-only assignments can use only the exact Department patient read endpoints.
 - MRN policy read/manage, identifier read/assign and MRN lookup each check their own canonical permission and matching Hospital scope.
 - Adds a PostgreSQL regression where the legacy HospitalAdmin membership has two Hospital scopes but role assignments split HospitalAdmin at Hospital A and FacilityViewer at Hospital B. The test verifies no scope borrowing for patient registration/search/detail, duplicate review, MRN policy, MRN assignment, identifier read and MRN lookup.
-- Exact-head API build/test, Docker and migration checks are running; merge is blocked until every check passes.
+- Exact-head validation on `74d5277fea0e57f66a6619c7ef4a3fbbc9519b6f` passed Release build/EF model-drift, 23/23 unit tests, 280/280 PostgreSQL integration tests, Docker Integration Verification and PostgreSQL Migration Rehearsal (idempotent script, populated upgrade and fresh install).
 
-**Consumer migration plan:** [assignment-aware consumer migration plan](assignment-aware-consumer-migration-plan.md) records 13 operational service consumers plus 2 membership/role control-plane services, current route permission mapping (including Department/Ward/Room/Bed descendants), permission-specific list-query/resource-check requirements, migration order and negative/positive test matrix. A scan of all 119 production C# source files is complete for current scope-context consumers; operation-level owner/query/audit mapping and non-HTTP path verification remain open. Facility and patient/MRN consumer migrations have started; the other operational consumers and both control-plane consumers remain on the legacy path.
+**Consumer migration plan:** [assignment-aware consumer migration plan](assignment-aware-consumer-migration-plan.md) records 13 operational service consumers plus 2 membership/role control-plane services, current route permission mapping (including Department/Ward/Room/Bed descendants), permission-specific list-query/resource-check requirements, migration order and negative/positive test matrix. A scan of all 119 production C# source files is complete for current scope-context consumers; operation-level owner/query/audit mapping and non-HTTP path verification remain open. Facility and patient/MRN consumer migrations are merged; StaffManagementService is the next migration target. The other operational consumers and both control-plane consumers remain on the legacy path.
 
 **Still outstanding in M2:**
 
-- Complete and merge patient/MRN migration PR #166 after exact-head API, Docker and migration validation.
+- Migrate StaffManagementService to permission-specific same-assignment scope checks and add role/scope-borrowing tests.
 - Migrate all scope-dependent API readers/writers and services in the compatibility inventory to the assignment-aware evaluator as a coordinated authorization change.
 - Add explicit assignment-management contracts and API operations; assignment revocation/expiry; delegation validation; last-admin safeguards; append-only before/after audit.
 - Add cross-tenant, sibling-hospital, sibling-department, permission/scope-borrowing, membership-disablement and role-revocation regression coverage.
