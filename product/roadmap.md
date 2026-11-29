@@ -1342,3 +1342,12 @@ The following U0 usability increments have merged after the initial source-based
 Exact-head CI, unit, browser, Docker/CSP and Firefox/WebKit checks passed for the above increments. These are usability improvements, not completion of the larger Patient Chart, patient billing ledger, onboarding, multi-role lifecycle, IPD or manual accessibility work.
 
 The next user-facing priorities are the Patient Chart/longitudinal history, patient-wise Billing Ledger and printable invoice/receipt, hospital setup checklist, patient/provider/date-range appointment search, and clearer prerequisite guidance. The next security/platform priorities are independent assignment lifecycle APIs, M2 parity and Local real-Keycloak acceptance, then M3 invitations and M4 tenant user administration. Do not begin site-schema work before ADR-019 / issue #198 decisions are accepted.
+
+## Current delivery pulse — 2026-11-29
+
+- **M2 scoped role assignments:** merged and verified.
+- **M3 invitation API, migration and real-Keycloak acceptance:** merged and verified on API main / Local main.
+- **M3 invitation administration UI:** implemented in HeapCare.Web PR #119; exact-head unit, build, Chromium E2E, Firefox/WebKit accessibility and Docker smoke checks passed. PR is awaiting merge.
+- **Still open:** production email delivery provider and recovery/session lifecycle work; M4 platform onboarding and user-directory polish; approved IPD permission and operational acceptance; FacilitySite/branch/clinic operational decisions; production deployment and identity-provider configuration.
+
+Do not report M3 as fully closed until delivery/recovery controls are complete. Continue to keep IPD grants fail-closed until the clinical authorization and workflow approval gates are accepted.
