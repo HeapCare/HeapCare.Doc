@@ -1,10 +1,10 @@
 # HeapCare Delivery Roadmap
 
-**Status:** Working product-first delivery plan, updated 2026-11-28. Phase 5 includes a formal enterprise experience uplift, tracked separately from feature delivery. The 2026-11-25 local full-stack acceptance run is recorded in [Local stack acceptance](qa/local-stack-acceptance-2026-11-25.md). This is a milestone order, not a calendar promise. Exit criteria must pass before a phase is called complete.
+**Status:** Working product-first delivery plan, updated 2026-11-29. Phase 5 includes a formal enterprise experience uplift, tracked separately from feature delivery. The 2026-11-25 local full-stack acceptance run is recorded in [Local stack acceptance](qa/local-stack-acceptance-2026-11-25.md). This is a milestone order, not a calendar promise. Exit criteria must pass before a phase is called complete.
 
 HeapCare is a hospital and healthcare information/management platform. This roadmap contains only hospital-system capabilities. The [Product Blueprint v1](blueprint-v1.md) is the source for product scope and patient workflows.
 
-## Product execution decisions — 2026-11-28
+## Product execution decisions — 2026-11-29
 
 - **Local-first delivery:** finish local development, local full-stack integration and the prioritised web/product backlog before selecting production hosting, identity provider, region, paid services or production recovery architecture. Production deployment and provider-native backup/PITR remain future release gates; see [deferred production readiness](../operations/heapcare-production-cutover-inventory-2026-11-28.md) and HeapCare.Doc issue #197.
 - **Custom domain:** do not purchase or configure a custom domain during current feature development. Revisit domain/DNS/TLS together with the production deployment decision after the product and currently deprioritised backlog are complete.
@@ -12,11 +12,11 @@ HeapCare is a hospital and healthcare information/management platform. This road
 - **Accessibility acceptance:** manual sign-off is tracked in HeapCare.Doc issue #201. The agreed combinations are Windows 11 + Chrome + NVDA; Windows 11 + Firefox + NVDA; Windows 11 + Edge + JAWS; macOS + Safari + VoiceOver; macOS + Chrome + VoiceOver; and Ubuntu Linux + Firefox keyboard-only. Brave receives a separate Chromium-family smoke check. Target WCAG 2.2 Level AA. Automated browser checks are supporting regression evidence, not manual AT or conformance sign-off. Web PR #100 is merged and CI run #46100412610 passed the existing Chromium suite plus public accessibility smoke tests in Playwright Firefox and WebKit on Ubuntu; this adds engine-level regression coverage only and does not complete the OS/browser/screen-reader matrix.
 
 
-## User-management architecture redesign — started 2026-11-28
+## User-management architecture redesign — M2 implementation in progress (2026-11-29)
 
 The existing OIDC, tenant registry, memberships, persisted roles/permissions and organization-scope controls are retained as the security foundation. A proposed redesign is documented in [ADR-020](../architecture/decisions/ADR-020-user-identity-membership-and-scoped-role-assignments.md), with the implementation sequence in the [user-management redesign plan](../engineering/user-management-redesign-plan.md).
 
-The target introduces a global identity registry, tenant memberships independent of roles, multiple role assignments with scopes owned by each assignment, a dedicated TenantAdmin role, provider-neutral identity lifecycle/invitations and auditable lifecycle states. Runtime schema and authorization changes have **not** started in this documentation increment. M0 is active; M1-M6 are planned and gated on the compatibility inventory, permission decisions and migration design. Existing memberships must preserve exactly their current effective role and scopes.
+The target introduces a global identity registry, memberships independent of roles, multiple role assignments with scopes owned by each assignment, a dedicated TenantAdmin role, provider-neutral identity lifecycle/invitations and auditable lifecycle states. M0 compatibility baseline is documented and M1 global identity registry is complete. M2 has merged additive assignment persistence/backfill (API #162), immutable request snapshot (#163), same-assignment evaluator (#164) and the facility hierarchy consumer migration (#165). Patient, duplicate-review and MRN consumer migration is in draft PR #166 and under exact-head validation. The coordinated authorization cutover remains pending until all service and control-plane consumers, privilege-parity checks and Local real-Keycloak acceptance are complete. Existing memberships must preserve exactly their current effective permissions and scopes.
 
 A separately permissioned, read-only tenant/hospital portfolio overview for a designated platform owner is recorded as **low priority**. It must expose only approved organization metadata, never patient/clinical records or tenant write/impersonation access, and is excluded from the M0-M6 critical path.
 
@@ -41,7 +41,7 @@ HeapCare.Database establishes PostgreSQL/EF migration ownership, deployment/rele
 
 ## Phase 3 — Database, identity and security
 
-**Status: Foundation and identity-context milestones implemented and merged — persistence, OIDC/tenant RBAC, request audit, tenant registry/lifecycle, trusted membership provisioning, organization scopes and current-user tenant discovery are implemented. Audit and production operational hardening continue in parallel with Phase 5.**
+**Status: Core foundation, OIDC/tenant RBAC and persisted system/custom roles are implemented; global identity M1 is complete; multi-role M2 is in progress. The assignment-aware evaluator is implemented and the Facility services are migrated. Patient/MRN services are under migration; staff, scheduling, queue, OPD, billing, audit and IPD consumer migrations plus membership/role control-plane lifecycle work remain. Audit governance, production operational hardening and integrated real-Keycloak acceptance remain release gates.**
 
 ### Implemented foundation
 
@@ -1288,3 +1288,33 @@ This closes the automated authenticated browser acceptance for the role-manageme
 - Branch, site and clinic modeling remains pending product/hospital operational agreement in HeapCare.Doc #198. Do not create a FacilitySite schema or additional inherited scope until approved.
 - Native assistive-technology testing and qualified WCAG 2.2 AA review remain open in HeapCare.Doc #201. Chromium/Firefox/Playwright WebKit are not substitutes for NVDA, JAWS, VoiceOver or the native OS combinations in that issue.
 - Production identity, secret/key custody, provider-native PITR/DR and deployment decisions remain deferred under HeapCare.Doc #197. This execution remains local-first.
+
+## Phase and M2 execution checkpoint — 2026-11-29
+
+### M2 user-management and authorization redesign
+
+- **Merged API PR #164:** same-assignment permission/resource-scope evaluator and permission-specific list-scope projection. Merge commit `1dff943ce82b11be43997208310965176cea26f4`.
+- **Merged API PR #165:** Hospital, Department, Ward, Room and Bed consumer migration. Merge commit `061d55419f7c74267ae09fa5b3615cb1a6cf5d41`. Exact-head API build/test, Docker Integration Verification and PostgreSQL Migration Rehearsal passed.
+- **API PR #166 — draft / validation pending:** patient registration/search/detail, department patient visibility, duplicate candidate review and hospital-specific MRN/identifier operations now use assignment-owned scopes and their operation-specific canonical permissions. The PostgreSQL regression deliberately gives the legacy membership two Hospital scopes while splitting the new HospitalAdmin and FacilityViewer assignments across different Hospitals. The PostgreSQL migration rehearsal has passed; exact-head API build/test and Docker validation are still running at this checkpoint.
+- **Not yet migrated:** StaffManagementService, AppointmentSchedulingService, AppointmentQueueService, OpdEncounterService, BillingService, AuditEventQueryService and InpatientService; TenantMembershipAdministrationService and TenantRoleAdministrationService need a separate assignment lifecycle/delegation migration.
+- **Cutover is not complete:** legacy route permission claims and legacy membership scope remain in the runtime path for services not yet migrated. No global authorization switch, destructive legacy-column removal, TenantAdmin grant or new IPD permission grant is allowed until all service consumers, before/after parity checks and Local real-Keycloak acceptance pass.
+
+### Phase completion snapshot
+
+| Phase | Current estimate | Assessment |
+|---|---:|---|
+| Phase 1 — Backend foundation | 100% | API foundation and shared observability are implemented and merged |
+| Phase 2 — Developer platform | 100% | API client, database operations and caching foundations are implemented and merged; production-provider operations remain a later release gate |
+| Phase 3 — Database, identity and security | ~80% | OIDC, persisted RBAC, audit and global identity foundations are implemented; M2 and production/security acceptance remain |
+| Phase 4 — Core healthcare domain | ~65% | Outpatient foundations are substantially implemented; IPD ADT is partial and hospital-approved lifecycle policy, Web workflow and FacilitySite decisions remain |
+| Phase 5 — User experience | ~75% | Authenticated workspaces and automated browser journeys exist; native OS/screen-reader acceptance and qualified WCAG 2.2 AA review remain |
+
+These are qualitative milestone estimates, not measured code-completion percentages. Phase sizes are unequal, and the figures do not represent production readiness or hospital-pilot approval. Phases 1–2 are complete; Phases 3–5 remain in progress.
+
+### Active cross-phase gates
+
+- **Phase 3:** finish assignment-aware consumer/control-plane migrations, permission/scope parity, audit/delegation lifecycle, migration rehearsals and real-Keycloak acceptance. Production identity/infrastructure remains deferred under issue #197.
+- **Phase 4:** continue the approved IPD ADT foundation only within issue #200 boundaries. Admission/bed sequencing, mandatory fields/reasons, cancellation/discharge policy, bed reservation/readiness, six-role positive authorization and Web IPD workflow remain open. FacilitySite/branch/clinic modeling remains dependent on issue #198.
+- **Phase 5:** continue authenticated workspace regression. Manual Windows/macOS/Ubuntu testing with NVDA, JAWS and VoiceOver, contrast, 200%/400% reflow and qualified WCAG 2.2 AA sign-off remain open under issue #201.
+- **Deferred:** custom domain, production hosting/provider selection and mobile OTP remain deferred; do not add paid infrastructure, production secrets or mock OTP behavior during local-first feature development.
+

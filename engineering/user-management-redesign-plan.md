@@ -1,6 +1,6 @@
 # User-Management Redesign — Execution Plan
 
-**Status:** Active planning baseline; implementation begins with design and compatibility work.  
+**Status:** Active implementation — M0 compatibility baseline documented, M1 complete, M2 consumer migration underway; M3–M6 remain pending.  
 **Owner:** HeapCare Product & Engineering.  
 **Primary repositories:** HeapCare.Api, HeapCare.Web, HeapCare.Local and HeapCare.Doc.  
 **Architecture decision:** [ADR-020 — User Identity, Tenant Membership and Scoped Role Assignments](../architecture/decisions/ADR-020-user-identity-membership-and-scoped-role-assignments.md).  
@@ -46,10 +46,11 @@ This is a local-first engineering initiative. Do not select/configure production
 - [x] Inspect current Web feature areas for membership and platform administration.
 - [x] Record the initial source-backed compatibility inventory for the request-time authorization chain, persistence, endpoints and Web screens.
 - [x] Confirm no open PRs in Api, Web, Local or Doc at the start of this workstream.
-- [ ] Merge ADR-020 and this execution plan after review.
+- [x] Merge ADR-020 and the execution plan in HeapCare.Doc PR #229.
 - [x] Create linked implementation issues in the affected repositories.
-- [ ] Inventory every use of legacy membership Role and membership-level scopes.
+- [ ] Complete the exhaustive reader/writer reference scan for every legacy membership Role and membership-level scope use; continue updating it as code changes.
 - [x] Define the initial assignment-aware authorization invariant and privilege-preserving backfill contract in the M2 design document.
+- [x] Map current endpoint policies to canonical permission codes in the operation/permission route matrix.
 
 **Exit:** proposed target model, source-backed reader/writer inventory, route/permission matrix and migration/backfill invariants are documented. ADR-020 and M2 contract remain proposed pending product/security review. Keep the inventory current whenever new endpoints or services are added.
 
@@ -78,17 +79,72 @@ This is a local-first engineering initiative. Do not select/configure production
 
 ### M2 — Multiple scoped role assignments
 
-**Repositories:** HeapCare.Api; HeapCare.Local; documentation.
+**Status: In progress — M2 storage, request snapshot and evaluator are merged; the first operational consumers are being migrated incrementally. Facility hierarchy authorization is merged in API PR #165; patient, duplicate-review and MRN authorization is under review in API PR #166. The coordinated authorization cutover remains blocked until every consumer and parity gate is complete.**
 
-- Add MembershipRoleAssignment and assignment-owned scope rows.
-- Backfill exactly one assignment per existing membership with the existing role, active state and exact scopes.
-- Introduce TenantAdmin only after its permission catalogue and delegation rules are approved.
-- Centralize request-time effective-permission resolution; evaluate a permission and its scope together on the granting assignment.
-- Preserve custom-role permission revisions and current role assignment protections.
-- Extend last-admin protection and append-only before/after audit to assignment and scope changes.
-- Keep old membership routes as compatibility adapters until every consumer has migrated.
+**Increment 1 — storage and compatibility:** [HeapCare.Api PR #162](https://github.com/HeapCare/HeapCare.Api/pull/162), merged as `e91bd75a352a41793ff16b39d38c5da692611097`.
 
-**Exit:** no privilege expansion in backfill; positive and negative tests prove role/scope isolation; cross-tenant, cross-hospital and cross-department tests pass.
+- Adds tenant-owned MembershipRoleAssignment and assignment-owned Tenant/Hospital/Department scopes with restrictive composite relationships and lifecycle/effective-range/actor constraints.
+- Backfills exactly one Active assignment per existing membership, copying current role and exact scope rows; legacy columns/routes remain.
+- Dual-writes initial-admin provisioning and legacy membership create/update. Role change revokes the prior assignment and creates the new active assignment.
+- Membership deactivation remains independent from assignment revocation; inactive membership is still the deny gate.
+
+Exact-head evidence:
+- [API CI #46178720205](https://github.com/HeapCare/HeapCare.Api/actions/runs/46178720205): build + EF model-drift guard passed; 12/12 unit and 277/277 integration tests passed.
+- [Docker Integration Verification #46178720254](https://github.com/HeapCare/HeapCare.Api/actions/runs/46178720254): passed, including container/volume cleanup.
+- [PostgreSQL Migration Rehearsal #46178720245](https://github.com/HeapCare/HeapCare.Api/actions/runs/46178720245): idempotent script, populated upgrade and fresh installation passed.
+
+**Merged:** PR #162 as `e91bd75a352a41793ff16b39d38c5da692611097`. The exact-head API, Docker Integration Verification and PostgreSQL Migration Rehearsal checks listed above passed before merge. Storage/backfill only is complete; no request-time authorization consumer changed.
+
+**Increment 2 — assignment request snapshot:** [HeapCare.Api PR #163](https://github.com/HeapCare/HeapCare.Api/pull/163), branch `feature/m2-assignment-authorization-context`, rebased onto `main` at `b1931b85965dc01296a85e491ef390377c077b39`.
+
+- Loads only Active, currently effective assignments with an active TenantRole and validated permission catalogue grants.
+- Keeps assignment ID, role, exact scopes and permissions together in an immutable request-scoped context.
+- Populates the context from middleware alongside the current legacy context; no route, claim, endpoint or service has switched authorization.
+
+Exact-head evidence:
+- [API CI #46179687341](https://github.com/HeapCare/HeapCare.Api/actions/runs/46179687341): build + EF model-drift guard passed; 16/16 unit and 278/278 PostgreSQL integration tests passed.
+- [PostgreSQL Migration Rehearsal #46179687378](https://github.com/HeapCare/HeapCare.Api/actions/runs/46179687378): base build, PR build, idempotent script generation, populated upgrade and fresh installation passed.
+- The earlier feature-base validation passed API CI and PostgreSQL migration rehearsal, but Docker did not run because the PR targeted a feature branch.
+- After PR #162 merged, #163 was retargeted and rebased onto `main`; exact-head API CI, Docker Integration Verification and PostgreSQL Migration Rehearsal are running on merge commit `b1931b85965dc01296a85e491ef390377c077b39` (migration rehearsal has passed; API and Docker are in progress at this update).
+
+PR #163 merged as `441889771a6fcf479a68b48e7974c64dee6d0023` after exact-head API CI, Docker Integration Verification and PostgreSQL Migration Rehearsal passed.
+
+**Increment 3 — assignment-aware evaluator and list scope projection:** [HeapCare.Api PR #164](https://github.com/HeapCare/HeapCare.Api/pull/164), merged as `1dff943ce82b11be43997208310965176cea26f4`.
+
+- Adds Tenant/Hospital/Department resource checks that require the permission and matching scope on the same assignment, preserving current legacy scope inheritance for the compatibility period.
+- Adds `GetAuthorizedScopes(permissionCodes)` for list-query filters. Scopes contribute only from assignments that grant every requested permission; permissions cannot be borrowed across assignments.
+- [API CI #46180242306](https://github.com/HeapCare/HeapCare.Api/actions/runs/46180242306): Release restore/build and EF model-drift guard passed; 22/22 unit tests and 278/278 PostgreSQL integration tests passed.
+- PR #164 merged as `1dff943ce82b11be43997208310965176cea26f4`. Exact-head API CI passed 22/22 unit and 278/278 PostgreSQL integration tests; Docker Integration Verification also passed.
+- The evaluator is now used by the facility hierarchy services in PR #165. Other services remain on the legacy membership context until their focused migrations are merged.
+
+**Increment 4 — Facility hierarchy consumer migration:** [HeapCare.Api PR #165](https://github.com/HeapCare/HeapCare.Api/pull/165), merged as `061d55419f7c74267ae09fa5b3615cb1a6cf5d41`.
+
+- Migrates Hospital, Department, Ward, Room and Bed operations to permission-specific assignment scope checks and query projections.
+- Department-scoped assignments remain limited to their exact Department for descendant resources; a parent Hospital identifier does not widen the assignment to sibling Departments.
+- PostgreSQL integration coverage proves a permission from one assignment cannot borrow the scope of another.
+- Exact-head validation on `3308073e2a4f15ef4fbd1b44bf8e87edf4b7aee5` passed API build/test, Docker Integration Verification and PostgreSQL Migration Rehearsal. The initial undefined test-variable compile failure was corrected before the green exact-head run.
+
+**Increment 5 — Patient, duplicate-review and MRN consumer migration:** [HeapCare.Api PR #166](https://github.com/HeapCare/HeapCare.Api/pull/166), draft on `feature/m2-patient-assignment-authorization`, head `74d5277fea0e57f66a6619c7ef4a3fbbc9519b6f`.
+
+- Migrates PatientService, PatientIdentifierService and PatientDuplicateDetectionService to permission-specific assignment scopes.
+- Hospital-wide patient access remains Tenant/Hospital scoped; Department-only assignments can use only the exact Department patient read endpoints.
+- MRN policy read/manage, identifier read/assign and MRN lookup each check their own canonical permission and matching Hospital scope.
+- Adds a PostgreSQL regression where the legacy HospitalAdmin membership has two Hospital scopes but role assignments split HospitalAdmin at Hospital A and FacilityViewer at Hospital B. The test verifies no scope borrowing for patient registration/search/detail, duplicate review, MRN policy, MRN assignment, identifier read and MRN lookup.
+- Exact-head API build/test, Docker and migration checks are running; merge is blocked until every check passes.
+
+**Consumer migration plan:** [assignment-aware consumer migration plan](assignment-aware-consumer-migration-plan.md) records 13 operational service consumers plus 2 membership/role control-plane services, current route permission mapping (including Department/Ward/Room/Bed descendants), permission-specific list-query/resource-check requirements, migration order and negative/positive test matrix. A scan of all 119 production C# source files is complete for current scope-context consumers; operation-level owner/query/audit mapping and non-HTTP path verification remain open. Facility and patient/MRN consumer migrations have started; the other operational consumers and both control-plane consumers remain on the legacy path.
+
+**Still outstanding in M2:**
+
+- Complete and merge patient/MRN migration PR #166 after exact-head API, Docker and migration validation.
+- Migrate all scope-dependent API readers/writers and services in the compatibility inventory to the assignment-aware evaluator as a coordinated authorization change.
+- Add explicit assignment-management contracts and API operations; assignment revocation/expiry; delegation validation; last-admin safeguards; append-only before/after audit.
+- Add cross-tenant, sibling-hospital, sibling-department, permission/scope-borrowing, membership-disablement and role-revocation regression coverage.
+- Complete Local real-Keycloak acceptance and Web organization user-directory / assignment-management workflows.
+
+TenantAdmin remains gated on an approved permission/delegation matrix. No new clinical/IPD permissions, patient-visibility changes, FacilitySite scopes or legacy-column removal are part of these increments.
+
+**Exit:** no privilege expansion in backfill; assignment-aware authorization proves each permission against its own assignment scope; all services and management workflows are migrated and tested; exact-head API, Docker, PostgreSQL and Local acceptance are green.
 
 ### M3 — Identity-provider lifecycle and invitations
 
