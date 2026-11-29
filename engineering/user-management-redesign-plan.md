@@ -81,7 +81,7 @@ This is a local-first engineering initiative. Do not select/configure production
 
 **Status: In progress — additive persistence/backfill is merged; the immutable assignment request snapshot is being revalidated on main; the evaluator remains draft; no existing API authorization consumer has been switched.**
 
-**Increment 1 — storage and compatibility:** [HeapCare.Api PR #162](https://github.com/HeapCare/HeapCare.Api/pull/162), branch `feature/m2-membership-role-assignments`, validated head `88f6381bc184837712c2120cfd937d3544095fdc`.
+**Increment 1 — storage and compatibility:** [HeapCare.Api PR #162](https://github.com/HeapCare/HeapCare.Api/pull/162), merged as `e91bd75a352a41793ff16b39d38c5da692611097`.
 
 - Adds tenant-owned MembershipRoleAssignment and assignment-owned Tenant/Hospital/Department scopes with restrictive composite relationships and lifecycle/effective-range/actor constraints.
 - Backfills exactly one Active assignment per existing membership, copying current role and exact scope rows; legacy columns/routes remain.
@@ -109,7 +109,7 @@ Exact-head evidence:
 
 PR #163 remains draft and unmerged pending all three exact-head checks.
 
-**Increment 3 — assignment-aware evaluator and list scope projection:** [HeapCare.Api PR #164](https://github.com/HeapCare/HeapCare.Api/pull/164), branch `feature/m2-assignment-aware-scope-evaluator`, validated head `8c3ddde054dec078f67475e7fc56ba3776ab3132`.
+**Increment 3 — assignment-aware evaluator and list scope projection:** [HeapCare.Api PR #164](https://github.com/HeapCare/HeapCare.Api/pull/164), rebased onto main; current exact head `a4f4c191a41b97822da7c606a5578c16a1f1249c`.
 
 - Adds Tenant/Hospital/Department resource checks that require the permission and matching scope on the same assignment, preserving current legacy scope inheritance for the compatibility period.
 - Adds `GetAuthorizedScopes(permissionCodes)` for list-query filters. Scopes contribute only from assignments that grant every requested permission; permissions cannot be borrowed across assignments.
@@ -117,7 +117,7 @@ PR #163 remains draft and unmerged pending all three exact-head checks.
 - PR #164 remains draft. The separate Docker Integration Verification workflow did not trigger because the dependent PR targets a feature branch, not `main`; run it after the branch chain is retargeted to main.
 - The evaluator is not wired into existing API services or route policies.
 
-**Consumer migration plan:** [assignment-aware consumer migration plan](assignment-aware-consumer-migration-plan.md) records the 13 known service consumers, route permission mapping, permission-specific list-query/resource-check requirements, migration order and negative/positive test matrix. Consumer migration has not started; no existing authorization path has been switched.
+**Consumer migration plan:** [assignment-aware consumer migration plan](assignment-aware-consumer-migration-plan.md) records 13 operational service consumers plus 2 membership/role control-plane services, current route permission mapping (including Department/Ward/Room/Bed descendants), permission-specific list-query/resource-check requirements, migration order and negative/positive test matrix. A scan of all 119 production C# source files is complete for current scope-context consumers; operation-level owner/query/audit mapping and non-HTTP path verification remain open. Consumer migration has not started; no existing authorization path has been switched.
 
 **Still outstanding in M2:**
 
