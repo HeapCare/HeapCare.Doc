@@ -79,7 +79,7 @@ This is a local-first engineering initiative. Do not select/configure production
 
 ### M2 — Multiple scoped role assignments
 
-**Status: In progress — M2 storage, request snapshot and evaluator are merged; facility, patient/MRN, staff, appointment/queue, OPD, Billing and Audit consumer migrations are merged in API PRs #165–#171. Twelve of thirteen operational consumers are migrated. IPD remains deliberately fail-closed because all IPD permissions are non-assignable and hospital role/workflow approval is pending. The two control-plane migrations, parity checks and Local real-Keycloak acceptance still block coordinated authorization cutover.**
+**Status: In progress — M2 storage, request snapshot, evaluator and all 12 approved operational-consumer/control-plane service migrations are merged. Twelve of thirteen operational consumers are migrated; InpatientService remains deliberately fail-closed because all IPD permissions are non-assignable and hospital role/workflow approval is pending. TenantRoleAdministrationService (#172) and TenantMembershipAdministrationService (#173) now use assignment-aware resource and delegation checks. Explicit APIs for multiple independent role assignments and their lifecycle, permission/scope parity and Local real-Keycloak acceptance still block coordinated authorization cutover.**
 
 **Increment 1 — storage and compatibility:** [HeapCare.Api PR #162](https://github.com/HeapCare/HeapCare.Api/pull/162), merged as `e91bd75a352a41793ff16b39d38c5da692611097`.
 
@@ -175,13 +175,27 @@ PR #163 merged as `441889771a6fcf479a68b48e7974c64dee6d0023` after exact-head AP
 
 **IPD compatibility boundary:** `InpatientService` remains intentionally fail-closed under the existing route and permission gates. All six IPD permission definitions remain non-assignable and no system role receives them. Do not add an IPD grant or migrate its service boundary in a way that enables access until issue #200 and the approved admission-to-discharge role/workflow matrix are resolved.
 
-**Control-plane increment 11 — TenantRoleAdministrationService:** [HeapCare.Api PR #172](https://github.com/HeapCare/HeapCare.Api/pull/172), draft / validation pending. It moves tenant role-definition reads/changes and delegated-permission checks to same-assignment Tenant-scope evaluation. It adds tests for both legacy Tenant-scope borrowing and permission-combination across separate Tenant-scoped assignments. It does not yet add multiple-assignment membership lifecycle API operations.
+**Control-plane increment 11 — TenantRoleAdministrationService:** [HeapCare.Api PR #172](https://github.com/HeapCare/HeapCare.Api/pull/172), merged as `44cf6d2e44ab117f3353964c3c80b14b5a34dad3`.
 
-**Consumer migration plan:** [assignment-aware consumer migration plan](assignment-aware-consumer-migration-plan.md) records 13 operational service consumers plus 2 membership/role control-plane services, current route permission mapping (including Department/Ward/Room/Bed descendants), permission-specific list-query/resource-check requirements, migration order and negative/positive test matrix. A scan of all 119 production C# source files remains the source-backed inventory baseline. Facility, patient/MRN, staff, appointment/queue, OPD, Billing and Audit migrations are merged (12 of 13 operational consumers). IPD remains explicitly fail-closed pending approval. TenantRoleAdministrationService is in draft PR #172; TenantMembershipAdministrationService and multi-assignment lifecycle endpoints remain on the legacy path. Operation-level parity, non-HTTP path verification and coordinated Local real-Keycloak acceptance remain open.
+- Tenant role-definition reads and mutations require `membership.manage` and Tenant scope on the same assignment.
+- The complete delegated permission set must be granted together with `membership.manage` on one Tenant-scoped assignment; role listing applies the same whole-role rule.
+- Regression coverage prevents borrowing legacy Tenant scope and composing role grants across separate assignments.
+- Exact-head validation passed Release build/model drift, 23/23 unit, 287/287 PostgreSQL integration, Docker and migration rehearsal.
+
+**Control-plane increment 12 — TenantMembershipAdministrationService:** [HeapCare.Api PR #173](https://github.com/HeapCare/HeapCare.Api/pull/173), merged as `01bfd4873e24d62d66c05f1826909b5fbcb5012b`.
+
+- Membership listing, creation, updates, deactivation/reactivation and delegation now derive target permissions/scopes from the same active role assignment.
+- The entire target scope must be within the caller's `membership.manage` assignment scope; the entire delegated role permission set must be held together on that same assignment covering the target.
+- Preserves self-change protection, last tenant-wide HospitalAdmin safeguards, actor attribution, role-assignment history and compatibility dual-write.
+- Exact-head validation after rebasing on #172 passed Release build/model drift, 23/23 unit, 288/288 PostgreSQL integration, Docker and migration rehearsal.
+
+**Remaining lifecycle API work:** these two increments migrate the existing legacy single-role administration endpoints. They do not expose independent add/remove/revoke/expire operations for multiple simultaneous assignments on one membership. Implement those explicit contracts and user workflows before M2 cutover.
+
+**Consumer migration plan:** [assignment-aware consumer migration plan](assignment-aware-consumer-migration-plan.md) records 13 operational service consumers plus 2 membership/role control-plane services, current route permission mapping (including Department/Ward/Room/Bed descendants), permission-specific list-query/resource-check requirements, migration order and negative/positive test matrix. A scan of all 119 production C# source files remains the source-backed inventory baseline. Facility, patient/MRN, staff, appointment/queue, OPD, Billing and Audit migrations are merged (12 of 13 operational consumers). Both TenantRoleAdministrationService (#172) and TenantMembershipAdministrationService (#173) are migrated to assignment-aware authorization; independent multi-assignment lifecycle endpoints remain to be built. IPD remains explicitly fail-closed pending approval. Operation-level before/after parity, non-HTTP path verification and coordinated Local real-Keycloak acceptance remain open.
 
 **Still outstanding in M2:**
 
-- Complete the membership/role control-plane migration. PR #172 migrates TenantRoleAdministrationService to require membership.manage plus Tenant scope on the same assignment, and each delegated permission must share that assignment. TenantMembershipAdministrationService still needs explicit APIs for multiple independent role assignments, scope add/remove, revoke/expiry and lifecycle synchronization.
+- Add explicit multiple-assignment lifecycle APIs and contracts: add another role assignment to an existing membership, update its own scope, revoke/expire one assignment without disabling the membership, list assignments with their separate permissions/scopes, validate complete delegated grants on one assignment, and record actor/reason before/after audit. The existing role and membership control-plane services now use assignment-aware authorization, but still expose compatibility single-role membership CRUD.
 - Keep InpatientService fail-closed until the approved IPD role/workflow policy exists; all six IPD permissions remain non-assignable and ungranted.
 - Migrate any newly discovered non-HTTP scope-dependent readers/writers to the evaluator and complete the before/after authorization parity matrix.
 - Add/complete assignment-management contracts and lifecycle controls: assignment revocation/expiry, delegation validation, last-admin safeguards and append-only before/after audit.
