@@ -93,7 +93,7 @@ Do not expose one flattened scope list as a security authority. Do not flatten p
 
 Neither PR changes existing API authorization behavior. Existing route policies and services continue using the legacy membership context until every consumer is migrated and the compatibility matrix is reviewed. No clinical permission or TenantAdmin grant has been changed.
 
-The [assignment-aware consumer migration plan](assignment-aware-consumer-migration-plan.md) records the known 13 scope-consuming services, route permission codes, operation-specific list filters, migration order, parity gates and positive/negative tests. PR #164 now also includes `GetAuthorizedScopes(permissionCodes)`: only scopes from an individual assignment that grants every requested permission may contribute to a list-query filter.
+The [assignment-aware consumer migration plan](assignment-aware-consumer-migration-plan.md) records 13 operational service consumers plus 2 membership/role control-plane services, the complete current endpoint route permission matrix (including Facility descendants), operation-specific list filters, migration order, parity gates and positive/negative tests. A source scan covered all 119 non-migration production C# files; non-HTTP path verification and operation-level owner/query/audit mapping remain open. PR #164 now also includes `GetAuthorizedScopes(permissionCodes)`: only scopes from an individual assignment that grants every requested permission may contribute to a list-query filter.
 
 
 ### Required authorization API semantics
