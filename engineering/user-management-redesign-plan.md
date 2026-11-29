@@ -46,10 +46,11 @@ This is a local-first engineering initiative. Do not select/configure production
 - [x] Inspect current Web feature areas for membership and platform administration.
 - [x] Record the initial source-backed compatibility inventory for the request-time authorization chain, persistence, endpoints and Web screens.
 - [x] Confirm no open PRs in Api, Web, Local or Doc at the start of this workstream.
-- [ ] Merge ADR-020 and this execution plan after review.
+- [x] Merge ADR-020 and the execution plan in HeapCare.Doc PR #229.
 - [x] Create linked implementation issues in the affected repositories.
-- [ ] Inventory every use of legacy membership Role and membership-level scopes.
+- [ ] Complete the exhaustive reader/writer reference scan for every legacy membership Role and membership-level scope use; continue updating it as code changes.
 - [x] Define the initial assignment-aware authorization invariant and privilege-preserving backfill contract in the M2 design document.
+- [x] Map current endpoint policies to canonical permission codes in the operation/permission route matrix.
 
 **Exit:** proposed target model, source-backed reader/writer inventory, route/permission matrix and migration/backfill invariants are documented. ADR-020 and M2 contract remain proposed pending product/security review. Keep the inventory current whenever new endpoints or services are added.
 
@@ -78,7 +79,7 @@ This is a local-first engineering initiative. Do not select/configure production
 
 ### M2 — Multiple scoped role assignments
 
-**Status: In progress — additive persistence/backfill and assignment request snapshot are validated in draft PRs; the evaluator is in draft review; no existing API authorization consumer has been switched.**
+**Status: In progress — additive persistence/backfill is merged; the immutable assignment request snapshot is being revalidated on main; the evaluator remains draft; no existing API authorization consumer has been switched.**
 
 **Increment 1 — storage and compatibility:** [HeapCare.Api PR #162](https://github.com/HeapCare/HeapCare.Api/pull/162), branch `feature/m2-membership-role-assignments`, validated head `88f6381bc184837712c2120cfd937d3544095fdc`.
 
@@ -92,9 +93,9 @@ Exact-head evidence:
 - [Docker Integration Verification #46178720254](https://github.com/HeapCare/HeapCare.Api/actions/runs/46178720254): passed, including container/volume cleanup.
 - [PostgreSQL Migration Rehearsal #46178720245](https://github.com/HeapCare/HeapCare.Api/actions/runs/46178720245): idempotent script, populated upgrade and fresh installation passed.
 
-PR #162 remains draft and unmerged; this validates storage/backfill only.
+**Merged:** PR #162 as `e91bd75a352a41793ff16b39d38c5da692611097`. The exact-head API, Docker Integration Verification and PostgreSQL Migration Rehearsal checks listed above passed before merge. Storage/backfill only is complete; no request-time authorization consumer changed.
 
-**Increment 2 — assignment request snapshot:** [HeapCare.Api PR #163](https://github.com/HeapCare/HeapCare.Api/pull/163), branch `feature/m2-assignment-authorization-context`, validated head `1de5b2976ef7741a5e4ead53e2396745c694117e`.
+**Increment 2 — assignment request snapshot:** [HeapCare.Api PR #163](https://github.com/HeapCare/HeapCare.Api/pull/163), branch `feature/m2-assignment-authorization-context`, rebased onto `main` at `b1931b85965dc01296a85e491ef390377c077b39`.
 
 - Loads only Active, currently effective assignments with an active TenantRole and validated permission catalogue grants.
 - Keeps assignment ID, role, exact scopes and permissions together in an immutable request-scoped context.
@@ -103,9 +104,10 @@ PR #162 remains draft and unmerged; this validates storage/backfill only.
 Exact-head evidence:
 - [API CI #46179687341](https://github.com/HeapCare/HeapCare.Api/actions/runs/46179687341): build + EF model-drift guard passed; 16/16 unit and 278/278 PostgreSQL integration tests passed.
 - [PostgreSQL Migration Rehearsal #46179687378](https://github.com/HeapCare/HeapCare.Api/actions/runs/46179687378): base build, PR build, idempotent script generation, populated upgrade and fresh installation passed.
-- Docker Integration Verification did not trigger because this dependent PR targets the prior feature branch rather than `main`. Run it after PR #162 is merged and #163 is retargeted to `main`.
+- The earlier feature-base validation passed API CI and PostgreSQL migration rehearsal, but Docker did not run because the PR targeted a feature branch.
+- After PR #162 merged, #163 was retargeted and rebased onto `main`; exact-head API CI, Docker Integration Verification and PostgreSQL Migration Rehearsal are running on merge commit `b1931b85965dc01296a85e491ef390377c077b39` (migration rehearsal has passed; API and Docker are in progress at this update).
 
-PR #163 remains draft and unmerged.
+PR #163 remains draft and unmerged pending all three exact-head checks.
 
 **Increment 3 — assignment-aware evaluator and list scope projection:** [HeapCare.Api PR #164](https://github.com/HeapCare/HeapCare.Api/pull/164), branch `feature/m2-assignment-aware-scope-evaluator`, validated head `8c3ddde054dec078f67475e7fc56ba3776ab3132`.
 
