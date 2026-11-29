@@ -1,0 +1,478 @@
+# HeapCare — Current Product Assessment, Completion Report and Roadmap to 100%
+
+**Assessment date:** 2026-11-29  
+**Repositories reviewed:** all 11 repositories in the HeapCare organization  
+**Primary source of truth:** current `main` branches, module contracts, product roadmap, open issue register and latest merged CI evidence  
+**Purpose:** distinguish delivered capability from partial foundations, gated work and explicitly deferred scope.
+
+---
+
+## 1. Executive assessment
+
+HeapCare has a substantial and credible technical foundation. It is no longer just a starter CRUD application: it has tenant/hospital boundaries, OIDC/PKCE authentication, persisted roles and permissions, PostgreSQL-backed domain models, audited workflows, staff/provider management, patient registration/MRN, appointments, queue operations, OPD documentation and an initial billing flow. The initial IPD admission/bed-management API foundation is also present.
+
+However, HeapCare is **not yet a complete, easily adoptable hospital operating system**, and it is not approved for a hospital pilot or production deployment. A new operator can complete the existing narrow workflows with some guidance, but must still understand several separate administration and operational concepts. The product lacks a longitudinal patient chart, mature patient-wise billing, complete identity/invitation administration, first-class branch/clinic support and a usable IPD workflow.
+
+The correct product direction is to keep the current .NET/PostgreSQL modular platform and improve it through tested vertical slices. A large rewrite or premature split into independently deployed microservices is not justified by the current gaps.
+
+### Current verdict
+
+| Question | Assessment |
+|---|---|
+| Is the architecture a sound foundation? | **Yes, with important M2/M3/M5 completion still required.** |
+| Can an independent hospital configure and use the implemented OPD basics? | **Technically, with administrator setup and training; usability acceptance remains incomplete.** |
+| Will a first-time receptionist understand the full patient journey without help? | **Not reliably yet.** |
+| Is there a usable longitudinal Patient Chart? | **No.** |
+| Is OPD billing a full hospital finance/billing module? | **No; it is an initial visit-linked invoice/payment/receipt baseline.** |
+| Is IPD ready for hospital users? | **No. The API foundation is implemented but all IPD routes remain ungranted and workflow policy is incomplete.** |
+| Can one customer tenant operate multiple hospitals? | **Yes at the current Tenant → Hospital level.** |
+| Are branches/campuses/clinics first-class sites with defined access inheritance? | **No; ADR-019 / issue #198 remains open.** |
+| Is identity invitation and multiple-role lifecycle complete? | **No. M1 is complete; M2 is partly implemented; M3/M4 remain.** |
+| Is the product production or hospital-pilot approved? | **No. Local development/automated acceptance is not production or clinical sign-off.** |
+
+---
+
+## 2. Overall completion percentage
+
+There is no single objective percentage in the repositories. Code-line counts, number of merged PRs and passing CI jobs do not measure product completeness. The estimates below are **scope-weighted planning estimates**, not measured facts.
+
+**78% — foundational web-first roadmap**
+
+**58% — full HeapCare target including current deferrals**
+
+### 2.1 Foundational web-first roadmap: approximately 78%
+
+This uses the current roadmap's qualitative phase assessments and assigns explicit planning weights to the five phases:
+
+| Phase | Current phase estimate | Weight | Weighted contribution |
+|---|---:|---:|---:|
+| Phase 1 — Backend foundation | 100% | 10% | 10.0 |
+| Phase 2 — Developer platform | 100% | 10% | 10.0 |
+| Phase 3 — Database, identity and security | 80% | 25% | 20.0 |
+| Phase 4 — Core healthcare domain | 65% | 30% | 19.5 |
+| Phase 5 — User experience | 75% | 25% | 18.75 |
+| **Total** | | **100%** | **78.25% ≈ 78%** |
+
+The phase weights reflect the relative remaining delivery effort, not equal-sized phases. Phases 1 and 2 are complete. Phases 3–5 are still in progress. The 78% figure does **not** mean that the remaining 22% is only polish: important security, patient workflow, IPD and usability work remains.
+
+### 2.2 Full HeapCare target including deferred scope: approximately 58%
+
+For the broader target, the additional scope is explicitly included. The workstream weights below make the denominator visible:
+
+| Workstream | Weight | Estimated completion | Contribution |
+|---|---:|---:|---:|
+| Platform/backend/developer foundation | 15% | 100% | 15.00 |
+| Identity, organization, roles and access lifecycle | 15% | 65% | 9.75 |
+| OPD/outpatient core: patient, staff, appointments, queue, clinical notes and basic billing | 25% | 68% | 17.00 |
+| IPD and broader clinical/finance expansion | 15% | 25% | 3.75 |
+| User experience and first-time-user workflow | 10% | 65% | 6.50 |
+| Security, QA, accessibility and integrated acceptance | 10% | 55% | 5.50 |
+| Production operations, deployment and recovery | 5% | 0% | 0.00 |
+| Mobile, OTP and wider ecosystem integrations | 5% | 0% | 0.00 |
+| **Total** | **100%** | | **57.50% ≈ 58%** |
+
+This is deliberately lower than the web-first figure because it counts items currently labelled deferred, out of scope or blocked. Those items are not complete merely because they are not part of the current release.
+
+### 2.3 What the percentages do not mean
+
+- They do not indicate production readiness, clinical correctness or regulatory compliance.
+- They do not mean that 78% of screens, APIs or test cases are complete.
+- They do not replace hospital-owner decisions, qualified clinical review, privacy/legal review, manual accessibility acceptance or load testing.
+- A module may have merged backend foundations and still be far from a usable hospital workflow, as IPD demonstrates.
+
+**Planning recommendation:** use 78% as the progress indicator for the foundational web-first roadmap and 58% when discussing the complete longer-term HeapCare ambition. Keep both figures until the product scope is formally frozen for a pilot.
+
+---
+
+## 3. Current implementation snapshot
+
+The current mainline contains the following capabilities.
+
+### 3.1 Platform and developer foundation — strong
+
+- ASP.NET Core / .NET 10 API foundation, middleware, health checks, versioned endpoints and shared observability.
+- PostgreSQL and EF Core migrations with model-drift checks, composite tenant/facility relationships, uniqueness and concurrency constraints.
+- OIDC/JWT validation and Web Authorization Code + PKCE sign-in.
+- Tenant registry and lifecycle, platform-operator separation and initial administrator provisioning.
+- Persisted system/custom tenant roles, permission catalogues and server-side authorization.
+- Shared typed API client, database operations/backup helpers and a HybridCache package.
+- Structured logs, metrics, traces, correlation IDs and local observability stack.
+
+### 3.2 Identity and organization security — partially complete
+
+- **M1 global identity registry and membership association is complete.** Identity uses validated issuer + subject, not email as a unique identity key.
+- Assignment persistence/backfill, immutable request assignment snapshot and same-assignment permission/scope evaluator are merged.
+- Twelve of thirteen approved operational consumers are migrated. Both existing control-plane services—TenantRoleAdministrationService and TenantMembershipAdministrationService—are also migrated to assignment-aware checks.
+- The role and membership compatibility endpoints still represent the existing single-role membership contract. Independent assignment list/create/scope-update/revoke/expiry APIs and the corresponding UI are not complete.
+- TenantAdmin permission design, provider-neutral invitations, identity-provider lifecycle and the tenant user directory are not complete.
+- Full before/after authorization parity, non-HTTP consumer verification and integrated Local real-Keycloak acceptance are still release gates.
+- InpatientService remains intentionally fail-closed. Its six dedicated IPD permissions are not granted to any existing role.
+
+### 3.3 OPD/outpatient domain — usable foundations, not full HIS maturity
+
+- Tenant-owned patient master and hospital registration.
+- Hospital-scoped patient name search, duplicate-candidate review and hospital-local MRN policy/assignment.
+- Staff/provider profiles with effective-dated hospital/department assignments.
+- Date-specific provider availability, appointment booking, cancellation/rescheduling and check-in.
+- Walk-in registration, department/day token queue and controlled queue transitions.
+- OPD encounter linked to an in-progress queue entry, draft notes, signing, closure and append-only amendments.
+- Initial billing service catalogue, visit-linked invoice, partial/full payments, payment history, receipt retrieval and daily collection.
+- Local Keycloak/PostgreSQL browser and API workflows for important OPD paths.
+
+### 3.4 IPD — technical API base only
+
+Implemented: persistence, guarded admission creation from an existing same-hospital registration, paginated/detail reads, first-bed assignment, same-hospital transfer, placement history, concurrency protection, audit attribution and tenant/hospital/department isolation.
+
+Not implemented/approved: cancellation, discharge, bed reservation/readiness/housekeeping, override rules, six-role positive access matrix, enabled IPD roles, full Web workspace and hospital-approved admission-to-discharge procedure. Existing roles are denied access intentionally.
+
+### 3.5 Web UX — improved, but not first-time-user complete
+
+Recent merged usability increments:
+- Provider name and designation now appear in availability session selection and rescheduling.
+- Reception has a permission-gated direct “Book appointment with selected patient” handoff to the existing Appointments workspace.
+- Queue auto-loads when opened with a valid Department/date context.
+- Billing inherits the valid shared Department and auto-loads billable visits; it does not select an arbitrary department for multi-department hospitals.
+- Appointment Management inherits the shared Department and auto-loads the list when opened or filters change.
+- Manual refresh controls remain available.
+
+These changes reduce avoidable clicks. They do not replace a guided setup process or a Patient Chart.
+
+---
+
+## 4. First-time-user usability assessment
+
+### Verdict: a new hospital user will still need training
+
+The product has coherent backend boundaries, but the user journey remains distributed across workspaces. A front-desk operator should think in terms of a patient and the task to complete—not in terms of API modules, queue entities, identity memberships and permission codes.
+
+### 4.1 Confirmed product gaps
+
+| Gap | Current behavior | What a scalable hospital product needs |
+|---|---|---|
+| No Patient Chart Hub | Reception search selects a patient in shared App state; no persistent longitudinal chart route exists. | One patient record with permission-separated Summary, Visits, Clinical History, Appointments and Billing sections. |
+| Billing has no patient ledger | Billing loads eligible visits by Department/date and selects a token; identity is intentionally hidden. | Authorized patient/MRN lookup, invoice history, dues, filters and ledger across visits. |
+| Invoice/receipt documents are incomplete | Current print output is the compact payment receipt; unpaid itemized bills cannot be printed from the UI. | Independently printable/downloadable itemized invoice and payment receipt templates. |
+| Billing corrections are absent | Issued invoice line snapshots and payment entries are immutable; no credit note/refund/waiver workflow exists. | Audited adjustments, concessions, void/credit note and refund/reversal events with approvals. |
+| Patient history is fragmented | Clinical workspace loads a department/date queue and one queue-linked encounter; no patient-level cross-visit timeline. | Longitudinal history with strict role-based access and clinician identity confirmation. |
+| Clinical data is largely free text | OPD has five note sections and append-only amendments. | Governed structured observations/vitals, allergies, medicines, prescriptions and investigations—introduced only after clinical approval. |
+| Appointment searching is narrow | Appointment list is one Department/date plus status. Rows still use shortened patient/provider identifiers. | Search by patient/MRN/provider, date range and status, with identity shown only to authorized roles. |
+| First-time setup is fragmented | Facilities, patient identifier policy, staff/provider assignment, service catalogue, schedule publication and team access are separate. | Guided hospital setup checklist with prerequisite links and progress. |
+| Team onboarding is fragmented | Login identity, tenant membership, role assignment and staff/provider directory are separate concepts and screens. | Guided workflow that links those records without conflating identity, membership, employment or clinical privilege. |
+| Department defaults are inconsistent | Shared context helps, and Queue/Appointments/Billing now auto-load when valid. Multi-department hospitals still need explicit selection in some workspaces. | Remember last valid Department per user/hospital; never guess when multiple choices exist. |
+| Disabled-action guidance is inconsistent | Some prerequisites are explained, but not every disabled action explains why and how to proceed. | A consistent explanation beside each blocked primary action. |
+| No first-time setup overview | Overview shows operational metrics and shortcuts, not a complete setup checklist. | Role-aware onboarding and operational readiness panel. |
+
+### 4.2 Deliberate privacy controls that must not be removed
+
+- Queue DTOs intentionally expose operational tokens rather than patient identity.
+- Clinical users retrieve the hospital-scoped patient identity after opening an encounter and explicitly confirm it before viewing or editing clinical notes.
+- Patient identity must not be exposed to Billing, Reception, Queue or other roles simply because a related record can be read.
+- Patient chart tabs must have independent permissions: access to billing does not imply access to clinical notes, and access to clinical notes does not imply billing authority.
+- Signed notes remain immutable; corrections remain append-only amendments.
+- Issued invoices and recorded payments remain immutable; corrections must use auditable financial events.
+
+The solution is a properly permissioned Patient Chart and contextual identity presentation—not removing the existing isolation safeguards.
+
+### 4.3 Additional architecture and scale gaps
+
+1. **FacilitySite model:** Tenant supports multiple Hospitals, but branch/campus/clinic is not yet a first-class site. Role scopes are Tenant/Hospital/Department, with no accepted site inheritance model.
+2. **Patient identity across sites:** MRN uniqueness, duplicate discovery and clinical record sharing across hospitals/sites remain undecided. Cross-tenant sharing stays denied.
+3. **Staff identity boundary:** Staff profiles are separate from login identities and memberships. Account linking, credential validation and clinical privileging need distinct governed workflows.
+4. **Scheduling maturity:** availability is explicit date-specific sessions; recurring schedules, holidays, leave, waitlists and reminders are not part of the current scheduling baseline.
+5. **Application maintainability:** the Web application still has a large central App orchestration component with embedded workflow/state logic. Refactor incrementally into route-level composition and focused hooks/services after current workflow tests are preserved; do not perform a wholesale rewrite.
+6. **Operational scale:** CI verifies key concurrency and database invariants, but representative multi-hospital load/performance testing, production observability, provider-native recovery and operational drills remain.
+7. **Human acceptance:** no moderated first-time-user test with real front desk, cashier, doctor and hospital administrator roles has been recorded as completed.
+
+---
+
+## 5. Open issue register as of 2026-11-29
+
+All 11 HeapCare repositories were checked. **No open pull requests were reported** at the time of this review. Work is currently tracked in the following open issues:
+
+| Repository | Issue | Status / purpose |
+|---|---:|---|
+| HeapCare.Doc | #228 | Identity/role redesign epic; remains open as the parent tracker. |
+| HeapCare.Api | #159 | Identity registry and independent assignment lifecycle; M1 complete, M2 partly complete. |
+| HeapCare.Api | #160 | Provider-neutral invitations and identity lifecycle (M3); not implemented. |
+| HeapCare.Local | #51 | Integrated real-Keycloak, migration and multiple-assignment acceptance; remaining acceptance open. |
+| HeapCare.Web | #110 | Multiple assignment and invitation administration UI (M4); not complete. |
+| HeapCare.Doc | #198 | FacilitySite / branch / campus / clinic hierarchy and scope policy. |
+| HeapCare.Doc | #200 | IPD admission-to-discharge and bed-management workflow; policy and user-facing scope remain incomplete. |
+| HeapCare.Doc | #201 | Manual WCAG 2.2 AA acceptance for six roles across OS/browser/screen-reader combinations. |
+| HeapCare.Doc | #197 | Production identity, hosting, security, backups and recovery; explicitly deferred. |
+| HeapCare.Site | #9 | Domain purchase and public-site deployment; explicitly deferred. |
+| HeapCare.Mobile | #2 | OTP service security approval; blocked pending credential rotation, threat model, provider, KMS, abuse controls and privacy decisions. |
+| HeapCare.Mobile | #3 | Mobile/OTP application planning; explicitly deferred until the web release and OTP security gates are complete. |
+
+The identity epic #228 still has its broad M0–M6 checklist. Use the detailed execution plan and this report as the current implementation status; do not assume the epic checklist itself reflects every merged increment.
+
+---
+
+## 6. Roadmap to 100% — dependency-ordered delivery
+
+This roadmap makes current “out of scope” items visible as later work packages. They are not silently counted as done. Completion means each approved requirement has implementation, automated tests, integrated acceptance, documentation and an owner-approved outcome.
+
+### Wave 0 — Freeze the target and decisions
+
+**Goal:** avoid building features on unresolved hospital policy.
+
+- Define the initial customer profiles: one-hospital independent hospital, multi-hospital organization, branch/campus network and standalone clinic.
+- Define the first pilot workflows and the roles that execute each task.
+- Confirm the web-first MVP boundary versus the broader 100% roadmap.
+- Maintain an explicit decision register for patient identity, finance/tax, clinical documentation, IPD, site structure and privacy.
+- Validate each role's permission matrix with hospital owners; do not treat existing defaults as product-owner approval.
+
+**Exit:** a signed product scope, user-role matrix and pilot acceptance checklist.
+
+### Wave 1 — Finish identity, membership and onboarding security (M2–M4)
+
+**Repositories:** HeapCare.Api, HeapCare.Web, HeapCare.Local, HeapCare.Doc.
+
+1. Complete M2 independent role-assignment API contracts:
+   - List assignments for one membership with each role's own permissions and scopes.
+   - Add a new assignment without replacing other assignments.
+   - Update only that assignment's scopes.
+   - Revoke/expire one assignment without deactivating the entire membership.
+   - Activate/deactivate with explicit actor, reason, effective dates and audit.
+   - Keep last-active-admin and self-lockout safeguards.
+   - Preserve the exact effective access of existing users during cutover.
+2. Complete operation-level permission/scope parity, non-HTTP consumer inventory and before/after outcome tests.
+3. Complete Local real-Keycloak acceptance for multiple independent assignments, cross-hospital and cross-department denial, role delegation and suspended/deactivated lifecycle.
+4. Design and implement TenantAdmin as organization administration only; it must not imply patient or clinical access.
+5. Deliver M3 provider-neutral invitations and lifecycle:
+   - Pending, accepted, expired and revoked invitation states.
+   - Verified issuer + subject binding at acceptance; email is delivery metadata only.
+   - Single-use acceptance, expiry, revoke and safe resend/recovery.
+   - Provider enable/disable and session revocation only where provider capability is confirmed.
+   - Idempotent provider calls, reconciliation of partial failures and metadata-only audit.
+6. Deliver M4 tenant user directory and guided onboarding:
+   - PlatformOperator tenant creation and first TenantAdmin invitation.
+   - TenantAdmin organization/user administration.
+   - HospitalAdmin delegated assignments.
+   - Explain role, permission and scope in plain language.
+   - Do not merge staff profile, employment record, OIDC identity and membership into one entity.
+
+**Exit:** all role/assignment lifecycle and invitation scenarios pass PostgreSQL and real-Keycloak tests; access parity is demonstrated; Web role journeys are complete.
+
+### Wave 2 — Complete multi-hospital, branch and clinic architecture (M5)
+
+**Repositories:** HeapCare.Api, HeapCare.Web, HeapCare.Local, HeapCare.Doc.
+
+- Accept ADR-019 decisions before schema or permission changes.
+- Define branch/campus/site versus hospital versus clinic versus department.
+- Define whether a clinic is a FacilitySite or a service/department within a Hospital.
+- Define site-scoped and parent organization-scoped roles with no implicit privilege inheritance.
+- Define staff coverage and assignments across sites.
+- Define patient discovery, MRN uniqueness, duplicate review and record visibility across sites.
+- Backfill each existing Hospital to the accepted site model without destructive changes.
+- Update facilities, patient, appointment, queue, OPD, billing and audit modules incrementally.
+- Test sibling-site and cross-tenant denial plus representative one-hospital, multi-hospital, branch and clinic scenarios.
+
+**Exit:** all representative organization structures pass PostgreSQL migration rehearsal and Local real-Keycloak acceptance.
+
+### Wave 3 — Patient-first OPD experience and Patient Chart
+
+**Repositories:** HeapCare.Api, HeapCare.Web, HeapCare.Doc.
+
+- Build a persistent Patient Chart Hub from authorized patient search/selection.
+- Sections: Summary, Clinical History, Appointments & Visits, Billing & Ledger.
+- Add navigation from Reception, appointment results, authorized queue/encounter context and MRN references.
+- Keep section permissions separate and retain clinical identity confirmation.
+- Add hospital-scoped cross-visit encounter timeline with date/department filters and amendment/signature history.
+- Add patient demographics such as phone/gender only after purpose, data minimization, verification, privacy, retention and access decisions.
+- Add structured vitals/observations with units, time, author, provenance, validation and correction history.
+- Add allergy/intolerance records and reconciliation/verification lifecycle.
+- Later add prescription and investigation/order summaries only after clinical catalogue, authoring, signing, cancellation, fulfilment and result-visibility policy is approved.
+
+**Exit:** a clinician can understand a patient's authorized longitudinal history without exposing notes to reception/billing users, and all six-role positive/negative access tests pass.
+
+### Wave 4 — Mature OPD scheduling, queue and finance
+
+**Appointments and scheduling**
+- Add patient/MRN/provider/date-range/status search.
+- Replace shortened IDs with permission-aware display names.
+- Define recurring templates, holidays, provider leave, clinic hours, waitlist and reminders as approved requirements.
+- Make rescheduling history, no-show and check-in recovery understandable.
+- Add hospital-local timezone and operational schedule guidance.
+
+**Queue and reception**
+- Introduce role-appropriate patient identity on authorized operational surfaces while preserving token-only queue views where identity is not permitted.
+- Add clear no-provider/no-schedule/invalid-prerequisite guidance.
+- Add patient-first quick actions for booking, walk-in and visit follow-up.
+- Add first-time hospital setup checklist and consistent disabled-action hints.
+- Test high-volume queue behavior and concurrent token allocation.
+
+**Billing and finance**
+- Patient-wise billing ledger/search by MRN, name, invoice number, date range, status and outstanding balance.
+- Permission-aware identity on billable visits, invoices and receipts.
+- Printable/downloadable itemized invoice before payment and separate payment receipt after payment.
+- Hospital document configuration: legal details, numbering, logo, tax applicability and currency.
+- Auditable debit/credit notes, discounts/concessions, voids and refunds/reversals.
+- Deposits/advances, cashier shift/close reconciliation, ageing and richer finance reports.
+- Statutory GST/tax and legal invoice review before claiming compliant tax invoices.
+- Later integrate payment gateway and accounting only after reconciliation ownership and failure handling are designed.
+
+**Exit:** front desk and cashier can complete appointment/walk-in, check-in, visit billing, payment, print and patient-ledger recovery without manual database or API knowledge.
+
+### Wave 5 — Complete IPD ADT and bed management
+
+**Repositories:** HeapCare.Api, HeapCare.Web, HeapCare.Local, HeapCare.Doc.
+
+1. Obtain hospital-owner decisions: admission-before-bed, mandatory data, admission/cancellation eligibility, reason codes and discharge authorization.
+2. Decide occupancy versus reservations, bed blocks, housekeeping/readiness, transfers and overrides.
+3. Approve the six-role capability and scope matrix for read/admit/assign/transfer/cancel/discharge.
+4. Implement cancellation and discharge services/routes with transactional history, actor/reason and audit.
+5. Build the Web IPD workspace: admissions, bed board, placement/transfer history, cancellation and discharge.
+6. Complete concurrency, double-booking, site and negative authorization testing.
+7. Only then consider IPD billing hand-off and further clinical modules.
+
+**Exit:** an approved hospital can admit, place, transfer, cancel and discharge through a role-authorized user journey with complete audit history.
+
+### Wave 6 — Advanced clinical and hospital operations modules
+
+These were intentionally outside the initial IPD/OPD slices and must become separate product/clinical decisions rather than placeholder fields.
+
+- Nursing notes and handover.
+- Structured observations/vitals and escalation workflow.
+- Medication orders and Medication Administration Record (MAR).
+- Pharmacy and medication inventory.
+- Laboratory and diagnostics orders/results; LIS/RIS/PACS integration.
+- Clinical discharge summaries, referrals and procedures.
+- Emergency/triage/ICU/theatre workflows if the target hospitals require them.
+- Inventory, procurement and stock management.
+- HR/payroll and workforce operations.
+- Patient portal and patient-facing services.
+
+Each module requires clinical owner, role matrix, data retention, audit, interoperability, failure/reconciliation and workflow acceptance before implementation.
+
+### Wave 7 — Enterprise integrations and patient communication
+
+Currently deferred/out of the initial release:
+
+- ABDM/ABHA and other approved interoperability.
+- TPA/insurance and payer workflows.
+- External payment gateway, accounting and reconciliation.
+- SMS/email/WhatsApp notifications, appointment reminders and delivery tracking.
+- Patient portal, self-service booking and reports.
+- Document storage, upload and secure report access.
+
+These should be prioritized against pilot-hospital needs and approved legal/security requirements; do not build integrations just to increase feature count.
+
+### Wave 8 — Security, performance, accessibility and operational acceptance
+
+Run throughout delivery, with a formal final release gate:
+
+- Complete M6 migration, rollback, fresh-install and populated-upgrade acceptance.
+- Full API permission/scope matrix, audit success/denial/rollback and non-HTTP consumer verification.
+- Qualified threat review and independent penetration test; resolve critical/high findings.
+- Manual WCAG 2.2 AA acceptance for six roles across the OS/browser/assistive-technology matrix in issue #201. Automated CI is regression evidence, not conformance sign-off.
+- Moderated usability sessions with front desk, cashier, doctor, nursing, facility manager and hospital administrator personas.
+- Representative load and concurrency tests: large tenants, multi-hospital users, queue peaks, appointments, billing and audit.
+- Observability SLOs, alerting, support/admin access review, data retention/deletion and incident-response exercises.
+- Validate cache invalidation, database indexes, pagination, background work and graceful provider outages as those capabilities are introduced.
+
+**Exit:** no unresolved critical/high security or data-integrity issues; agreed performance and accessibility goals pass; hospital workflows are accepted by qualified users.
+
+### Wave 9 — Production deployment, recovery and support
+
+**Currently deferred under HeapCare.Doc #197 and HeapCare.Site #9.**
+
+- Select hosting provider, region, data residency and operational owner.
+- Select production OIDC issuer and maintain subject/identity continuity.
+- Domain, DNS, TLS, ingress, WAF, CORS, CSP and email-delivery configuration.
+- Production PostgreSQL TLS, encryption, secret custody and rotation.
+- Encrypted off-site backup, WAL/PITR, retention, RPO/RTO and provider-native restore drills.
+- Deployment pipeline, environment promotion, migration approvals, rollback and release controls.
+- Monitoring, alerting, SLOs, incident response, on-call ownership and customer support process.
+- Legal/privacy/security review and hospital data-processing agreements before real patient data.
+
+Local Docker, CI logical backup/restore and hosted tests are not evidence of provider-native disaster recovery or production readiness.
+
+### Wave 10 — Mobile and OTP (deferred/blocked)
+
+**HeapCare.Mobile #2/#3 and HeapCare.OtpService.**
+
+- Revoke/rotate the historical SMTP credential and complete a fresh threat model first.
+- Approve provider adapter, TTL, resend/attempt limits, distributed rate limits and abuse controls.
+- Approve KMS/HSM envelope encryption, keyed lookup, key rotation, tenant/patient/contact binding, audit and retention.
+- Only then implement OTP service and security tests.
+- Decide mobile scope/platforms and authentication journeys after the web version is complete.
+- Never store/log OTP plaintext or treat successful message delivery as identity verification.
+
+### Low-priority platform portfolio view
+
+A separately permissioned, read-only view for the designated HeapCare platform owner to list Tenant and Hospital/site metadata is documented as low priority. It must not expose patient/clinical information, staff personal data, tenant write actions or impersonation, and must not be hardcoded to a person's email or OIDC subject.
+
+---
+
+## 7. Recommended immediate execution order
+
+1. **Finish M2 lifecycle and Local authorization acceptance** before declaring the identity redesign complete.
+2. Start M3 invitations/provider-neutral lifecycle only after the role-assignment API contract is stable.
+3. Deliver M4 tenant user directory and guided onboarding after M2/M3 API contracts.
+4. Resolve ADR-019 / site scope before enabling a branch/clinic customer model.
+5. Start the Patient Chart and patient billing ledger as the next high-value user-facing vertical slice.
+6. Complete invoice/receipt documents and auditable finance correction workflows.
+7. Obtain hospital IPD policy and complete the ADT/bed workflow without enabling permissions prematurely.
+8. Finish manual accessibility and moderated usability acceptance in parallel with UX changes.
+9. Freeze core web scope, then reopen production deployment, OTP/mobile and integrations as explicit release programmes.
+
+**Do not parallelize work that depends on unresolved authorization, site, clinical or finance decisions.** API contract, UI and Local acceptance may proceed in parallel only after their shared boundary is stable.
+
+---
+
+## 8. Explicit definition of 100% completion
+
+HeapCare should be called 100% complete for the agreed target only when:
+
+- The agreed hospital customer profiles and user-role workflows are delivered.
+- Identity, multiple role assignments, invitations and site scopes are fully implemented, audited and accepted.
+- Patient-first OPD, longitudinal chart, appointments, queue, complete agreed billing and the approved IPD workflow work end-to-end.
+- All explicitly selected extended modules/integrations have approved scope and acceptance evidence; deferred modules are either delivered or formally removed from the target by product decision.
+- Data migration, rollback, access parity, security, audit and tenant isolation pass.
+- Manual accessibility and usability acceptance is signed off.
+- Performance, backup/restore, disaster recovery, deployment, observability and support operations are accepted.
+- Production and mobile/OTP decisions have either been delivered or explicitly excluded from the agreed release target.
+
+A 100% software checklist is not a claim of regulatory compliance or clinical safety certification. Those require separate qualified reviews and hospital approvals.
+
+---
+
+## 9. Repository baseline and recent evidence
+
+### Mainline refs checked
+
+| Repository | Current main HEAD | Latest relevant merged work |
+|---|---|---|
+| HeapCare.Api | `ae5ff67538c18004eb1b5fc2663f93f75818897a` | Assignment-aware role/membership administration (#172/#173) and provider details (#174) |
+| HeapCare.Web | `a636a71301ef5a997554c727a89d37668ab512fe` | Reception handoff, provider display, Queue/Billing/Appointments auto-load (#113–#117) |
+| HeapCare.Doc | `f413f354b23b0244f689d82077d277cc2a96d54e` | QA review and M2 roadmap updates |
+| HeapCare.Local | `111f933f624c8dc0c60b86f18b4f532e2515a53c` | Real-Keycloak identity and multi-tenant acceptance foundation |
+
+No open pull requests were reported across the 11 HeapCare repositories at the time of review.
+
+### Recent merged increments
+
+- API #172 — TenantRoleAdministrationService moved to same-assignment permission/scope and complete-set delegation checks; exact-head Release, 23/23 unit, 287/287 PostgreSQL integration, Docker and migration rehearsal passed.
+- API #173 — TenantMembershipAdministrationService moved to assignment-aware checks; exact rebased-head Release, 23/23 unit, 288/288 PostgreSQL integration, Docker and migration rehearsal passed.
+- API #174 — availability sessions now return provider name and designation; exact-head Release, 23/23 unit, 288/288 PostgreSQL integration, Docker and migration rehearsal passed.
+- Web #113 — provider name/designation in booking and rescheduling selectors; 142/142 unit tests, Chromium E2E, Firefox/WebKit, Docker/CSP passed.
+- Web #114 — direct Reception-to-booking handoff; 143/143 unit tests, Chromium and Docker E2E, Firefox/WebKit, Docker/CSP passed.
+- Web #115 — Queue auto-load; 145/145 unit tests, Chromium and Docker E2E, Firefox/WebKit, Docker/CSP passed.
+- Web #116 — Billing auto-load with safe Department behavior; 148/148 unit tests, Chromium and Docker E2E, Firefox/WebKit, Docker/CSP passed.
+- Web #117 — Appointment list auto-load and filter refresh; 148/148 unit tests, Chromium and Docker E2E, Firefox/WebKit, Docker/CSP passed.
+
+These are exact-head automated test results, not manual hospital-user or production acceptance.
+
+### Principal source documents
+
+- [Product roadmap](roadmap.md)
+- [User-management redesign execution plan](../engineering/user-management-redesign-plan.md)
+- [Assignment-aware consumer migration plan](../engineering/assignment-aware-consumer-migration-plan.md)
+- [Usability and functional-gap review](../engineering/usability-functional-gap-review-2026-11-29.md)
+- [OPD module contract](https://github.com/HeapCare/HeapCare.Api/blob/main/docs/modules/opd/README.md)
+- [Billing module contract](https://github.com/HeapCare/HeapCare.Api/blob/main/docs/modules/billing/README.md)
+- [Appointments module contract](https://github.com/HeapCare/HeapCare.Api/blob/main/docs/modules/appointments/README.md)
+- [IPD module contract](https://github.com/HeapCare/HeapCare.Api/blob/main/docs/modules/inpatient/README.md)
+
+This report is a planning and source-review baseline dated 2026-11-29. Update the scores only when scope, acceptance evidence or delivered capability changes; do not increase them solely because a PR merged.
