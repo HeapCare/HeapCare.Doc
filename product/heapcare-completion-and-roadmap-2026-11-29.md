@@ -36,9 +36,9 @@ The correct product direction is to keep the current .NET/PostgreSQL modular pla
 
 There is no single objective percentage in the repositories. Code-line counts, number of merged PRs and passing CI jobs do not measure product completeness. The estimates below are **scope-weighted planning estimates**, not measured facts.
 
-<badge>78% — foundational web-first roadmap</badge>
+**78% — foundational web-first roadmap**
 
-<badge>58% — full HeapCare target including current deferrals</badge>
+**58% — full HeapCare target including current deferrals**
 
 ### 2.1 Foundational web-first roadmap: approximately 78%
 
