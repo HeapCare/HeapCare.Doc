@@ -22,7 +22,7 @@ HeapCare is a hospital and healthcare information/management platform. This road
 
 **U1 billing gates**
 - HeapCare.Doc #254 is a decision-only gate for patient identity visibility and patient-wise billing ledger access. No billing DTO, search endpoint or role grant may be changed until approved personas, minimum identity fields, same-assignment permission conjunction and selected-hospital discovery scope are decided.
-- HeapCare.Doc #255 tracks operational invoice/receipt print layouts derived from the existing immutable server DTOs. Output must not be represented as a statutory GST/tax invoice. Existing receipt print behavior is retained; the issue adds a dedicated invoice print layout and isolated document print behavior.
+- HeapCare.Doc #255 tracks operational invoice/receipt print acceptance derived from the existing immutable server DTOs. Web PR #131 merged on 2026-11-30 as `342c2cbfa904b5e507652543481fd0195aed709c`; exact-head CI run [#46365329584](https://github.com/HeapCare/HeapCare.Web/actions/runs/46365329584) passed unit tests, production build, Chromium E2E print assertions, real-OIDC suite discovery, Docker build/smoke and Firefox/WebKit browser smoke. The increment verifies isolated invoice/receipt print output, long-description wrapping, line/totals break behavior, hidden receipt print controls and empty optional reconciliation references. Keep #255 open for actual multi-page print-output review and cross-visit leakage acceptance. Output remains operational, not a statutory GST/tax invoice.
 - Do not conflate #254 identity visibility with #255 document printing. They have separate authorization, data and acceptance boundaries.
 
 ## User-management architecture redesign — M1/M2 complete; M3/M4 in progress (2026-11-30)
