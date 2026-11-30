@@ -59,36 +59,31 @@ The requested improvements are valid, but a number of them require new API contr
 
 ### 2.3 Appointments
 
-**Confirmed gaps**
-- The Appointments navigation already renders both the initial-booking workspace and Appointment Management (schedule publishing, listing, rescheduling and cancellation). Reception is the patient search/selection workspace. The selected Patient is held in shared App state and remains available when navigating to Appointments, unless the tenant/hospital context or patient search is reset. The user still has to navigate from Reception to Appointments; there is no booking action directly on each Reception search result.
-- The booking session selector renders session times only. AvailabilitySessionDto exposes ProviderStaffId but not provider display name/designation.
-- The appointment list route requires DepartmentId and a single local date. It supports a status filter and pagination, but not patient ID/name/MRN, provider or date-range search.
-- Appointment list rows show truncated patient and provider IDs rather than readable display names.
-- In the booking workspace, the receptionist must select an existing patient, department and date, then explicitly find availability, select a session/slot and confirm booking.
+**Current implementation and remaining gaps — verified 2026-11-30**
+- Reception provides a permission-gated “Book appointment with selected patient” action. It navigates to the existing booking workspace and preserves the selected Patient in shared App state. A direct quick-book action on the future Patient Chart is not implemented.
+- The booking and reschedule session selectors display provider name and designation alongside session times.
+- Appointment list remains Department + one local date + status + pagination. Patient-name/MRN, provider and date-range search are not implemented.
+- Appointment list rows still display truncated internal Patient/Provider references rather than readable names; identity visibility needs its own role/scope decision.
+- The booking flow still requires patient, Department, date, session and slot selection, but now explains missing prerequisites before availability search.
 
-**Backlog**
-1. Keep booking and schedule management together under the existing Appointments navigation. Reduce the Reception-to-Appointments handoff with a clearly labelled “Book appointment” action after patient selection that navigates to the existing booking panel while preserving the selected patient. Add Patient Chart quick-book actions when the chart exists.
-2. Include provider display name and designation with session time, both when booking and rescheduling.
-3. Extend appointment search with patient, MRN, provider, date range and status while preserving tenant/hospital/department scope and permission checks.
-4. Provide inline prerequisite guidance: no eligible provider assignment, no schedule, no available slots, patient not selected or department not selected. Link the message to the appropriate setup action.
-5. Provide a patient-facing next-appointment lookup through the Patient Chart rather than making staff infer this from a department/date list.
+**Remaining backlog**
+1. Add Patient Chart quick-book actions when the chart and its authorization contract are implemented.
+2. Extend appointment search with patient, MRN, provider and date range only after patient-identity visibility and same-assignment permission rules are accepted; see HeapCare.Doc #254.
+3. Provide a patient-facing next-appointment lookup through the Patient Chart rather than making staff infer this from a Department/date list.
 
 ### 2.4 Overall usability and mental model
 
 **Confirmed / partly confirmed**
 - The primary navigation separates Reception, Patient Registration, Appointments, Staff, Queue, Billing, Facilities, Memberships and Roles & Permissions. Keycloak identity, tenant membership and clinical Staff are separate domain concepts and screens.
-- Queue, Clinical queue, Billing visit selection and Appointment Management require explicit load/refresh actions. Billing defaults its date and first Department but does not automatically load billable visits.
-- Department defaults are inconsistent. The shared App selects a Department automatically only when exactly one Department is available; for multiple Departments it leaves the selection blank. Billing selects the first Department, but still requires the operator to load visits manually.
-- **Correction:** Hospital Overview already auto-refreshes its appointment, queue and collection metrics when its inputs change. However, for multi-department hospitals the operator must choose a Department before department-specific metrics can load. Overview currently presents metrics and shortcuts, not a hospital setup checklist.
-- Some disabled actions have supporting guidance, such as the booking instruction and the required cancellation reason. There is no consistent one-line disabled-state explanation for every primary action.
+- Appointment Management, Queue and Billing automatically load their lists when active and a valid API-authorized Department/date context exists. Manual refresh remains available. Clinical Queue still has an explicit refresh action.
+- The shared App remembers the last Department in tab-scoped session storage, scoped by OIDC issuer/subject + Tenant + Hospital. It restores only a Department still present in the current API-filtered list; a multi-Department hospital has no arbitrary fallback.
+- Hospital Overview has a permission-aware setup checklist for Department structure, MRN policy, aggregate staff assignments, billing service catalogue and manageable team membership. It distinguishes Configured, Review, Setup needed and Not verified; the checklist does not certify clinical, finance or production readiness.
+- Some disabled actions already had specific instructions. HeapCare.Web PR #129 adds a shared prerequisite hint to Booking, Appointment Management, Billing, Queue, Patient Registration, Staff assignment and Clinical signing/queue actions. Its latest CI is in progress; do not mark this slice delivered until the exact PR head passes and merges.
 
-**Backlog**
-1. Patient-first workflow: select/register patient once, then offer Book Appointment, Walk-in Queue, Open Clinical Note, View Bill and Collect Payment actions according to permissions.
-2. Add a hospital onboarding checklist to Overview: facilities, patient identifier policy, staff/provider assignments, service catalogue, schedules and team access.
-3. Use a safe Department default strategy: remember the last valid Department per user/hospital and otherwise ask the user to choose. Do not select an arbitrary Department in a multi-department hospital.
-4. Auto-load today's queue/appointment/visits when a valid context is available, with loading indicators, cancellation of stale requests and explicit manual refresh.
-5. Add consistent contextual hints for disabled primary actions. The hint should identify the missing prerequisite and the next permitted action.
-6. Create a guided team onboarding flow that links login identity, tenant membership, role assignment and optional Staff/provider assignment without conflating the records. Keep privileged identity/role administration separate from clinical staff-directory data where permissions differ.
+**Remaining backlog**
+1. Patient-first workflow: select/register patient once, then offer additional actions such as View Bill and Collect Payment according to permissions. Existing Reception booking, Queue walk-in and Clinical workflows remain separately permission-gated; do not imply a unified Patient Chart exists.
+2. Add consistent contextual hints for any remaining disabled primary actions. HeapCare.Web PR #129 currently covers Booking, Appointment Management, Billing, Queue, Patient Registration, Staff assignment and Clinical queue/signing; verify exact-head CI and merge before treating this U0 item as delivered.
+3. Complete guided team onboarding that links login identity, tenant membership, role assignment and optional Staff/provider assignment without conflating records. Keep privileged identity/role administration separate from clinical staff-directory data.
 
 ## 3. Recommended delivery order
 
@@ -98,14 +93,14 @@ The requested improvements are valid, but a number of them require new API contr
 - **Delivered:** Reception provides a permission-gated “Book appointment with selected patient” action that navigates to the existing booking panel without clearing the selected Patient.
 - **Delivered:** Appointment Management, Queue and Billing auto-load their lists when the relevant workspace is active and a valid Department/date context is available. Multi-department contexts intentionally remain unloaded until the user selects a Department.
 - **Delivered:** the last Department preference is stored in tab-scoped session storage per OIDC issuer/subject + Tenant + Hospital. It is restored only when the current API-filtered Department list still contains it; stale or inaccessible preferences are cleared; a multi-Department hospital never receives an arbitrary default. Merged in HeapCare.Web PR #126.
-- **Still open:** consistent contextual explanations for disabled primary actions and a Hospital Overview setup checklist.
-- Keep Overview's existing auto-refresh behavior; the setup checklist remains a separate guided-onboarding task.
+- **Delivered:** Hospital Overview setup checklist merged in Web PR #128 (`8805d98d9cd2429fc8469c558cb8459882d0bc42`); exact-head CI #46341197590 passed tests, build, Chromium E2E, OIDC suite discovery, Docker/CSP and Firefox/WebKit smoke.
+- **In progress:** consistent contextual explanations for disabled primary actions in Web PR #129. Wait for exact latest-head CI and merge before marking delivered.
+- **Still required:** moderated workflow review with front-desk, billing and clinical users. Automated browser smoke is not evidence that a hospital user can complete each task unaided.
 
 ### U1 — Billing identity, documents and ledger foundation
-- Decide identity permission requirements and safe fallback.
-- Add patient identity to billing visit/record views for authorized users.
-- Implement an immutable invoice print/PDF view and a payment receipt print/PDF view.
-- Add patient billing ledger/search API and UI.
+- **Decision gate:** HeapCare.Doc #254 defines which finance/reception personas may see minimum patient identity, how `billing.invoice.read` and `patient.identity.read` must combine on the same active assignment, and the selected-hospital search boundary. Do not change DTOs, role grants or identity visibility before approval.
+- **Document output:** HeapCare.Doc #255 tracks an operational invoice print view and payment-receipt print view from existing immutable server DTOs. Output must not be described as a statutory GST/tax invoice.
+- Add a bounded patient-wise billing ledger/search API and UI only after #254 is approved and positive/negative PostgreSQL + Local real-Keycloak tests enforce same-assignment scope.
 - Define post-issue adjustment, void, credit-note and refund domain events before exposing controls.
 
 ### U2 — Patient Chart and clinical history
@@ -134,13 +129,12 @@ This update checks current HeapCare.Web/API main after the M3/M4 PR merges. Thes
 
 ### U0 work that remains
 
-- Add consistent prerequisite explanations for disabled primary actions across modules.
-- Add a hospital setup checklist to Overview (facility hierarchy, patient identifier policy, staff/provider assignments, service catalogue, schedules and team access).
+- Complete and merge Web PR #129 after its latest exact-head CI passes; this is the remaining automated U0 usability increment at this checkpoint.
 - Conduct moderated workflow review with front-desk, billing and clinical users. Automated browser smoke is not evidence that a hospital user can complete each task unaided.
 
 ### U1/U2/U3 gaps remain open
 
-The billing, Patient Chart, longitudinal clinical history and guided onboarding gaps described above remain open. In particular, the merged U0 changes do not add patient-wise ledger search, invoice print/PDF, financial correction events, patient-chart history, structured vitals/allergies, prescriptions or diagnostic orders. Those need their separate data, permission, clinical and financial design decisions; do not mark them as delivered based on the U0 navigation/selection improvements.
+The billing identity/document/ledger, Patient Chart, longitudinal clinical history and guided onboarding gaps described above remain open. In particular, the merged U0 changes do not add patient-wise ledger search, invoice print/PDF, financial correction events, patient-chart history, structured vitals/allergies, prescriptions or diagnostic orders. Those need their separate data, permission, clinical and financial design decisions; do not mark them as delivered based on the U0 navigation/selection improvements.
 ## 4. Non-negotiable design guardrails
 
 - Preserve tenant, hospital and department isolation. No cross-tenant patient or billing search.
