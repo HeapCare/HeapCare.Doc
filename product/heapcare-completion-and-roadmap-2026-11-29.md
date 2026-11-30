@@ -489,3 +489,17 @@ This report is a planning and source-review baseline dated 2026-11-29. Update th
 **Still not complete:** production invitation email delivery/outbox and retry/bounce handling; remaining provider account recovery/session-revocation lifecycle; platform onboarding/user-directory polish; FacilitySite/branch/clinic decisions; IPD clinical permission/workflow approval; production identity-provider and deployment readiness. IPD permissions remain non-assignable and fail-closed.
 
 M3 should be reported as **partially delivered**, not 100% complete, until production delivery and provider lifecycle controls are implemented and verified.
+
+## Follow-up scope addition — 2026-11-30: doctor identity and e-prescribing
+
+A focused clinical workstream has been added to the full HeapCare target. The current ClinicalUser role and OPD encounter draft/sign/amend foundation do **not** constitute a verified doctor account or an operational e-prescribing workflow.
+
+New tracked product work:
+- [HeapCare.Doc #245](https://github.com/HeapCare/HeapCare.Doc/issues/245) — product/clinical epic for doctor identity, credential and hospital-specific privilege, Patient Chart, diagnosis, e-prescription lifecycle and pharmacy hand-off.
+- [HeapCare.Api #179](https://github.com/HeapCare/HeapCare.Api/issues/179) — identity/profile linkage, privilege checks, prescription API, immutable signing/correction, audit and pharmacy hand-off contract.
+- [HeapCare.Web #121](https://github.com/HeapCare/HeapCare.Web/issues/121) — doctor dashboard, Patient Chart, consultation and prescription authoring/review/sign.
+- [HeapCare.Local #57](https://github.com/HeapCare/HeapCare.Local/issues/57) — real-Keycloak/PostgreSQL/browser end-to-end acceptance and negative authorization.
+
+The scope is reflected in [Product Blueprint v1](blueprint-v1.md), [the doctor workflow specification](workflows/doctor-login-consultation-and-prescribing.md), [ADR-021](../architecture/decisions/ADR-021-doctor-identity-clinical-privileges-and-prescriptions.md), [the module catalogue](module-catalogue.md) and [the visual HTML addendum](doctor-clinical-workflow-addendum.html).
+
+This addition does not change the historic 2026-11-29 completion estimates. It makes the target denominator more explicit. Existing roles remain fail-closed for prescribing until the clinical responsibility matrix, privilege policy and positive/negative tests are accepted. Prescribing, pharmacist dispensing and nursing medication administration remain separate workflows. No clinical, legal, privacy or production approval is implied.

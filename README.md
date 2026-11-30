@@ -21,6 +21,9 @@ HeapCare is an India-focused hospital information and management platform for ho
 - [Requirements lifecycle](product/requirements-lifecycle.md)
 - [Patient registration workflow](product/workflows/patient-registration.md)
 - [Staff and provider management workflow](product/workflows/staff-and-provider-management.md)
+- [Doctor login, consultation and electronic-prescribing workflow](product/workflows/doctor-login-consultation-and-prescribing.md) — individual doctor identity, credential/privilege model, Patient Chart, signed prescription and pharmacy hand-off.
+- [ADR-021: Doctor identity, clinical privileges and electronic prescriptions](architecture/decisions/ADR-021-doctor-identity-clinical-privileges-and-prescriptions.md) — proposed boundaries and acceptance requirements.
+- [Doctor & clinical workflow HTML addendum](product/doctor-clinical-workflow-addendum.html) — visual journey and hand-off diagrams.
 - [Appointments, walk-ins, check-in and queue workflow](product/workflows/appointments-and-queue.md)
 - [Reception and clinical workspace UX foundation](product/workflows/reception-and-clinical-workspace-ux.md)
 - [Enterprise experience uplift](product/design/enterprise-experience-uplift.md) — visual quality direction, design-system foundations and the Phase 5 refinement sequence.
