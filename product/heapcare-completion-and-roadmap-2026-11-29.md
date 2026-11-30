@@ -213,26 +213,31 @@ The solution is a properly permissioned Patient Chart and contextual identity pr
 
 ---
 
-## 5. Open issue register as of 2026-11-29
+## 5. Open issue register as of 2026-11-30
 
-All 11 HeapCare repositories were checked. **No open pull requests were reported** at the time of this review. Work is currently tracked in the following open issues:
+All 11 HeapCare repositories were checked. **There are currently no open pull requests** in the organization; Web PRs #131–#133 are merged. The remaining 17 open issues are product, security, clinical, accessibility or explicitly deferred work:
 
-| Repository | Issue | Status / purpose |
+| Repository | Issue | Current status / purpose |
 |---|---:|---|
-| HeapCare.Doc | #228 | Identity/role redesign epic; remains open as the parent tracker. |
-| HeapCare.Api | #159 | Identity registry and independent assignment lifecycle; M1 complete, M2 partly complete. |
-| HeapCare.Api | #160 | Provider-neutral invitations and identity lifecycle (M3); not implemented. |
-| HeapCare.Local | #51 | Integrated real-Keycloak, migration and multiple-assignment acceptance; remaining acceptance open. |
-| HeapCare.Web | #110 | Multiple assignment and invitation administration UI (M4); not complete. |
-| HeapCare.Doc | #198 | FacilitySite / branch / campus / clinic hierarchy and scope policy. |
-| HeapCare.Doc | #200 | IPD admission-to-discharge and bed-management workflow; policy and user-facing scope remain incomplete. |
+| HeapCare.Doc | #228 | Parent identity/organization redesign epic; M1/M2 implementation complete for approved scope; M3/M4 partial; M5 gated. |
+| HeapCare.Api | #160 | M3 invitation/provider lifecycle follow-up; core invitation/provider status flows merged, outbound delivery/password recovery remain NotConfigured. |
+| HeapCare.Web | #110 | M4 user administration; invitation-first People & Access and assignment history merged; first TenantAdmin invite/activation and integrated approval flow remain. |
+| HeapCare.Api | #180 | Security gate to split non-clinical and clinical system-role assignment authority before TenantAdmin can be enabled. |
+| HeapCare.Doc | #198 | FacilitySite / branch / campus / clinic ownership, scope inheritance, patient-sharing, MRN and finance decisions pending. |
+| HeapCare.Doc | #200 | IPD policy and admission-to-discharge workflow; current API foundation remains ungranted and Web workflow is absent. |
 | HeapCare.Doc | #201 | Manual WCAG 2.2 AA acceptance for six roles across OS/browser/screen-reader combinations. |
-| HeapCare.Doc | #197 | Production identity, hosting, security, backups and recovery; explicitly deferred. |
+| HeapCare.Doc | #254 | Decision-only gate for patient identity visibility and patient-wise billing ledger access. |
+| HeapCare.Doc | #255 | Automated Web print/cross-visit/multi-page acceptance merged; final local visual/integrated acceptance and hospital document sign-off remain. |
+| HeapCare.Doc | #245 | Doctor identity, credentials, clinical privileges and e-prescribing product/clinical epic; not implemented. |
+| HeapCare.Api | #179 | API implementation for clinician identity linkage, privileges and e-prescribing; approval-gated. |
+| HeapCare.Web | #121 | Doctor dashboard, Patient Chart and e-prescription workspace; depends on approved clinical/API contracts. |
+| HeapCare.Local | #57 | Integrated doctor/privilege/prescription acceptance; depends on approved clinical workflow and implementation. |
+| HeapCare.Doc | #197 | Production identity, hosting, security, provider-native backups and recovery; explicitly deferred until local product completion. |
 | HeapCare.Site | #9 | Domain purchase and public-site deployment; explicitly deferred. |
 | HeapCare.Mobile | #2 | OTP service security approval; blocked pending credential rotation, threat model, provider, KMS, abuse controls and privacy decisions. |
-| HeapCare.Mobile | #3 | Mobile/OTP application planning; explicitly deferred until the web release and OTP security gates are complete. |
+| HeapCare.Mobile | #3 | Mobile/OTP planning; deferred until the web release and OTP security gates are complete. |
 
-The identity epic #228 still has its broad M0–M6 checklist. Use the detailed execution plan and this report as the current implementation status; do not assume the epic checklist itself reflects every merged increment.
+Closed issues such as API #159 and Local #51 are no longer listed as open blockers. Do not infer that an open parent epic means every child implementation item is still outstanding; use the current roadmap and exact issue acceptance criteria.
 
 ---
 
