@@ -3,7 +3,7 @@
 - **Status:** Proposed — requires product and hospital-operations review; not accepted for implementation.
 - **Date:** 2026-11-28
 - **Decision owners:** HeapCare Product & Engineering with hospital operations, clinical and finance stakeholders.
-- **Related:** [ADR-006: Tenant, Organization and Patient Data Boundaries](ADR-006-tenant-organization-patient-boundaries.md), [ADR-018: Inpatient ADT and Bed-Management Boundaries](ADR-018-inpatient-ADT-bed-management-boundaries.md), HeapCare.Doc issue #198.
+- **Related:** [ADR-006: Tenant, Organization and Patient Data Boundaries](ADR-006-tenant-organization-patient-boundaries.md), [ADR-018: Inpatient ADT and Bed-Management Boundaries](ADR-018-inpatient-ADT-bed-management-boundaries.md), HeapCare.Doc issue #198, and the [Facility Site, Operating Facility and Patient-Access Decision Worksheet](../../product/decisions/facility-site-organization-and-access-decision.md).
 
 ## Context
 
@@ -40,7 +40,7 @@ Introduce explicit physical operating locations without changing the meaning of 
 
 **Recommended for detailed design, not yet approved.** Introduce a Tenant-owned site registry for physical operating locations, while retaining the current Hospital entity as the hospital-specific operational model during a compatibility period. A one-to-one mapping can represent every existing Hospital as a Hospital-type site. New clinic/branch/campus sites can be represented without pretending they are physical hospitals.
 
-This option is the most flexible but requires a carefully staged transition of operational ownership and authorization.
+This option is the most flexible but requires a carefully staged transition of operational ownership and authorization. The linked [Facility Site, Operating Facility and Patient-Access Decision Worksheet](../../product/decisions/facility-site-organization-and-access-decision.md) proposes an additional distinction between the operational CareFacility (the owner of registrations, encounters and billing) and the physical FacilitySite where care is delivered. This is a target option for pilot review, not an accepted entity model or runtime change.
 
 ## Proposed target concepts
 
@@ -132,6 +132,8 @@ If Option C is accepted, implement the change as separate, reviewable increments
 Every schema step requires EF model snapshot updates, fresh-install and upgrade migration rehearsal, PostgreSQL integration tests, tenant/site isolation tests and Local real-Keycloak verification. No destructive migration is implied by this proposal.
 
 ## Required product decisions before acceptance
+
+Use the [Facility Site, Operating Facility and Patient-Access Decision Worksheet](../../product/decisions/facility-site-organization-and-access-decision.md) to record the pilot organization's answers, including whether an independent clinic is its own operational CareFacility or simply a service location of a Hospital. The worksheet also defines representative positive/negative scenarios and the proposed phased migration without replacing HospitalId contracts.
 
 - Is a branch a child physical site of a Hospital or an independent operating site under the Tenant?
 - Can a Clinic be a top-level Tenant site, or must every clinic be affiliated with a Hospital?

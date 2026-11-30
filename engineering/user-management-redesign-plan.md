@@ -18,7 +18,7 @@
 - **TenantAdmin permission/delegation decision:** [TenantAdmin permission and delegation decision worksheet](../product/decisions/tenant-admin-permission-and-delegation-decision.md) — proposed least-privilege role and required split between non-clinical and clinical system-role assignment; no runtime grants are authorized.
 - **Local real-Keycloak and migration acceptance:** [HeapCare.Local #51](https://github.com/HeapCare/HeapCare.Local/issues/51)
 - **M3 invitation/provider contract:** [Tenant Invitation and Provider Lifecycle Implementation Plan](tenant-invitation-and-provider-lifecycle-implementation-plan.md)
-- **FacilitySite dependency:** [HeapCare.Doc #198](https://github.com/HeapCare/HeapCare.Doc/issues/198)
+- **FacilitySite dependency:** [HeapCare.Doc #198](https://github.com/HeapCare/HeapCare.Doc/issues/198) — see the [Facility Site, Operating Facility and Patient-Access Decision Worksheet](../product/decisions/facility-site-organization-and-access-decision.md) for proposed CareFacility/FacilitySite boundaries, patient-registration/MRN ownership and pilot approval scenarios.
 - **Portfolio overview:** documented low-priority requirement in ADR-020; intentionally not an implementation issue in the current critical path.
 
 ## Objective
@@ -243,6 +243,7 @@ TenantAdmin remains gated on the approved permission/delegation matrix in [the T
 
 **Repositories:** HeapCare.Api; HeapCare.Web; HeapCare.Local; HeapCare.Doc.
 
+- Use the [Facility Site, Operating Facility and Patient-Access Decision Worksheet](../product/decisions/facility-site-organization-and-access-decision.md) to record the representative pilot hierarchy and resolve the operational CareFacility vs physical FacilitySite boundary.
 - Resolve the open clinic, branch, campus, department, patient-registration, MRN, staff, scheduling, billing and reporting decisions in ADR-019 / issue #198.
 - Only after acceptance, add FacilitySite as an additive registry and backfill each existing Hospital to one Hospital-type site.
 - Introduce explicit site role scopes without implicit parent/child permission inheritance.
