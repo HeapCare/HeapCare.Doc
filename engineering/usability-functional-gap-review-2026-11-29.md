@@ -93,12 +93,13 @@ The requested improvements are valid, but a number of them require new API contr
 ## 3. Recommended delivery order
 
 ### U0 — Low-risk workflow improvements
-- Show provider name/designation in availability sessions and reschedule options.
-- Add explicit no-provider/no-schedule empty states in booking and scheduling.
-- Improve default Department selection using the last valid user/hospital choice.
-- Auto-load queue and appointments after a valid context is selected; auto-load billable visits when entering Billing with a valid Department/date.
-- Add contextual disabled-action hints.
-- Keep Overview's existing auto-refresh behavior and add onboarding checklist separately.
+- **Delivered:** provider name/designation appear in booking availability sessions and reschedule options. The availability-session contract includes both fields, and the booking/reschedule selectors render them.
+- **Delivered:** Appointment Management explains when no active provider assignment exists for the selected department/date; booking distinguishes no published sessions from a session with no available slots.
+- **Delivered:** Reception provides a permission-gated “Book appointment with selected patient” action that navigates to the existing booking panel without clearing the selected Patient.
+- **Delivered:** Appointment Management, Queue and Billing auto-load their lists when the relevant workspace is active and a valid Department/date context is available. Multi-department contexts intentionally remain unloaded until the user selects a Department.
+- **Delivered:** the last Department preference is stored in tab-scoped session storage per OIDC issuer/subject + Tenant + Hospital. It is restored only when the current API-filtered Department list still contains it; stale or inaccessible preferences are cleared; a multi-Department hospital never receives an arbitrary default. Merged in HeapCare.Web PR #126.
+- **Still open:** consistent contextual explanations for disabled primary actions and a Hospital Overview setup checklist.
+- Keep Overview's existing auto-refresh behavior; the setup checklist remains a separate guided-onboarding task.
 
 ### U1 — Billing identity, documents and ledger foundation
 - Decide identity permission requirements and safe fallback.
@@ -119,6 +120,27 @@ The requested improvements are valid, but a number of them require new API contr
 - Add guided team onboarding.
 - Complete usability testing with real front-desk, billing and clinical users.
 
+## 3.1 Current implementation verification — 2026-11-30
+
+This update checks current HeapCare.Web/API main after the M3/M4 PR merges. These are source-code findings, not moderated hospital-user test results.
+
+### U0 items already delivered
+
+1. **Reception → booking handoff:** Reception offers “Book appointment with selected patient” only when a patient is selected and the current membership has appointment.manage. The App navigates to the existing booking workspace and retains the selected Patient in shared application state.
+2. **Provider display:** the availability-session contract includes provider name and designation. Booking and rescheduling selectors render both.
+3. **Provider/schedule empty states:** Appointment Management explains when there is no active provider assignment for the selected department/date. Booking distinguishes no published sessions from a session with no available slots.
+4. **Automatic list loading:** Appointment Management loads appointments when active with read permission and a valid Department/date/status context. Queue loads when active with queue-read permission and a valid Department/date context. Billing loads eligible billable visits when active with invoice-read permission and a valid Department/business-date context. Manual refresh remains available.
+5. **Department memory:** Web PR #126 is merged as ac90298c559c63e95b38c5cd8dda9265d5f48b65. The preference is scoped by OIDC issuer/subject, Tenant and Hospital, saved in tab-scoped session storage, and restored only if the selected Department remains in the current API-filtered list. If a stored Department is no longer authorized, HeapCare clears it; a multi-Department hospital remains unselected rather than choosing arbitrarily. Appointment Management, Billing and Clinical share the selected Department with the main workspace.
+
+### U0 work that remains
+
+- Add consistent prerequisite explanations for disabled primary actions across modules.
+- Add a hospital setup checklist to Overview (facility hierarchy, patient identifier policy, staff/provider assignments, service catalogue, schedules and team access).
+- Conduct moderated workflow review with front-desk, billing and clinical users. Automated browser smoke is not evidence that a hospital user can complete each task unaided.
+
+### U1/U2/U3 gaps remain open
+
+The billing, Patient Chart, longitudinal clinical history and guided onboarding gaps described above remain open. In particular, the merged U0 changes do not add patient-wise ledger search, invoice print/PDF, financial correction events, patient-chart history, structured vitals/allergies, prescriptions or diagnostic orders. Those need their separate data, permission, clinical and financial design decisions; do not mark them as delivered based on the U0 navigation/selection improvements.
 ## 4. Non-negotiable design guardrails
 
 - Preserve tenant, hospital and department isolation. No cross-tenant patient or billing search.
@@ -136,4 +158,4 @@ The requested improvements are valid, but a number of them require new API contr
 - HeapCare.Api: `BillingEndpoints.cs`, `BillingContracts.cs`, `BillingService.cs`, `AppointmentEndpoints.cs`, `AppointmentContracts.cs`, `QueueContracts.cs`, `PatientEndpoints.cs`, `PatientContracts.cs`, `OpdEncounterEndpoints.cs`, `OpdEncounterContracts.cs`, `OpdEncounterService.cs`, `OpdEncounterEntities.cs`.
 - HeapCare.Web: `BillingWorkspace.tsx`, `AppointmentBookingWorkspace.tsx`, `AppointmentManagement.tsx`, `ReceptionWorkspace.tsx`, `QueueWorkspace.tsx`, `QueueEntryRow.tsx`, `ClinicalQueueRow.tsx`, `HospitalOverview.tsx`, `PatientRegistrationWorkspace.tsx`, `PatientSearchResults.tsx`, `src/app/App.tsx`, `src/styles.css`, `src/api/heapcare.ts`.
 
-This review identifies source-backed implementation gaps; it does not replace a moderated usability study with hospital users or legal/clinical approval of financial and clinical workflows.
+This review and the 2026-11-30 status update identify source-backed implementation gaps; they do not replace a moderated usability study with hospital users or legal/clinical approval of financial and clinical workflows.
