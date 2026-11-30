@@ -13,11 +13,11 @@ The assessment below has been reconciled with the 2026-11-30 main branches and c
 
 ### Merged since the previous assessment
 
-- **Identity M2 is now complete for the approved scope.** Multiple independently scoped role assignments, same-assignment authorization, lifecycle APIs, assignment history, Web administration and Local real-Keycloak/PostgreSQL acceptance are merged. Legacy membership role/scope fields remain compatibility adapters; final retirement/global cutover is still a release gate.
-- **M3/M4 are partially delivered, not absent.** Tenant-bound invitation persistence/API, invitation administration, local real-Keycloak acceptance, provider disable/re-enable/session handling, invitation-first People & Access and assignment-history UI are merged. Outbound email/password recovery remain NotConfigured; first TenantAdmin invitation/activation is blocked pending permission/delegation approval and the non-clinical/clinical system-role assignment split.
+- **Identity M1/M2 are complete for the approved scope.** Multiple independently scoped role assignments, same-assignment authorization, lifecycle APIs, assignment history, Web administration and API/Local real-Keycloak/PostgreSQL acceptance are merged. The real-OIDC UI scenario now targets the seeded FacilityViewer membership and creates/revokes a separate Department-scoped FacilityManager assignment (Web PR #141). Legacy membership role/scope fields remain compatibility adapters; final retirement/global cutover is still a release gate.
+- **M3/M4 are partially delivered, not absent.** Tenant-bound invitation persistence/API, invitation administration, local real-Keycloak acceptance, provider disable/re-enable/session handling, invitation-first People & Access and assignment-history UI are merged. People & Access now lazy-loads membership, role, invitation and department data only when opened (Web PR #140). Outbound email/password recovery remain NotConfigured; first TenantAdmin invitation/activation is blocked pending permission/delegation approval and the non-clinical/clinical system-role assignment split.
 - **Web usability U0 improvements are merged.** Hospital Overview includes a permission-aware setup checklist; common disabled actions explain missing prerequisites; Billing, Queue and Appointments auto-load when the current authorized context is valid.
-- **Billing print and visit isolation are now automated and merged.** Web PR #131 verifies selected-document print isolation, wrapping, print-break rules and optional receipt references. PR #132 resets visit-specific unsent cashier state when a visit changes. PR #133 verifies cross-visit invoice/receipt isolation and multi-page A4 PDF output. Exact PR workflow [#46367338847](https://github.com/HeapCare/HeapCare.Web/actions/runs/46367338847) passed unit tests, production build, Chromium E2E, OIDC suite discovery, Firefox/WebKit smoke, Docker build/smoke and cleanup.
-- **Current PR state:** no open pull requests were found across the HeapCare organization at this review. Billing PRs #131–#133 are merged.
+- **Billing print and visit isolation are now automated and merged.** Web PR #131 verifies selected-document print isolation, wrapping, print-break rules and optional receipt references. PR #132 resets visit-specific unsent cashier state when a visit changes. PR #133 verifies cross-visit invoice/receipt isolation and multi-page A4 PDF output. PR #137 adds real-Keycloak paid-invoice printing and a partially-paid INR 200/INR 300-balance browser regression. Web exact-head CI passed unit/build, Chromium E2E, OIDC suite discovery, Firefox/WebKit smoke, Docker/CSP smoke and cleanup; Local PR #60 is replaying the invoice print on the full Keycloak/PostgreSQL stack. Issue #255 remains open for integrated local acceptance and finance-owner review.
+- **Current PR state:** exactly one open PR remains: [HeapCare.Local #60](https://github.com/HeapCare/HeapCare.Local/pull/60), the integrated real-Keycloak/PostgreSQL keyboard and billing acceptance replay. Web PRs #137–#141 are merged. Local run [#46386145062](https://github.com/HeapCare/HeapCare.Local/actions/runs/46386145062) is the current full-stack verification against Web main `5a2a919691267c0dbd364755b93419558f528553`.
 
 ### What did not change
 
@@ -45,7 +45,7 @@ The correct product direction is to keep the current .NET/PostgreSQL modular pla
 
 | Question | Assessment |
 |---|---|
-| Is the architecture a sound foundation? | **Yes, with important M2/M3/M5 completion still required.** |
+| Is the architecture a sound foundation? | **Yes. M1/M2 are complete for the approved scope; M3/M4 are partial and M5 remains gated.** |
 | Can an independent hospital configure and use the implemented OPD basics? | **Technically, with administrator setup and training; usability acceptance remains incomplete.** |
 | Will a first-time receptionist understand the full patient journey without help? | **Not reliably yet.** |
 | Is there a usable longitudinal Patient Chart? | **No.** |
@@ -53,7 +53,7 @@ The correct product direction is to keep the current .NET/PostgreSQL modular pla
 | Is IPD ready for hospital users? | **No. The API foundation is implemented but all IPD routes remain ungranted and workflow policy is incomplete.** |
 | Can one customer tenant operate multiple hospitals? | **Yes at the current Tenant → Hospital level.** |
 | Are branches/campuses/clinics first-class sites with defined access inheritance? | **No; ADR-019 / issue #198 remains open.** |
-| Is identity invitation and multiple-role lifecycle complete? | **No. M1 is complete; M2 is partly implemented; M3/M4 remain.** |
+| Is identity invitation and multiple-role lifecycle complete? | **Partially. M1/M2 are complete for the approved scope; M3/M4 remain partial and first TenantAdmin onboarding is approval-gated.** |
 | Is the product production or hospital-pilot approved? | **No. Local development/automated acceptance is not production or clinical sign-off.** |
 
 ---
@@ -215,19 +215,19 @@ The solution is a properly permissioned Patient Chart and contextual identity pr
 
 ## 5. Open issue register as of 2026-11-30
 
-All 11 HeapCare repositories were checked. **There are currently no open pull requests** in the organization; Web PRs #131–#133 are merged. The remaining 17 open issues are product, security, clinical, accessibility or explicitly deferred work:
+All 11 HeapCare repositories were checked on 2026-11-30. **Exactly one pull request is open: HeapCare.Local #60.** Web PRs #137–#141 are merged. The remaining 17 open issues are product, security, clinical, accessibility or explicitly deferred work:
 
 | Repository | Issue | Current status / purpose |
 |---|---:|---|
-| HeapCare.Doc | #228 | Parent identity/organization redesign epic; M1/M2 implementation complete for approved scope; M3/M4 partial; M5 gated. |
+| HeapCare.Doc | #228 | Parent identity/organization redesign epic; M1/M2 complete for approved scope; M3/M4 partial; M5 gated; PR #140/#141 Web increments merged and Local #60 integrated replay pending. |
 | HeapCare.Api | #160 | M3 invitation/provider lifecycle follow-up; core invitation/provider status flows merged, outbound delivery/password recovery remain NotConfigured. |
-| HeapCare.Web | #110 | M4 user administration; invitation-first People & Access and assignment history merged; first TenantAdmin invite/activation and integrated approval flow remain. |
+| HeapCare.Web | #110 | M4 user administration; invitation-first People & Access, assignment history and lazy loading merged; role-assignment UI is aligned to the Local fixture; first TenantAdmin invite/activation and approved delegation flow remain. |
 | HeapCare.Api | #180 | Security gate to split non-clinical and clinical system-role assignment authority before TenantAdmin can be enabled. |
 | HeapCare.Doc | #198 | FacilitySite / branch / campus / clinic ownership, scope inheritance, patient-sharing, MRN and finance decisions pending. |
 | HeapCare.Doc | #200 | IPD policy and admission-to-discharge workflow; current API foundation remains ungranted and Web workflow is absent. |
 | HeapCare.Doc | #201 | Manual WCAG 2.2 AA acceptance for six roles across OS/browser/screen-reader combinations. |
 | HeapCare.Doc | #254 | Decision-only gate for patient identity visibility and patient-wise billing ledger access. |
-| HeapCare.Doc | #255 | Automated Web print/cross-visit/multi-page acceptance merged; final local visual/integrated acceptance and hospital document sign-off remain. |
+| HeapCare.Doc | #255 | Web print/cross-visit/multi-page, real-OIDC paid invoice and partially-paid print tests merged; Local real-Keycloak/PostgreSQL print replay and pilot-finance document sign-off remain. |
 | HeapCare.Doc | #245 | Doctor identity, credentials, clinical privileges and e-prescribing product/clinical epic; not implemented. |
 | HeapCare.Api | #179 | API implementation for clinician identity linkage, privileges and e-prescribing; approval-gated. |
 | HeapCare.Web | #121 | Doctor dashboard, Patient Chart and e-prescription workspace; depends on approved clinical/API contracts. |
@@ -482,7 +482,7 @@ A 100% software checklist is not a claim of regulatory compliance or clinical sa
 | HeapCare.Doc | `f413f354b23b0244f689d82077d277cc2a96d54e` | QA review and M2 roadmap updates |
 | HeapCare.Local | `111f933f624c8dc0c60b86f18b4f532e2515a53c` | Real-Keycloak identity and multi-tenant acceptance foundation |
 
-No open pull requests were reported across the 11 HeapCare repositories at the time of review.
+Exactly one pull request was open across the 11 HeapCare repositories at the latest 2026-11-30 refresh: HeapCare.Local #60. Web PRs #137–#141 are merged.
 
 ### Recent merged increments
 
