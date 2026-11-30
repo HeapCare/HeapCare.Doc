@@ -12,7 +12,7 @@
 - **Compatibility inventory:** [engineering/user-management-compatibility-inventory.md](user-management-compatibility-inventory.md) — API/Web dependency map for current identity, role, scope and authorization consumers.
 - **M2 authorization contract:** [engineering/assignment-aware-authorization-contract.md](assignment-aware-authorization-contract.md) — permission and resource scope must be evaluated together on the same active role assignment.
 - **Current operation/permission map:** [engineering/operation-permission-route-matrix.md](operation-permission-route-matrix.md) — endpoint-level route policies and canonical permission codes across the existing API modules.
-- **API identity and role-assignment migration:** [HeapCare.Api #159](https://github.com/HeapCare/HeapCare.Api/issues/159)
+- **API identity and role-assignment migration:** [HeapCare.Api #159](https://github.com/HeapCare/HeapCare.Api/issues/159) — closed as completed after M1/M2 API and integrated Local acceptance.
 - **API identity lifecycle and invitations:** [HeapCare.Api #160](https://github.com/HeapCare/HeapCare.Api/issues/160)
 - **Web administration workflows:** [HeapCare.Web #110](https://github.com/HeapCare/HeapCare.Web/issues/110)
 - **Local real-Keycloak and migration acceptance:** [HeapCare.Local #51](https://github.com/HeapCare/HeapCare.Local/issues/51)
@@ -319,7 +319,7 @@ Update this plan and HeapCare.Doc roadmap when each milestone changes state. Rep
 - **M2 independent role assignment lifecycle:** API persistence, assignment-aware authorization snapshots, same-assignment permission/scope evaluation, operational service migration, control-plane delegation, and independent list/create/scope-update/revoke/expire APIs are merged. Legacy membership Role/Scopes remain compatibility adapters; new assignment history is append-only.
 - **M3 invitation API and persistence:** HeapCare.Api PR #178 is merged. The EF migration `20261129173901_AddTenantInvitations` was generated from the live model. API Release build, EF model-drift check, PostgreSQL integration/unit suite (291 tests), Docker Integration Verification, and fresh/populated PostgreSQL migration rehearsal passed.
 - **M3 real identity acceptance:** HeapCare.Local PR #56 is merged. Full nine-service Compose acceptance passed against HeapCare.Api `main`, including real Keycloak-issued identities, verified-email matching, single-use redemption, multiple independently scoped role assignments, same-assignment scope isolation, Chromium PKCE browser acceptance, Firefox/WebKit accessibility baseline, and PostgreSQL backup/restore.
-- **M3 Web administration experience:** HeapCare.Web PR #119 adds invitation creation/list/resend/revoke/expire in the tenant membership workspace, including independent per-role scopes and explicit “delivery not configured” messaging. Unit tests, TypeScript production build, Chromium E2E, Firefox/WebKit accessibility checks, and Docker smoke checks passed on the PR head. Merge remains a release dependency for exposing the workspace change on Web main.
+- **M3 Web administration experience:** HeapCare.Web PR #119 is merged as `c8be2269cc152a57439df3fa8f5572b79954cc83`. It adds invitation creation/list/resend/revoke/expire in the tenant membership workspace, including independent per-role scopes and explicit “delivery not configured” messaging. The merged invitation panel is now the primary Web-side M3 invitation surface.
 
 ### Security and delivery boundaries retained
 
@@ -333,8 +333,44 @@ Update this plan and HeapCare.Doc roadmap when each milestone changes state. Rep
 
 1. Configure and security-review a production invitation delivery provider (templates, retry/outbox, bounce/invalid-address handling, privacy-safe telemetry and rate limits).
 2. Complete provider account lifecycle operations that are still outside the current local provider-administration adapter, including approved recovery/session-revocation workflows and failure/retry behavior.
-3. Merge Web PR #119 and verify its deployment-independent runtime against the merged API contract.
+3. Verify the merged Web invitation panel (PR #119) against the merged API contract and continue its end-to-end Local acceptance.
 4. Add invitation access-review/reporting UX and administrative audit-history views.
-5. Continue the M4 platform onboarding and tenant user-directory experience; do not equate tenant, hospital, branch or clinic records.
+5. Continue the M4 platform onboarding and tenant user-directory experience; do not equate tenant, hospital, branch or clinic records. Web PR #122 is the active invitation-first usability refinement.
 
-**Exit:** M3 is partially delivered, not fully closed, until delivery-provider operations and the outstanding provider identity lifecycle/recovery controls are implemented and verified. M4 remains in progress after the Web invitation panel is merged.
+**Exit:** M3 is partially delivered, not fully closed, until delivery-provider operations and the outstanding provider identity lifecycle/recovery controls are implemented or explicitly deferred by product/security owners. M4 remains in progress after the Web invitation panel is merged; continue the invitation-first people workspace and real-Keycloak acceptance.
+
+
+## Implementation status update — 2026-11-30 (PR reconciliation and M3/M4 follow-through)
+
+### Verified complete and merged
+
+- **M1/M2 API implementation ticket:** HeapCare.Api #159 is closed as complete. Global issuer/subject identity, assignment-owned scopes, same-assignment permission/scope enforcement across the approved operational/control-plane consumers, additive compatibility migration, independent assignment lifecycle and append-only before/after audit are merged. The M1/M2 Local acceptance remains recorded above. Closing #159 does not close the parent redesign epic or approve the deferred TenantAdmin, FacilitySite, IPD or legacy-column-retirement decisions.
+- **Role-assignment audit experience:** HeapCare.Web PR #120 is merged as `56dbc5e7971ebf873a60ecb979c4901f761d5a49`. The workspace exposes append-only before/after history with actor, reason and scope details, plus previous/next pagination. Exact-head Web CI run #46332633131 passed unit/build, Chromium browser E2E, Docker/CSP smoke and Firefox/WebKit accessibility smoke.
+- **Public doctor journey:** HeapCare.Doc PR #246 is merged as `ea66b97bcb572ad90dcaedcb776b4238e11d1e63`. The blueprint, proposed ADR-021, detailed doctor workflow and standalone HTML addendum now live on `main`. This is a proposed and gated workflow; it does not enable doctor privileges or prescribing.
+- **Public clinical and hospital user journeys:** HeapCare.Site PR #16 is merged as `a6b4e4493faee3026ae6e2469fccff4fedbc9b4f`; PR #17 is merged as `b744fa059b1f5a789fe6b0b0ca6d6eac0f815f18`. The public site now shows the doctor journey and role-based organization, reception, patient/guardian, nursing, pharmacy, diagnostics, IPD, billing and follow-up journeys. Pages distinguish current foundations from planned or gated capabilities. Site CI #46332840203 passed build, container startup and public-route smoke tests.
+
+### M3 identity lifecycle — implementation and acceptance
+
+- **Invitation backend:** HeapCare.Api PR #178 is merged as `6b234ddb0cda5e1d14fbb761076c15c7ea79b257`; tenant-bound single-use invitations, verified issuer/subject acceptance, independent requested role assignments, audited lifecycle and PostgreSQL migration are implemented.
+- **Invitation administration UI:** HeapCare.Web PR #119 is merged as `c8be2269cc152a57439df3fa8f5572b79954cc83`. Create/list/resend/revoke/expire and one-time Development hand-off are exposed. Delivery status remains explicitly `NotConfigured` when an email provider is absent.
+- **Provider lifecycle boundary:** the local Keycloak adapter and real-Keycloak verifier cover status lookup, disable/enable, provider-confirmed session logout, accurate access-token caveat, and an explicit `Unsupported` password-recovery response while local SMTP/action-email delivery is not configured. Tenant administrators remain denied the PlatformOperator-only provider administration routes.
+- **Provider disablement vs tenant membership regression:** HeapCare.Local PR #58 is merged as `b25fa87e5720eeb7ab44042a45e4b2da5532b9b8`. It creates an active Tenant membership, disables the external Keycloak identity, proves that membership and its independently scoped role assignment remain active, re-enables the same issuer/subject, and verifies the existing tenant context is restored. Exact-head Local run [#46335365348](https://github.com/HeapCare/HeapCare.Local/actions/runs/46335365348) passed both jobs: local tooling/Keycloak/Compose/observability validation and the complete nine-service real-Keycloak/PostgreSQL flow, including the provider lifecycle assertions, Chromium PKCE, six-role Firefox/WebKit accessibility baseline, PostgreSQL logical backup/restore and isolated cleanup.
+- **Remaining M3 decisions:** do not claim email delivery or password recovery is live. Any production delivery provider, templates, retry/outbox, bounce handling, rate limits and provider recovery must go through a separate security/privacy/product review. M3 remains partially complete until the delivery/recovery scope is implemented through an approved channel or explicitly deferred by owners.
+
+### M4 tenant people and access experience
+
+- **Invitation-first workspace:** HeapCare.Web PR #122 is merged as `c8cb9da86dbdf69d750f2fb718783e9c03d1e976`. The invitation flow is the primary path, direct issuer/subject linking is a collapsed advanced section, authenticated external identity is explicit, and compatibility-role terminology is removed from the main membership card. The API remains the authorization authority. Exact-head Web CI run [#46335815149](https://github.com/HeapCare/HeapCare.Web/actions/runs/46335815149) passed the unit suite, production build, Chromium browser E2E, OIDC suite discovery, Docker/CSP smoke, and Firefox/WebKit accessibility smoke.
+- **Still gated:** the first TenantAdmin journey requires an approved role/permission/delegation matrix. Current platform onboarding provisions an already-existing OIDC identity as HospitalAdmin; it does not create provider identities or send an invitation. Do not add TenantAdmin or broader clinical access merely to complete the UI.
+- **Profile enrichment:** issuer + subject remain the external identity reference. Verified staff/provider profile linking and display-name enrichment are separate work and must not be inferred from email.
+- **M4 acceptance still required:** complete the integrated PlatformOperator/HospitalAdmin workflows with real Keycloak and negative cross-scope attempts; retain responsive and keyboard accessibility checks. No tenant impersonation or patient/clinical data in platform onboarding.
+
+### Current cross-workstream boundaries
+
+- TenantAdmin permission/delegation policy is not yet approved.
+- FacilitySite/branch/clinic scope remains dependent on HeapCare.Doc #198 / ADR-019 decisions; no new schema or inheritance was introduced.
+- IPD cancellation/discharge policy, role grants and integrated Web/Local acceptance remain governed by HeapCare.Doc #200; all IPD permissions stay non-assignable and ungranted.
+- Manual OS and assistive-technology accessibility acceptance remains open under HeapCare.Doc #201; automated browser smoke is not a WCAG conformance claim.
+- Production identity/deployment remains deferred under HeapCare.Doc #197.
+- The low-priority read-only platform tenant portfolio view remains post-core-redesign, with no hardcoded owner identity or tenant impersonation.
+
+**Checkpoint rule:** PR #58 and PR #122 are merged after their exact latest-head Local/Web workflows passed. Keep M3/M4 parent work open until the remaining delivery, governance and integrated workflow gates are evidenced; do not close a milestone based on a build alone.
