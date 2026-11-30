@@ -16,8 +16,10 @@ The assessment below has been reconciled with the 2026-11-30 main branches and c
 - **Identity M1/M2 are complete for the approved scope.** Multiple independently scoped role assignments, same-assignment authorization, lifecycle APIs, assignment history, Web administration and API/Local real-Keycloak/PostgreSQL acceptance are merged. The real-OIDC UI scenario now targets the seeded FacilityViewer membership and creates/revokes a separate Department-scoped FacilityManager assignment (Web PR #141). Legacy membership role/scope fields remain compatibility adapters; final retirement/global cutover is still a release gate.
 - **M3/M4 are partially delivered, not absent.** Tenant-bound invitation persistence/API, invitation administration, local real-Keycloak acceptance, provider disable/re-enable/session handling, invitation-first People & Access and assignment-history UI are merged. People & Access now lazy-loads membership, role, invitation and department data only when opened (Web PR #140). Outbound email/password recovery remain NotConfigured; first TenantAdmin invitation/activation is blocked pending permission/delegation approval and the non-clinical/clinical system-role assignment split.
 - **Web usability U0 improvements are merged.** Hospital Overview includes a permission-aware setup checklist; common disabled actions explain missing prerequisites; Billing, Queue and Appointments auto-load when the current authorized context is valid.
-- **Billing print and visit isolation are now automated and merged.** Web PR #131 verifies selected-document print isolation, wrapping, print-break rules and optional receipt references. PR #132 resets visit-specific unsent cashier state when a visit changes. PR #133 verifies cross-visit invoice/receipt isolation and multi-page A4 PDF output. PR #137 adds real-Keycloak paid-invoice printing and a partially-paid INR 200/INR 300-balance browser regression. Web exact-head CI passed unit/build, Chromium E2E, OIDC suite discovery, Firefox/WebKit smoke, Docker/CSP smoke and cleanup; Local PR #60 is replaying the invoice print on the full Keycloak/PostgreSQL stack. Issue #255 remains open for integrated local acceptance and finance-owner review.
-- **Current PR state:** exactly one open PR remains: [HeapCare.Local #60](https://github.com/HeapCare/HeapCare.Local/pull/60), the integrated real-Keycloak/PostgreSQL keyboard and billing acceptance replay. Web PRs #137–#141 are merged. Local run [#46386145062](https://github.com/HeapCare/HeapCare.Local/actions/runs/46386145062) is the current full-stack verification against Web main `5a2a919691267c0dbd364755b93419558f528553`.
+- **Billing print and visit isolation are delivered.** Web PRs #131–#133 and #137 merged the selected-document invoice/receipt print layouts, cross-visit isolation, multi-page A4 pagination and paid/partially-paid browser regressions. Local PR #60's integrated nine-service acceptance also verified the server-backed paid invoice/receipt print journey. HeapCare.Doc #255 is closed as completed for this operational print scope; statutory tax treatment, numbering, finance corrections and legal invoice requirements remain separate pilot decisions.
+- **Patient Chart visit-history foundation is integrated.** API PR #183 (`b436f48ebaf69efd5abc4f167f8588916e956bb7`) adds a bounded, read-only OPD encounter-history endpoint. Web PR #151 (`ae06028b71944f18f1ffd4e89ed75fd7248c940f`) renders the summary-only timeline after explicit patient identity confirmation. Local PR #63 (`1bd2043521bfc616ed6e3435ebaf8f860414e656`) passed full nine-service real-Keycloak/PostgreSQL acceptance in run [#46414453533](https://github.com/HeapCare/HeapCare.Local/actions/runs/46414453533): Chromium 15/15, Firefox 6/6, WebKit 6/6, 39-table logical backup/restore, telemetry and cleanup. Doc PR #260 (`fc1379ddac8b16d8453e594518a0c8382f9ffe5b`) records the exact acceptance evidence. This is a first visit-history slice, not a complete Patient Chart.
+- **Web maintainability work has started incrementally.** Web PR #152 moved the existing ClinicalWorkspace out of `src/app/App.tsx` into its own clinical feature module without changing routes, permissions, API contracts or clinical behavior. Exact-head CI run [#46417370172](https://github.com/HeapCare/HeapCare.Web/actions/runs/46417370172) passed unit tests, production build, Chromium E2E, real-OIDC suite discovery, Firefox/WebKit smoke and Docker/CSP verification. Merge commit: `d0cbc971049742d757de310f2312021e17e52d3b`.
+- **Current PR state (latest 2026-11-30 check):** zero open pull requests across the 11 HeapCare repositories. The recent sequence is merged: API #183, Web #151, Local #63, Doc #260 and Web #152. Required exact-head checks passed for those increments.
 
 ### What did not change
 
@@ -48,7 +50,7 @@ The correct product direction is to keep the current .NET/PostgreSQL modular pla
 | Is the architecture a sound foundation? | **Yes. M1/M2 are complete for the approved scope; M3/M4 are partial and M5 remains gated.** |
 | Can an independent hospital configure and use the implemented OPD basics? | **Technically, with administrator setup and training; usability acceptance remains incomplete.** |
 | Will a first-time receptionist understand the full patient journey without help? | **Not reliably yet.** |
-| Is there a usable longitudinal Patient Chart? | **No.** |
+| Is there a usable longitudinal Patient Chart? | **Partially.** A bounded, summary-only OPD visit-history timeline is integrated after explicit identity confirmation; a persistent Patient Chart Hub and its other sections are not complete. |
 | Is OPD billing a full hospital finance/billing module? | **No; it is an initial visit-linked invoice/payment/receipt baseline.** |
 | Is IPD ready for hospital users? | **No. The API foundation is implemented but all IPD routes remain ungranted and workflow policy is incomplete.** |
 | Can one customer tenant operate multiple hospitals? | **Yes at the current Tenant → Hospital level.** |
@@ -134,6 +136,7 @@ The current mainline contains the following capabilities.
 - The current blanket membership.role.assign.system can assign ClinicalUser, which carries encounter signing/amendment authority. Do not grant it to TenantAdmin. No TenantAdmin role or grant has been enabled.
 - **M5 remains decision-gated:** the FacilitySite/CareFacility target is documented, but branch/clinic operating ownership, scope inheritance, patient sharing/MRN rules and billing/staff boundaries need hospital-owner approval before schema changes.
 - InpatientService remains intentionally fail-closed. Its six dedicated IPD permissions are not granted to any existing role.
+- **Patient Chart is partially delivered:** the first read-only OPD visit-history timeline is integrated in the Clinical workspace. It is not a persistent chart hub and does not include demographics expansion, appointments/visits summary, billing ledger, vitals, allergies, prescriptions or diagnostics.
 
 ### 3.3 OPD/outpatient domain — usable foundations, not full HIS maturity
 
@@ -143,8 +146,9 @@ The current mainline contains the following capabilities.
 - Date-specific provider availability, appointment booking, cancellation/rescheduling and check-in.
 - Walk-in registration, department/day token queue and controlled queue transitions.
 - OPD encounter linked to an in-progress queue entry, draft notes, signing, closure and append-only amendments.
+- A bounded, summary-only cross-visit OPD history timeline in the Clinical workspace, loaded only after explicit patient identity confirmation and protected by same-assignment `patient.identity.read` + `encounter.read` checks at the API.
 - Initial billing service catalogue, visit-linked invoice, partial/full payments, payment history, receipt retrieval and daily collection.
-- Local Keycloak/PostgreSQL browser and API workflows for important OPD paths.
+- Local Keycloak/PostgreSQL browser and API workflows for important OPD paths, including the Patient Chart visit-history slice.
 
 ### 3.4 IPD — technical API base only
 
@@ -177,11 +181,11 @@ The product has coherent backend boundaries, but the user journey remains distri
 
 | Gap | Current behavior | What a scalable hospital product needs |
 |---|---|---|
-| No Patient Chart Hub | Reception search selects a patient in shared App state; no persistent longitudinal chart route exists. | One patient record with permission-separated Summary, Visits, Clinical History, Appointments and Billing sections. |
+| Patient Chart Hub is incomplete | The Clinical workspace now shows a bounded summary-only OPD visit-history timeline after explicit identity confirmation. Reception still does not open a persistent patient chart, and permission-separated Summary, Appointments & Visits and Billing & Ledger sections are not implemented. | One patient record with independently authorized Summary, Clinical History, Appointments & Visits and Billing & Ledger sections. |
 | Billing has no patient ledger | Billing loads eligible visits by Department/date and selects a token; identity is intentionally hidden. | Authorized patient/MRN lookup, invoice history, dues, filters and ledger across visits. |
 | Invoice/receipt documents | Dedicated invoice and receipt print views are implemented; automated print-media isolation, cross-visit separation and multi-page A4 output pass Web CI. | Complete local/visual review and hospital-specific document/legal configuration; statutory tax treatment remains separate and unapproved. |
 | Billing corrections are absent | Issued invoice line snapshots and payment entries are immutable; no credit note/refund/waiver workflow exists. | Audited adjustments, concessions, void/credit note and refund/reversal events with approvals. |
-| Patient history is fragmented | Clinical workspace loads a department/date queue and one queue-linked encounter; no patient-level cross-visit timeline. | Longitudinal history with strict role-based access and clinician identity confirmation. |
+| Patient history is partially connected | A bounded summary-only timeline lists prior OPD visit metadata after identity confirmation; note/amendment text and other clinical data remain excluded. Date-range filters and a persistent chart hub are not implemented. | Longitudinal history with strict role-based access, date/department navigation and clinician identity confirmation. |
 | Clinical data is largely free text | OPD has five note sections and append-only amendments. | Governed structured observations/vitals, allergies, medicines, prescriptions and investigations—introduced only after clinical approval. |
 | Appointment searching is narrow | Appointment list is one Department/date plus status. Rows still use shortened patient/provider identifiers. | Search by patient/MRN/provider, date range and status, with identity shown only to authorized roles. |
 | First-time setup is fragmented | Hospital Overview now provides a permission-aware checklist for core configuration, but setup still spans separate modules and requires administrator guidance. | Complete guided onboarding with role-specific steps and moderated first-time-user validation. |
@@ -207,7 +211,7 @@ The solution is a properly permissioned Patient Chart and contextual identity pr
 2. **Patient identity across sites:** MRN uniqueness, duplicate discovery and clinical record sharing across hospitals/sites remain undecided. Cross-tenant sharing stays denied.
 3. **Staff identity boundary:** Staff profiles are separate from login identities and memberships. Account linking, credential validation and clinical privileging need distinct governed workflows.
 4. **Scheduling maturity:** availability is explicit date-specific sessions; recurring schedules, holidays, leave, waitlists and reminders are not part of the current scheduling baseline.
-5. **Application maintainability:** the Web application still has a large central App orchestration component with embedded workflow/state logic. Refactor incrementally into route-level composition and focused hooks/services after current workflow tests are preserved; do not perform a wholesale rewrite.
+5. **Application maintainability:** the clinical workflow was extracted from `src/app/App.tsx` into `src/features/clinical/ClinicalWorkspace.tsx` in Web PR #152 with passing unit/build/Chromium/Firefox/WebKit/Docker checks. The top-level `Workspace` orchestration and state for other modules still remain centralized; continue incremental feature/route extraction after preserving behavior and real-Keycloak acceptance. Do not perform a wholesale rewrite.
 6. **Operational scale:** CI verifies key concurrency and database invariants, but representative multi-hospital load/performance testing, production observability, provider-native recovery and operational drills remain.
 7. **Human acceptance:** no moderated first-time-user test with real front desk, cashier, doctor and hospital administrator roles has been recorded as completed.
 
@@ -215,11 +219,11 @@ The solution is a properly permissioned Patient Chart and contextual identity pr
 
 ## 5. Open issue register as of 2026-11-30
 
-All 11 HeapCare repositories were checked on 2026-11-30. **Exactly one pull request is open: HeapCare.Local #60.** Web PRs #137–#141 are merged. The remaining 17 open issues are product, security, clinical, accessibility or explicitly deferred work:
+All 11 HeapCare repositories were checked on 2026-11-30. **Zero pull requests are open** following the merge of Web #152, Local #63 and Doc #260. The remaining 16 open issues are product, security, clinical, accessibility or explicitly deferred work:
 
 | Repository | Issue | Current status / purpose |
 |---|---:|---|
-| HeapCare.Doc | #228 | Parent identity/organization redesign epic; M1/M2 complete for approved scope; M3/M4 partial; M5 gated; PR #140/#141 Web increments merged and Local #60 integrated replay pending. |
+| HeapCare.Doc | #228 | Parent identity/organization redesign epic; M1/M2 complete for approved scope; M3/M4 partial; M5 gated; invitation/assignment and Local integrated acceptance merged; TenantAdmin and FacilitySite decisions remain gated. |
 | HeapCare.Api | #160 | M3 invitation/provider lifecycle follow-up; core invitation/provider status flows merged, outbound delivery/password recovery remain NotConfigured. |
 | HeapCare.Web | #110 | M4 user administration; invitation-first People & Access, assignment history and lazy loading merged; role-assignment UI is aligned to the Local fixture; first TenantAdmin invite/activation and approved delegation flow remain. |
 | HeapCare.Api | #180 | Security gate to split non-clinical and clinical system-role assignment authority before TenantAdmin can be enabled. |
@@ -227,7 +231,6 @@ All 11 HeapCare repositories were checked on 2026-11-30. **Exactly one pull requ
 | HeapCare.Doc | #200 | IPD policy and admission-to-discharge workflow; current API foundation remains ungranted and Web workflow is absent. |
 | HeapCare.Doc | #201 | Manual WCAG 2.2 AA acceptance for six roles across OS/browser/screen-reader combinations. |
 | HeapCare.Doc | #254 | Decision-only gate for patient identity visibility and patient-wise billing ledger access. |
-| HeapCare.Doc | #255 | Web print/cross-visit/multi-page, real-OIDC paid invoice and partially-paid print tests merged; Local real-Keycloak/PostgreSQL print replay and pilot-finance document sign-off remain. |
 | HeapCare.Doc | #245 | Doctor identity, credentials, clinical privileges and e-prescribing product/clinical epic; not implemented. |
 | HeapCare.Api | #179 | API implementation for clinician identity linkage, privileges and e-prescribing; approval-gated. |
 | HeapCare.Web | #121 | Doctor dashboard, Patient Chart and e-prescription workspace; depends on approved clinical/API contracts. |
@@ -307,11 +310,9 @@ This roadmap makes current “out of scope” items visible as later work packag
 
 **Repositories:** HeapCare.Api, HeapCare.Web, HeapCare.Doc.
 
-- Build a persistent Patient Chart Hub from authorized patient search/selection.
-- Sections: Summary, Clinical History, Appointments & Visits, Billing & Ledger.
-- Add navigation from Reception, appointment results, authorized queue/encounter context and MRN references.
+- **Delivered first slice:** a bounded, read-only, summary-only OPD encounter-history timeline with Department scoping, stable newest-first paging, amendment-presence metadata and no note text. It is rendered after explicit patient identity confirmation. API #183, Web #151 and Local #63 are merged; integrated acceptance evidence is recorded in `qa/patient-chart-visit-history-acceptance-2026-11-30.md`.
+- **Still required:** build a persistent Patient Chart Hub from authorized patient search/selection; add independently permissioned Summary, Appointments & Visits and Billing & Ledger sections; add navigation from Reception/appointments/queue/MRN contexts; add date filters and further chart modules only after their own data, privacy and clinical authorization decisions.
 - Keep section permissions separate and retain clinical identity confirmation.
-- Add hospital-scoped cross-visit encounter timeline with date/department filters and amendment/signature history.
 - Add patient demographics such as phone/gender only after purpose, data minimization, verification, privacy, retention and access decisions.
 - Add structured vitals/observations with units, time, author, provenance, validation and correction history.
 - Add allergy/intolerance records and reconciliation/verification lifecycle.
@@ -482,7 +483,7 @@ A 100% software checklist is not a claim of regulatory compliance or clinical sa
 | HeapCare.Doc | `f413f354b23b0244f689d82077d277cc2a96d54e` | QA review and M2 roadmap updates |
 | HeapCare.Local | `111f933f624c8dc0c60b86f18b4f532e2515a53c` | Real-Keycloak identity and multi-tenant acceptance foundation |
 
-Exactly one pull request was open across the 11 HeapCare repositories at the latest 2026-11-30 refresh: HeapCare.Local #60. Web PRs #137–#141 are merged.
+Zero pull requests are open across the 11 HeapCare repositories after Web #152, Local #63 and Doc #260 merged on 2026-11-30. All required CI for these increments passed.
 
 ### Recent merged increments
 
