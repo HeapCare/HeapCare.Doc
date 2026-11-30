@@ -15,6 +15,7 @@
 - **API identity and role-assignment migration:** [HeapCare.Api #159](https://github.com/HeapCare/HeapCare.Api/issues/159) — closed as completed after M1/M2 API and integrated Local acceptance.
 - **API identity lifecycle and invitations:** [HeapCare.Api #160](https://github.com/HeapCare/HeapCare.Api/issues/160)
 - **Web administration workflows:** [HeapCare.Web #110](https://github.com/HeapCare/HeapCare.Web/issues/110)
+- **TenantAdmin permission/delegation decision:** [TenantAdmin permission and delegation decision worksheet](../product/decisions/tenant-admin-permission-and-delegation-decision.md) — proposed least-privilege role and required split between non-clinical and clinical system-role assignment; no runtime grants are authorized.
 - **Local real-Keycloak and migration acceptance:** [HeapCare.Local #51](https://github.com/HeapCare/HeapCare.Local/issues/51)
 - **M3 invitation/provider contract:** [Tenant Invitation and Provider Lifecycle Implementation Plan](tenant-invitation-and-provider-lifecycle-implementation-plan.md)
 - **FacilitySite dependency:** [HeapCare.Doc #198](https://github.com/HeapCare/HeapCare.Doc/issues/198)
@@ -200,7 +201,7 @@ PR #163 merged as `441889771a6fcf479a68b48e7974c64dee6d0023` after exact-head AP
 - Continue the non-HTTP reference scan and operation-level parity review as new services are introduced; any newly discovered reader/writer must use the shared same-assignment evaluator before it is exposed.
 - Do not add TenantAdmin, FacilitySite scope, production identity-provider settings, patient-sharing semantics or legacy membership-column deletion without the corresponding decision and separate migration.
 
-TenantAdmin remains gated on an approved permission/delegation matrix. No new clinical/IPD permissions, patient-visibility changes, FacilitySite scopes or legacy-column removal are part of these increments.
+TenantAdmin remains gated on the approved permission/delegation matrix in [the TenantAdmin decision worksheet](../product/decisions/tenant-admin-permission-and-delegation-decision.md). The current blanket system-role assignment permission can also assign ClinicalUser, so it must not be granted to TenantAdmin until clinical and non-clinical role assignment are separated and tested. No new clinical/IPD permissions, patient-visibility changes, FacilitySite scopes or legacy-column removal are part of these increments.
 
 **Final M2 merge and verification evidence — 2026-11-29:**
 
@@ -360,7 +361,7 @@ Update this plan and HeapCare.Doc roadmap when each milestone changes state. Rep
 ### M4 tenant people and access experience
 
 - **Invitation-first workspace:** HeapCare.Web PR #122 is merged as `c8cb9da86dbdf69d750f2fb718783e9c03d1e976`. The invitation flow is the primary path, direct issuer/subject linking is a collapsed advanced section, authenticated external identity is explicit, and compatibility-role terminology is removed from the main membership card. The API remains the authorization authority. Exact-head Web CI run [#46335815149](https://github.com/HeapCare/HeapCare.Web/actions/runs/46335815149) passed the unit suite, production build, Chromium browser E2E, OIDC suite discovery, Docker/CSP smoke, and Firefox/WebKit accessibility smoke.
-- **Still gated:** the first TenantAdmin journey requires an approved role/permission/delegation matrix. Current platform onboarding provisions an already-existing OIDC identity as HospitalAdmin; it does not create provider identities or send an invitation. Do not add TenantAdmin or broader clinical access merely to complete the UI.
+- **Still gated:** the first TenantAdmin journey requires approval of the [TenantAdmin permission/delegation worksheet](../product/decisions/tenant-admin-permission-and-delegation-decision.md). Current platform onboarding provisions an already-existing OIDC identity as HospitalAdmin; it does not create provider identities or send an invitation. Do not add TenantAdmin or broader clinical access merely to complete the UI.
 - **Profile enrichment:** issuer + subject remain the external identity reference. Verified staff/provider profile linking and display-name enrichment are separate work and must not be inferred from email.
 - **M4 acceptance still required:** complete the integrated PlatformOperator/HospitalAdmin workflows with real Keycloak and negative cross-scope attempts; retain responsive and keyboard accessibility checks. No tenant impersonation or patient/clinical data in platform onboarding.
 
