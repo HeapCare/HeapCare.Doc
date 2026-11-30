@@ -152,17 +152,18 @@ Implemented: persistence, guarded admission creation from an existing same-hospi
 
 Not implemented/approved: cancellation, discharge, bed reservation/readiness/housekeeping, override rules, six-role positive access matrix, enabled IPD roles, full Web workspace and hospital-approved admission-to-discharge procedure. Existing roles are denied access intentionally.
 
-### 3.5 Web UX — improved, but not first-time-user complete
+### 3.5 Web UX — improving, but not first-time-user complete
 
 Recent merged usability increments:
-- Provider name and designation now appear in availability session selection and rescheduling.
-- Reception has a permission-gated direct “Book appointment with selected patient” handoff to the existing Appointments workspace.
-- Queue auto-loads when opened with a valid Department/date context.
-- Billing inherits the valid shared Department and auto-loads billable visits; it does not select an arbitrary department for multi-department hospitals.
-- Appointment Management inherits the shared Department and auto-loads the list when opened or filters change.
-- Manual refresh controls remain available.
+- Provider name and designation appear in availability-session selection and rescheduling.
+- Reception offers a permission-gated “Book appointment with selected patient” hand-off to Appointments.
+- Queue, Billing and Appointment Management auto-load when a valid authorized Department/date context exists; the app does not guess a department in multi-department hospitals.
+- Hospital Overview contains a permission-aware setup checklist for department structure, MRN policy, staff assignments, billing catalogue and team access.
+- Shared prerequisite explanations appear beside disabled actions in Booking, Appointment Management, Billing, Queue, Patient Registration, Staff assignment and Clinical queue/signing.
+- Billing print output isolates the selected invoice/receipt. Cross-visit print isolation and multi-page A4 PDF output passed exact-head Web CI in PR #133.
+- Switching billing visits clears unsent payment amounts/references and service quantities.
 
-These changes reduce avoidable clicks. They do not replace a guided setup process or a Patient Chart.
+These changes reduce avoidable clicks and close several cashier workflow defects. They do not replace a persistent Patient Chart, patient-wise billing ledger, moderated usability study or manual accessibility acceptance.
 
 ---
 
@@ -178,16 +179,16 @@ The product has coherent backend boundaries, but the user journey remains distri
 |---|---|---|
 | No Patient Chart Hub | Reception search selects a patient in shared App state; no persistent longitudinal chart route exists. | One patient record with permission-separated Summary, Visits, Clinical History, Appointments and Billing sections. |
 | Billing has no patient ledger | Billing loads eligible visits by Department/date and selects a token; identity is intentionally hidden. | Authorized patient/MRN lookup, invoice history, dues, filters and ledger across visits. |
-| Invoice/receipt documents are incomplete | Current print output is the compact payment receipt; unpaid itemized bills cannot be printed from the UI. | Independently printable/downloadable itemized invoice and payment receipt templates. |
+| Invoice/receipt documents | Dedicated invoice and receipt print views are implemented; automated print-media isolation, cross-visit separation and multi-page A4 output pass Web CI. | Complete local/visual review and hospital-specific document/legal configuration; statutory tax treatment remains separate and unapproved. |
 | Billing corrections are absent | Issued invoice line snapshots and payment entries are immutable; no credit note/refund/waiver workflow exists. | Audited adjustments, concessions, void/credit note and refund/reversal events with approvals. |
 | Patient history is fragmented | Clinical workspace loads a department/date queue and one queue-linked encounter; no patient-level cross-visit timeline. | Longitudinal history with strict role-based access and clinician identity confirmation. |
 | Clinical data is largely free text | OPD has five note sections and append-only amendments. | Governed structured observations/vitals, allergies, medicines, prescriptions and investigations—introduced only after clinical approval. |
 | Appointment searching is narrow | Appointment list is one Department/date plus status. Rows still use shortened patient/provider identifiers. | Search by patient/MRN/provider, date range and status, with identity shown only to authorized roles. |
-| First-time setup is fragmented | Facilities, patient identifier policy, staff/provider assignment, service catalogue, schedule publication and team access are separate. | Guided hospital setup checklist with prerequisite links and progress. |
-| Team onboarding is fragmented | Login identity, tenant membership, role assignment and staff/provider directory are separate concepts and screens. | Guided workflow that links those records without conflating identity, membership, employment or clinical privilege. |
+| First-time setup is fragmented | Hospital Overview now provides a permission-aware checklist for core configuration, but setup still spans separate modules and requires administrator guidance. | Complete guided onboarding with role-specific steps and moderated first-time-user validation. |
+| Team onboarding is fragmented | Invitation-first People & Access and scoped role assignment history are implemented; first TenantAdmin onboarding remains gated by permission governance. | Complete first-admin invitation/activation after the approved TenantAdmin policy and system-role assignment split. |
 | Department defaults are inconsistent | Shared context helps, and Queue/Appointments/Billing now auto-load when valid. Multi-department hospitals still need explicit selection in some workspaces. | Remember last valid Department per user/hospital; never guess when multiple choices exist. |
 | Disabled-action guidance is inconsistent | Some prerequisites are explained, but not every disabled action explains why and how to proceed. | A consistent explanation beside each blocked primary action. |
-| No first-time setup overview | Overview shows operational metrics and shortcuts, not a complete setup checklist. | Role-aware onboarding and operational readiness panel. |
+| Setup overview is partial | A permission-aware setup checklist is present, but it is not a full onboarding wizard or operational readiness certification. | Expand only after moderated hospital-user research and approved role-specific setup requirements. |
 
 ### 4.2 Deliberate privacy controls that must not be removed
 
