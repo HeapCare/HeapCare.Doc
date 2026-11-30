@@ -338,3 +338,39 @@ Update this plan and HeapCare.Doc roadmap when each milestone changes state. Rep
 5. Continue the M4 platform onboarding and tenant user-directory experience; do not equate tenant, hospital, branch or clinic records.
 
 **Exit:** M3 is partially delivered, not fully closed, until delivery-provider operations and the outstanding provider identity lifecycle/recovery controls are implemented and verified. M4 remains in progress after the Web invitation panel is merged.
+
+
+## Implementation status update — 2026-11-30 (PR reconciliation and M3/M4 follow-through)
+
+### Verified complete and merged
+
+- **M1/M2 API implementation ticket:** HeapCare.Api #159 is closed as complete. Global issuer/subject identity, assignment-owned scopes, same-assignment permission/scope enforcement across the approved operational/control-plane consumers, additive compatibility migration, independent assignment lifecycle and append-only before/after audit are merged. The M1/M2 Local acceptance remains recorded above. Closing #159 does not close the parent redesign epic or approve the deferred TenantAdmin, FacilitySite, IPD or legacy-column-retirement decisions.
+- **Role-assignment audit experience:** HeapCare.Web PR #120 is merged as `56dbc5e7971ebf873a60ecb979c4901f761d5a49`. The workspace exposes append-only before/after history with actor, reason and scope details, plus previous/next pagination. Exact-head Web CI run #46332633131 passed unit/build, Chromium browser E2E, Docker/CSP smoke and Firefox/WebKit accessibility smoke.
+- **Public doctor journey:** HeapCare.Doc PR #246 is merged as `ea66b97bcb572ad90dcaedcb776b4238e11d1e63`. The blueprint, proposed ADR-021, detailed doctor workflow and standalone HTML addendum now live on `main`. This is a proposed and gated workflow; it does not enable doctor privileges or prescribing.
+- **Public clinical and hospital user journeys:** HeapCare.Site PR #16 is merged as `a6b4e4493faee3026ae6e2469fccff4fedbc9b4f`; PR #17 is merged as `b744fa059b1f5a789fe6b0b0ca6d6eac0f815f18`. The public site now shows the doctor journey and role-based organization, reception, patient/guardian, nursing, pharmacy, diagnostics, IPD, billing and follow-up journeys. Pages distinguish current foundations from planned or gated capabilities. Site CI #46332840203 passed build, container startup and public-route smoke tests.
+
+### M3 identity lifecycle — implementation and acceptance
+
+- **Invitation backend:** HeapCare.Api PR #178 is merged as `6b234ddb0cda5e1d14fbb761076c15c7ea79b257`; tenant-bound single-use invitations, verified issuer/subject acceptance, independent requested role assignments, audited lifecycle and PostgreSQL migration are implemented.
+- **Invitation administration UI:** HeapCare.Web PR #119 is merged as `c8be2269cc152a57439df3fa8f5572b79954cc83`. Create/list/resend/revoke/expire and one-time Development hand-off are exposed. Delivery status remains explicitly `NotConfigured` when an email provider is absent.
+- **Provider lifecycle boundary:** the local Keycloak adapter and real-Keycloak verifier cover status lookup, disable/enable, provider-confirmed session logout, accurate access-token caveat, and an explicit `Unsupported` password-recovery response while local SMTP/action-email delivery is not configured. Tenant administrators remain denied the PlatformOperator-only provider administration routes.
+- **New separation regression:** HeapCare.Local PR #58 (`test/provider-disable-preserves-membership`, head `4e26a1d6c3f2fee5e1138697ff6cc30002b3759d`) adds a real-Keycloak regression that first creates an active Tenant membership, disables the provider identity, verifies the membership and independently scoped role assignment remain active, then re-enables the provider and verifies the same issuer/subject regains its existing tenant context. Local tooling validation passed; the nine-service, real-Keycloak, PostgreSQL and Chromium PKCE portions have passed. The final Firefox/WebKit authenticated accessibility replay and cleanup are still running at this checkpoint.
+- **Remaining M3 decisions:** do not claim email delivery or password recovery is live. Any production delivery provider, templates, retry/outbox, bounce handling, rate limits and provider recovery must go through a separate security/privacy/product review. M3 remains partially complete until the exact-head Local PR #58 full-stack run completes and the delivery/recovery scope is either implemented through an approved channel or explicitly deferred by owners.
+
+### M4 tenant people and access experience
+
+- **Invitation-first workspace:** HeapCare.Web PR #122 (`feat/m4-invitation-first-membership-workspace`, current head `6a6d5fcfbd5d44f965a4f48a842ac4d3ae4caf18`) makes the invitation flow the primary path, moves manual issuer/subject linking into a collapsed advanced section, presents the authenticated external identity clearly, and removes the compatibility membership-role label from the main card. The API remains the authorization authority. The first CI run caught a test assertion mismatch and a multiple-match expectation; both were corrected in the PR branch. Exact-head Web CI run #46335815149 is in progress at this checkpoint.
+- **Still gated:** the first TenantAdmin journey requires an approved role/permission/delegation matrix. Current platform onboarding provisions an already-existing OIDC identity as HospitalAdmin; it does not create provider identities or send an invitation. Do not add TenantAdmin or broader clinical access merely to complete the UI.
+- **Profile enrichment:** issuer + subject remain the external identity reference. Verified staff/provider profile linking and display-name enrichment are separate work and must not be inferred from email.
+- **M4 acceptance still required:** complete the integrated PlatformOperator/HospitalAdmin workflows with real Keycloak and negative cross-scope attempts; retain responsive and keyboard accessibility checks. No tenant impersonation or patient/clinical data in platform onboarding.
+
+### Current cross-workstream boundaries
+
+- TenantAdmin permission/delegation policy is not yet approved.
+- FacilitySite/branch/clinic scope remains dependent on HeapCare.Doc #198 / ADR-019 decisions; no new schema or inheritance was introduced.
+- IPD cancellation/discharge policy, role grants and integrated Web/Local acceptance remain governed by HeapCare.Doc #200; all IPD permissions stay non-assignable and ungranted.
+- Manual OS and assistive-technology accessibility acceptance remains open under HeapCare.Doc #201; automated browser smoke is not a WCAG conformance claim.
+- Production identity/deployment remains deferred under HeapCare.Doc #197.
+- The low-priority read-only platform tenant portfolio view remains post-core-redesign, with no hardcoded owner identity or tenant impersonation.
+
+**Checkpoint rule:** keep PR #58 and PR #122 open until their exact latest-head workflows finish. Update this plan again with final run links and merge SHAs only after the remaining checks pass; do not close M3/M4 parent work based on a build alone.
