@@ -85,7 +85,7 @@ The effective permission set is the union of permissions from active assignments
 
 Retain the existing persisted role and permission foundation. System roles remain code-governed where appropriate; tenant custom roles remain tenant-owned, delegated and audited.
 
-Introduce a dedicated TenantAdmin system role with an explicit permission catalogue. It is for organization administration, not a shortcut to every clinical permission. It must not automatically grant unrestricted access to patient records, encounters, invoices or hospital operations.
+Introduce a dedicated TenantAdmin system role with an explicit permission catalogue. It is for organization administration, not a shortcut to every clinical permission. It must not automatically grant unrestricted access to patient records, encounters, invoices or hospital operations. The proposed permission/delegation model is recorded in the [TenantAdmin permission and delegation decision worksheet](../../product/decisions/tenant-admin-permission-and-delegation-decision.md); it is not approved for runtime grants.
 
 TenantOwnership or an equivalent commercial/organizational relationship, if required, is separate from permissions. Being an owner, founder, billing contact or legal representative does not automatically grant operational or clinical access.
 
@@ -150,6 +150,7 @@ Preserve a secure recovery path for initial-admin invitations that expire or are
 
 - TenantAdmin manages organization configuration, authorized sites and tenant-level membership administration.
 - HospitalAdmin manages only memberships, staff and workflows within delegated hospital scopes, subject to explicit permission grants.
+- TenantAdmin must not receive the current blanket `membership.role.assign.system` until system-role assignment is split into approved non-clinical and clinical authorities. The current permission can assign ClinicalUser as well as other system roles; TenantAdmin is not a medical-credential approval role. See the [TenantAdmin decision worksheet](../../product/decisions/tenant-admin-permission-and-delegation-decision.md).
 - Department-scoped administrators cannot assign permissions or scopes outside their delegation.
 - A user may have different role assignments at different hospitals within the same Tenant.
 - Staff/provider profile creation and clinical credential/privilege validation remain separate from login provisioning.
@@ -230,7 +231,7 @@ Every migration requires EF model snapshot verification, empty-database install,
 ## 10. Open decisions before runtime implementation
 
 - Whether multiple OIDC providers are required within one deployment and how a human can securely link identities.
-- Final TenantAdmin permission grants and the distinction between owner, TenantAdmin and billing contact.
+- Final TenantAdmin permission grants and the distinction between owner, TenantAdmin and billing contact. See the [TenantAdmin permission and delegation decision worksheet](../../product/decisions/tenant-admin-permission-and-delegation-decision.md), including the required non-clinical/clinical system-role assignment split.
 - Invitation delivery channel, expiry, resend, withdrawal and wrong-address recovery policy.
 - Which roles may invite users and assign each system/custom role.
 - Whether multiple identical role assignments on overlapping scopes should be rejected, merged or allowed with distinct effective dates/reasons.
