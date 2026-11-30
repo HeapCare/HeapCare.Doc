@@ -68,7 +68,7 @@ The requested improvements are valid, but a number of them require new API contr
 
 **Remaining backlog**
 1. Add Patient Chart quick-book actions when the chart and its authorization contract are implemented.
-2. Extend appointment search with patient, MRN, provider and date range only after patient-identity visibility and same-assignment permission rules are accepted; see HeapCare.Doc #254.
+2. Patient-name/MRN appointment search and patient-wise ledger lookup remain gated by HeapCare.Doc #254. Bounded date-range and optional provider appointment filters are delivered via API #181/Web #147; Local PR #61 real-Keycloak acceptance passed. Web #149 separately ensures the provider filter follows existing staff.read access, while availability publishing stays under availability.manage. Do not add patient search until #254 is approved.
 3. Provide a patient-facing next-appointment lookup through the Patient Chart rather than making staff infer this from a Department/date list.
 
 ### 2.4 Overall usability and mental model
@@ -99,7 +99,7 @@ The requested improvements are valid, but a number of them require new API contr
 
 ### U1 — Billing identity, documents and ledger foundation
 - **Decision gate:** HeapCare.Doc #254 defines which finance/reception personas may see minimum patient identity, how `billing.invoice.read` and `patient.identity.read` must combine on the same active assignment, and the selected-hospital search boundary. Do not change DTOs, role grants or identity visibility before approval.
-- **Document output:** HeapCare.Doc #255 tracks an operational invoice print view and payment-receipt print view from existing immutable server DTOs. Output must not be described as a statutory GST/tax invoice.
+- **Document output — delivered:** Web PR #137 implements dedicated operational invoice and payment-receipt print layouts from existing immutable server DTOs. HeapCare.Doc #255 is closed as complete. The print views isolate the selected document and exclude PatientId/patient demographics. They are not statutory GST/tax invoices; generated PDF storage, statutory numbering/tax treatment and finance corrections remain outside this increment.
 - Add a bounded patient-wise billing ledger/search API and UI only after #254 is approved and positive/negative PostgreSQL + Local real-Keycloak tests enforce same-assignment scope.
 - Define post-issue adjustment, void, credit-note and refund domain events before exposing controls.
 
@@ -124,7 +124,7 @@ This update checks current HeapCare.Web/API main after the M3/M4 PR merges. Thes
 1. **Reception → booking handoff:** Reception offers “Book appointment with selected patient” only when a patient is selected and the current membership has appointment.manage. The App navigates to the existing booking workspace and retains the selected Patient in shared application state.
 2. **Provider display:** the availability-session contract includes provider name and designation. Booking and rescheduling selectors render both.
 3. **Provider/schedule empty states:** Appointment Management explains when there is no active provider assignment for the selected department/date. Booking distinguishes no published sessions from a session with no available slots.
-4. **Automatic list loading:** Appointment Management loads appointments when active with read permission and a valid Department/date/status context. Queue loads when active with queue-read permission and a valid Department/date context. Billing loads eligible billable visits when active with invoice-read permission and a valid Department/business-date context. Manual refresh remains available.
+4. **Automatic list loading:** Appointment Management loads appointments when active with read permission and a valid Department/date-range/status/provider-filter context. The inclusive range is capped at 31 local calendar days; provider narrowing uses the existing authorized staff directory, and list results carry the availability-session timezone. Queue loads when active with queue-read permission and a valid Department/date context. Billing loads eligible billable visits when active with invoice-read permission and a valid Department/business-date context. Manual refresh remains available.
 5. **Department memory:** Web PR #126 is merged as `ac90298c559c63e95b38c5cd8dda9265d5f48b65`. The preference is scoped by OIDC issuer/subject, Tenant and Hospital, saved in tab-scoped session storage, and restored only if the selected Department remains in the current API-filtered list. If a stored Department is no longer authorized, HeapCare clears it; a multi-Department hospital remains unselected rather than choosing arbitrarily. Appointment Management, Billing and Clinical share the selected Department with the main workspace.
 6. **Overview setup checklist:** Web PR #128 is merged as `8805d98d9cd2429fc8469c558cb8459882d0bc42`; it shows permission-aware setup status for Department structure, MRN policy, aggregate staff assignments, billing catalogue and manageable team memberships.
 7. **Disabled-action prerequisites:** Web PR #129 is merged as `c271f3e0e7f1addecc77fd5ee46173523803c0fc`; Booking, Appointment Management, Billing, Queue, Patient Registration, Staff assignment and Clinical queue/signing actions now explain the next permitted step. Hints are hidden while Department/catalogue data is loading.
@@ -136,7 +136,7 @@ This update checks current HeapCare.Web/API main after the M3/M4 PR merges. Thes
 
 ### U1/U2/U3 gaps remain open
 
-The billing identity/document/ledger, Patient Chart, longitudinal clinical history and guided onboarding gaps described above remain open. In particular, the merged U0 changes do not add patient-wise ledger search, invoice print/PDF, financial correction events, patient-chart history, structured vitals/allergies, prescriptions or diagnostic orders. Those need their separate data, permission, clinical and financial design decisions; do not mark them as delivered based on the U0 navigation/selection improvements.
+The remaining U1/U2/U3 gaps are patient identity visibility and patient-wise ledger search (blocked by #254), Patient Chart/longitudinal clinical history, financial correction events, guided onboarding and clinical capabilities such as structured vitals/allergies, prescriptions and diagnostic orders. Operational invoice/receipt print views and bounded appointment date-range/provider search are delivered; this does not imply generated PDF storage, statutory GST/tax compliance, patient-wise ledger access, patient identity search or clinical readiness. Those remaining capabilities need their separate data, permission, clinical, financial and pilot decisions; do not mark them delivered based on the completed print/search increments.
 ## 4. Non-negotiable design guardrails
 
 - Preserve tenant, hospital and department isolation. No cross-tenant patient or billing search.
