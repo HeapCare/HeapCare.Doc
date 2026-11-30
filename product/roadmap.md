@@ -1,6 +1,6 @@
 # HeapCare Delivery Roadmap
 
-**Status:** Working product-first delivery plan, updated 2026-11-29. The source-verified [HeapCare completion report and roadmap to 100%](heapcare-completion-and-roadmap-2026-11-29.md) records the broader deferred-scope denominator, open issue register and dependency-ordered plan. Phase 5 includes a formal enterprise experience uplift, tracked separately from feature delivery. The 2026-11-25 local full-stack acceptance run is recorded in [Local stack acceptance](qa/local-stack-acceptance-2026-11-25.md). This is a milestone order, not a calendar promise. Exit criteria must pass before a phase is called complete.
+**Status:** Working product-first delivery plan, updated 2026-11-30. The source-verified [HeapCare completion report and roadmap to 100%](heapcare-completion-and-roadmap-2026-11-29.md) records the broader deferred-scope denominator, open issue register and dependency-ordered plan. Phase 5 includes a formal enterprise experience uplift, tracked separately from feature delivery. The 2026-11-25 local full-stack acceptance run is recorded in [Local stack acceptance](qa/local-stack-acceptance-2026-11-25.md). This is a milestone order, not a calendar promise. Exit criteria must pass before a phase is called complete.
 
 HeapCare is a hospital and healthcare information/management platform. This roadmap contains only hospital-system capabilities. The [Product Blueprint v1](blueprint-v1.md) is the source for product scope and patient workflows.
 
@@ -12,13 +12,19 @@ HeapCare is a hospital and healthcare information/management platform. This road
 - **Accessibility acceptance:** manual sign-off is tracked in HeapCare.Doc issue #201. The agreed combinations are Windows 11 + Chrome + NVDA; Windows 11 + Firefox + NVDA; Windows 11 + Edge + JAWS; macOS + Safari + VoiceOver; macOS + Chrome + VoiceOver; and Ubuntu Linux + Firefox keyboard-only. Brave receives a separate Chromium-family smoke check. Target WCAG 2.2 Level AA. Automated browser checks are supporting regression evidence, not manual AT or conformance sign-off. Web PR #100 is merged and CI run #46100412610 passed the existing Chromium suite plus public accessibility smoke tests in Playwright Firefox and WebKit on Ubuntu; this adds engine-level regression coverage only and does not complete the OS/browser/screen-reader matrix.
 
 
-## User-management architecture redesign — M2 implementation in progress (2026-11-29)
+## User-management architecture redesign — M1/M2 complete; M3/M4 in progress (2026-11-30)
 
-The existing OIDC, tenant registry, memberships, persisted roles/permissions and organization-scope controls are retained as the security foundation. A proposed redesign is documented in [ADR-020](../architecture/decisions/ADR-020-user-identity-membership-and-scoped-role-assignments.md), with the implementation sequence in the [user-management redesign plan](../engineering/user-management-redesign-plan.md).
+The existing OIDC, tenant registry, memberships, persisted roles/permissions and organization-scope controls remain the security foundation. The target architecture is documented in [ADR-020](../architecture/decisions/ADR-020-user-identity-membership-and-scoped-role-assignments.md), with current evidence and outstanding gates in the [user-management redesign plan](../engineering/user-management-redesign-plan.md).
 
-The target introduces a global identity registry, memberships independent of roles, multiple role assignments with scopes owned by each assignment, a dedicated TenantAdmin role, provider-neutral identity lifecycle/invitations and auditable lifecycle states. M0 compatibility baseline is documented and M1 global identity registry is complete. M2 has merged additive assignment persistence/backfill (#162), immutable request snapshot (#163), same-assignment evaluator (#164), 12 of 13 operational-consumer migrations (#165–#171) and both existing control-plane service migrations: TenantRoleAdministrationService (#172) and TenantMembershipAdministrationService (#173). The operational authorization count is 12/13 because InpatientService remains intentionally fail-closed pending issue #200; all six IPD permissions are non-assignable and ungranted. Both control-plane services now require permission and scope from the same assignment and prevent combining delegated permissions across assignments. The separate public APIs for multiple independent assignment creation, scope management, revocation and expiry are still pending, as are full permission/scope parity and Local real-Keycloak acceptance. Existing memberships must preserve exactly their current effective permissions and scopes during cutover.
+**M1 is complete:** global issuer + subject UserIdentity registry, tenant/platform identity links and privilege-preserving backfill are merged and accepted in API PR #161 and Local PR #52.
 
-A separately permissioned, read-only tenant/hospital portfolio overview for a designated platform owner is recorded as **low priority**. It must expose only approved organization metadata, never patient/clinical records or tenant write/impersonation access, and is excluded from the M0-M6 critical path.
+**M2 implementation is complete for the approved scope:** additive MembershipRoleAssignment persistence/backfill; immutable request assignment context; same-assignment permission/resource-scope evaluation; migration of the approved operational consumers and both existing control-plane services; independent list/create/scope-update/revoke/expire APIs; before/after assignment history; Web membership/role-assignment UI; and Local real-Keycloak/PostgreSQL acceptance. API PRs #162–#176, Web PR #118/#120, and Local PRs #53/#54 are merged. API issue #159 is closed. The current legacy membership role/scope fields remain as compatibility adapters; their removal and global cutover are separate release decisions. InpatientService is intentionally excluded from the operational-consumer migration until issue #200's policy approval; all six IPD permissions remain non-assignable and ungranted.
+
+**M3 is partially delivered:** invitation persistence/API (API #178), invitation administration (Web #119), invitation real-Keycloak acceptance (Local #56), provider status/disable/re-enable/session handling and provider-disable-versus-membership separation (Local #58) are merged. The local environment still has no SMTP/action-email delivery, so outbound email and password-recovery delivery are explicitly `NotConfigured`/`Unsupported`. Keep M3 open until those capabilities are approved for delivery or explicitly deferred by product/security owners.
+
+**M4 is in progress:** the Web invitation-first People & Access workspace is merged (Web #122), with manual OIDC subject linking moved to an advanced path, independent role assignment display and access history. The first TenantAdmin invitation/activation and combined PlatformOperator/HospitalAdmin integrated workflow remain gated by the approved TenantAdmin role/delegation policy. The [TenantAdmin permission and delegation decision worksheet](../product/decisions/tenant-admin-permission-and-delegation-decision.md) records why the current blanket `membership.role.assign.system` must be split before TenantAdmin can safely assign system roles: the current capability can assign ClinicalUser, which carries encounter signing/amendment permissions. API #180 tracks this split and is blocked pending approval. No TenantAdmin or clinical permission has been added.
+
+A separately permissioned, read-only tenant/hospital portfolio overview for a designated platform owner remains **low priority**. It must expose only approved organization metadata, never patient/clinical records or tenant write/impersonation access, and is excluded from the M0–M6 critical path.
 
 ## Phase 1 — Backend foundation
 
@@ -41,7 +47,7 @@ HeapCare.Database establishes PostgreSQL/EF migration ownership, deployment/rele
 
 ## Phase 3 — Database, identity and security
 
-**Status: Core foundation, OIDC/tenant RBAC and persisted system/custom roles are implemented; global identity M1 is complete; multi-role M2 remains in progress. The assignment-aware evaluator, 12/13 approved operational consumer migrations and both existing control-plane service migrations (#172/#173) are merged. InpatientService remains intentionally fail-closed because all six IPD permissions are non-assignable and ungranted pending issue #200. Explicit independent role-assignment lifecycle APIs (create, scope update, revoke/expiry and assignment-level listing), permission/scope parity and integrated real-Keycloak acceptance remain release gates.**
+**Status: Core foundation, OIDC/tenant RBAC, global identity M1 and approved multi-role M2 implementation are merged.** M2 includes assignment-owned scopes, same-assignment permission/scope evaluation, the approved service/control-plane migrations, explicit assignment lifecycle APIs, append-only audit history and Local real-Keycloak acceptance. M3 invitation/provider lifecycle and M4 tenant administration are partially delivered; outbound email/password-recovery delivery and the first TenantAdmin onboarding flow remain gated. TenantAdmin role/delegation approval and the non-clinical/clinical system-role assignment split are tracked in the [TenantAdmin decision worksheet](../product/decisions/tenant-admin-permission-and-delegation-decision.md) and API #180. InpatientService remains intentionally fail-closed because all six IPD permissions are non-assignable and ungranted pending issue #200. The final legacy-column retirement/global authorization cutover remains a separate parity and rollback release gate.
 
 ### Implemented foundation
 
@@ -1302,7 +1308,7 @@ This closes the automated authenticated browser acceptance for the role-manageme
 - Native assistive-technology testing and qualified WCAG 2.2 AA review remain open in HeapCare.Doc #201. Chromium/Firefox/Playwright WebKit are not substitutes for NVDA, JAWS, VoiceOver or the native OS combinations in that issue.
 - Production identity, secret/key custody, provider-native PITR/DR and deployment decisions remain deferred under HeapCare.Doc #197. This execution remains local-first.
 
-## Phase and M2 execution checkpoint — 2026-11-29
+## Historical Phase and M2 execution checkpoint — 2026-11-29 (superseded by the 2026-11-30 status above)
 
 ### M2 user-management and authorization redesign
 
@@ -1320,7 +1326,34 @@ This closes the automated authenticated browser acceptance for the role-manageme
 - **Still pending:** the current membership CRUD remains a single-role compatibility contract. Add explicit independent assignment create/list/scope-update/revoke/expiry operations with assignment-level audit before coordinated cutover.
 - **Cutover is not complete:** no global authorization switch, destructive legacy-column removal, TenantAdmin grant or new IPD permission grant is allowed until explicit assignment lifecycle APIs, before/after permission/scope parity, non-HTTP consumer verification and Local real-Keycloak acceptance pass.
 
-### Phase completion snapshot
+### Current user-management and organization-model checkpoint — 2026-11-30
+
+### PR and implementation reconciliation
+
+- The open-PR queue across all 11 HeapCare repositories was reconciled; no PR remained open at this checkpoint.
+- M2 role-assignment API lifecycle and audit are merged (API #175/#176); Web role-assignment UI and paginated history are merged (Web #118/#120); Local real-Keycloak multiple-role and audit-history acceptance is merged (Local #53/#54).
+- M3 invitation API/Web and Local acceptance are merged (API #178, Web #119, Local #56). The Local provider identity lifecycle and membership-preservation regression is merged (Local #58, exact full-stack run #46335365348 passed).
+- M4 invitation-first People & Access is merged (Web #122, exact Web run #46335815149 passed unit tests, build, Chromium E2E, OIDC suite discovery, Docker/CSP, Firefox and WebKit accessibility smoke).
+- Public doctor and role-based hospital journeys are documented on HeapCare.Site (PRs #16/#17); the doctor identity/clinical privilege/e-prescribing blueprint and workflow are on HeapCare.Doc (PR #246). Those clinical features remain planned/gated, not runtime-enabled.
+
+### TenantAdmin decision gate
+
+The [TenantAdmin permission/delegation worksheet](../product/decisions/tenant-admin-permission-and-delegation-decision.md) is merged and linked from ADR-020. The current blanket `membership.role.assign.system` permission can assign ClinicalUser and therefore must not be granted to TenantAdmin. API #180 tracks the approval-gated split between non-clinical system-role assignment and clinical-role assignment. No TenantAdmin role grant, clinical privilege or prescribing permission has been added.
+
+### FacilitySite / branch / clinic decision gate
+
+The [Facility Site, Operating Facility and Patient-Access Decision Worksheet](../product/decisions/facility-site-organization-and-access-decision.md) is merged and linked from ADR-019 and the M5 execution plan. It compares a site label under Hospital, treating every site as a Hospital (not recommended), and a target separation between an operational CareFacility and physical FacilitySite. The target is recommended for pilot review only; it is not accepted for implementation. Existing HospitalId contracts, hospital registrations/MRNs, patient access, billing ownership and IPD boundaries remain unchanged until a representative hospital hierarchy and cross-site access model are approved. HeapCare.Doc #198 stays open.
+
+### Current open gates
+
+- M3: approved email/provider delivery and password-recovery delivery scope, or explicit deferral by product/security owners. The local stack correctly reports unsupported/not configured rather than claiming delivery.
+- M4: first TenantAdmin invitation/activation and combined PlatformOperator/HospitalAdmin real-Keycloak acceptance after the role/delegation matrix is approved.
+- M5: pilot-owner approval of the CareFacility/FacilitySite model, MRN and patient-discovery boundaries, staff coverage, billing ownership, and authorization scope/inheritance; only then may API schema work begin.
+- IPD: cancellation/discharge and positive role policy remain governed by issue #200; all six IPD permission definitions remain non-assignable and ungranted.
+- Accessibility: manual Windows/macOS/Ubuntu and screen-reader acceptance remains open under issue #201; automated CI browser engines are not WCAG conformance evidence.
+- Production: provider identity, SMTP, production hosting, domains and provider-native backup/PITR remain deferred under issue #197.
+
+## Phase completion snapshot
 
 | Phase | Current estimate | Assessment |
 |---|---:|---|
@@ -1356,11 +1389,12 @@ Exact-head CI, unit, browser, Docker/CSP and Firefox/WebKit checks passed for th
 
 The next user-facing priorities are the Patient Chart/longitudinal history, patient-wise Billing Ledger and printable invoice/receipt, hospital setup checklist, patient/provider/date-range appointment search, and clearer prerequisite guidance. The next security/platform priorities are independent assignment lifecycle APIs, M2 parity and Local real-Keycloak acceptance, then M3 invitations and M4 tenant user administration. Do not begin site-schema work before ADR-019 / issue #198 decisions are accepted.
 
-## Current delivery pulse — 2026-11-29
+## Current delivery pulse — 2026-11-30
 
-- **M2 scoped role assignments:** merged and verified.
-- **M3 invitation API, migration and real-Keycloak acceptance:** merged and verified on API main / Local main.
-- **M3 invitation administration UI:** implemented in HeapCare.Web PR #119; exact-head unit, build, Chromium E2E, Firefox/WebKit accessibility and Docker smoke checks passed. PR is awaiting merge.
-- **Still open:** production email delivery provider and recovery/session lifecycle work; M4 platform onboarding and user-directory polish; approved IPD permission and operational acceptance; FacilitySite/branch/clinic operational decisions; production deployment and identity-provider configuration.
+- **M2 scoped role assignments:** implementation and merged API/Web/Local acceptance are complete for the approved scope; API issue #159 is closed. Legacy-column retirement/global cutover remains a separate release gate.
+- **M3 invitation and provider lifecycle:** invitation API/Web, real-Keycloak acceptance, provider disable/re-enable/session behavior and membership-preservation regression are merged. Outbound email and password-recovery delivery remain NotConfigured/Unsupported pending approved provider scope.
+- **M4 tenant administration:** invitation-first People & Access and assignment history are merged. The first TenantAdmin invite/activation is gated by its permission/delegation decision and API #180.
+- **M5 organization/site model:** FacilitySite/CareFacility decision worksheet is merged; issue #198 remains open pending pilot-hospital approval. No runtime schema or scope changed.
+- **Still open:** M3 delivery decision; M4 TenantAdmin governance and integrated acceptance; M5 facility/site/patient-sharing/MRN/billing-owner decisions; IPD policy and Local/Web workflow acceptance; manual accessibility acceptance; production deployment/identity-provider selection.
 
-Do not report M3 as fully closed until delivery/recovery controls are complete. Continue to keep IPD grants fail-closed until the clinical authorization and workflow approval gates are accepted.
+Do not report M3–M5 as complete from merged code or green CI alone. Keep clinical and IPD grants fail-closed until their separate hospital approval and positive/negative acceptance gates pass.
