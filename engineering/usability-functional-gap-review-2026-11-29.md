@@ -110,11 +110,10 @@ The requested improvements are valid, but a number of them require new API contr
 - Design prescribing/investigation workflows as separate auditable clinical capabilities.
 
 ### U3 — Guided onboarding and workflow unification
-- Add Overview setup checklist.
-- Bring booking and management into one Appointments experience.
-- Add guided team onboarding.
-- Complete usability testing with real front-desk, billing and clinical users.
-
+- **Delivered:** Hospital Overview setup checklist (Web #128) and disabled-action prerequisite guidance (Web #129).
+- **Delivered:** People & Access guided team onboarding in Web PR #144 (merge commit `b9bb44338e140d4c5605df0b428ff5b818bc4660`). The guide links the existing invitation form, current membership/role-scope review and optional Staff/provider directory. It explicitly distinguishes the OIDC sign-in identity, tenant membership/role assignments and operational workforce profile.
+- **Scope boundary:** this is guidance and navigation, not a single automated provisioning wizard. It does not automatically link a staff profile to an OIDC identity or membership, send invitation email in the current environment, or establish provider credentials/clinical privileges.
+- **Still required:** Local PR #60 integrated real-Keycloak PlatformOperator/HospitalAdmin and negative cross-scope acceptance; TenantAdmin remains gated by the delegation worksheet/API #180. Complete moderated workflow review with front-desk, billing and clinical users. Automated browser smoke is not evidence that a hospital user can complete each task unaided.
 ## 3.1 Current implementation verification — 2026-11-30
 
 This update checks current HeapCare.Web/API main after the M3/M4 PR merges. These are source-code findings, not moderated hospital-user test results.
