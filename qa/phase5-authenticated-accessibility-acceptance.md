@@ -43,6 +43,40 @@ The Web CI workflow runs Vitest, TypeScript/production build, Chromium E2E, a pr
 - Record browser/OS, viewport, role, selected tenant/hospital/department, build commit and test date.
 - If a scenario cannot be executed, mark it **Not Run** with the missing prerequisite; do not mark it passed based on a mocked browser or hosted Linux CI.
 
+## Manual desktop compatibility matrix — Not Run
+
+The combinations below are the agreed acceptance set. Hosted Linux Playwright Firefox/WebKit and Chromium forced-colors emulation do not satisfy these native desktop checks.
+
+| ID | Operating system | Browser | Assistive technology / input | Required coverage | Execution status |
+|---|---|---|---|---|---|
+| A11Y-01 | Windows 11 | Chrome | NVDA | **Full six-role workflow matrix** below, keyboard-only completion, announcements, focus/dialog behavior | Not Run |
+| A11Y-02 | Windows 11 | Firefox | NVDA | Authenticated navigation, forms, tables, dialogs, dynamic status updates and role-restricted controls; record all six roles exercised | Not Run |
+| A11Y-03 | Windows 11 | Edge | JAWS | Authenticated navigation, forms, tables, dialogs, dynamic status updates and role-restricted controls; record all six roles exercised | Not Run |
+| A11Y-04 | macOS | Safari | VoiceOver | Authenticated navigation, forms, tables, dialogs, live announcements and role-restricted controls; record all six roles exercised | Not Run |
+| A11Y-05 | macOS | Chrome | VoiceOver | Authenticated navigation, forms, tables, dialogs, live announcements and role-restricted controls; record all six roles exercised | Not Run |
+| A11Y-06 | Ubuntu Linux | Firefox | Keyboard-only | Authenticated navigation, forms, tables, dialogs and role-restricted controls; record all six roles exercised | Not Run |
+| A11Y-07 | Windows 11 / macOS / Ubuntu | Brave | Keyboard-only smoke | Chromium-family compatibility and version-specific smoke; record OS and exact Brave version | Not Run |
+
+### Required evidence fields for every executed combination
+
+Record each run as an individual result. Do not combine operating systems, browser engines or screen readers into one generic pass.
+
+| Field | Required value |
+|---|---|
+| Run ID | A11Y-01 … A11Y-07 |
+| Test date / reviewer | Actual date and reviewer name/role |
+| Build revisions | Exact Web, API and Local commit SHAs |
+| Environment | OS edition/build, browser name/version, assistive technology/version |
+| Test identity | Synthetic user identifier, role, tenant, hospital and department scope |
+| Viewport / scaling | Screen size, browser zoom and OS display scaling |
+| Workflow coverage | Exact role workflows and controls exercised; list any omissions |
+| Outcome | Pass / Fail / Blocked / Not Run for each scenario |
+| Defects | Issue link, severity, reproducible steps and sanitized expected/observed behavior |
+| Evidence | Approved restricted QA evidence reference; never commit real patient or authentication data |
+| Reviewer sign-off | Reviewer and date; separate qualified WCAG 2.2 AA conclusion only after complete evaluation |
+
+**Execution rule:** A compatibility row is not Passed because another row uses the same browser engine. Chrome does not stand in for Edge or Safari; Playwright WebKit on Ubuntu does not stand in for macOS Safari; forced-colors emulation does not stand in for native Windows High Contrast; and automated role baselines do not stand in for NVDA, JAWS or VoiceOver.
+
 ## Authenticated role and workflow matrix
 
 | Role | Workflow to execute | Keyboard / semantics acceptance |
