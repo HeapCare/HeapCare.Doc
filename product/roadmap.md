@@ -13,6 +13,18 @@ HeapCare is a hospital and healthcare information/management platform. This road
 - **Accessibility acceptance:** manual sign-off is tracked in HeapCare.Doc issue #201. The agreed combinations are Windows 11 + Chrome + NVDA; Windows 11 + Firefox + NVDA; Windows 11 + Edge + JAWS; macOS + Safari + VoiceOver; macOS + Chrome + VoiceOver; and Ubuntu Linux + Firefox keyboard-only. Brave receives a separate Chromium-family smoke check. Target WCAG 2.2 Level AA. Automated browser checks are supporting regression evidence, not manual AT or conformance sign-off. Web PR #100 is merged and CI run #46100412610 passed the existing Chromium suite plus public accessibility smoke tests in Playwright Firefox and WebKit on Ubuntu; this adds engine-level regression coverage only and does not complete the OS/browser/screen-reader matrix.
 
 
+## Operational usability and OPD billing backlog — 2026-11-30
+
+**U0 progress**
+- HeapCare.Web PR #128 is merged as `8805d98d9cd2429fc8469c558cb8459882d0bc42`. Hospital Overview now shows a permission-aware setup checklist for Department structure, MRN policy, aggregate staff assignments, billing catalogue and manageable team access. Exact-head Web CI #46341197590 passed unit tests, build, Chromium E2E, OIDC suite discovery, Docker/CSP and Firefox/WebKit smoke.
+- HeapCare.Web PR #129 is merged as `c271f3e0e7f1addecc77fd5ee46173523803c0fc`. Shared prerequisite explanations now appear beside disabled actions in Booking, Appointment Management, Billing, Queue, Patient Registration, Staff assignment and Clinical queue/signing. The implementation distinguishes Department-list and Billing-catalogue loading from genuinely empty configuration states. Exact-head Web CI #46357190565 passed 180 tests, production build, Chromium E2E, OIDC suite discovery, Docker/CSP and Firefox/WebKit accessibility smoke.
+- Source-backed details and remaining usability research are maintained in the [usability and functional-gap review](../engineering/usability-functional-gap-review-2026-11-29.md). Moderated workflows with front-desk, billing and clinical users remain required; automated tests are not moderated usability acceptance.
+
+**U1 billing gates**
+- HeapCare.Doc #254 is a decision-only gate for patient identity visibility and patient-wise billing ledger access. No billing DTO, search endpoint or role grant may be changed until approved personas, minimum identity fields, same-assignment permission conjunction and selected-hospital discovery scope are decided.
+- HeapCare.Doc #255 tracks operational invoice/receipt print layouts derived from the existing immutable server DTOs. Output must not be represented as a statutory GST/tax invoice. Existing receipt print behavior is retained; the issue adds a dedicated invoice print layout and isolated document print behavior.
+- Do not conflate #254 identity visibility with #255 document printing. They have separate authorization, data and acceptance boundaries.
+
 ## User-management architecture redesign — M1/M2 complete; M3/M4 in progress (2026-11-30)
 
 The existing OIDC, tenant registry, memberships, persisted roles/permissions and organization-scope controls remain the security foundation. The target architecture is documented in [ADR-020](../architecture/decisions/ADR-020-user-identity-membership-and-scoped-role-assignments.md), with current evidence and outstanding gates in the [user-management redesign plan](../engineering/user-management-redesign-plan.md).
@@ -1390,7 +1402,7 @@ The following U0 usability increments have merged after the initial source-based
 
 Exact-head CI, unit, browser, Docker/CSP and Firefox/WebKit checks passed for the above increments. These are usability improvements, not completion of the larger Patient Chart, patient billing ledger, onboarding, multi-role lifecycle, IPD or manual accessibility work.
 
-The next user-facing priorities are the Patient Chart/longitudinal history, patient-wise Billing Ledger and printable invoice/receipt, hospital setup checklist, patient/provider/date-range appointment search, and clearer prerequisite guidance. The next security/platform priorities are the M3 delivery decision (email/recovery scope or explicit deferral), M4 TenantAdmin permission/delegation approval and integrated PlatformOperator/HospitalAdmin acceptance, then the pilot decision for CareFacility/FacilitySite and patient/MRN boundaries under M5. M2's approved assignment lifecycle, audit and Local acceptance are merged; do not reopen or duplicate those increments. Do not begin site-schema work before ADR-019 / issue #198 decisions are accepted.
+The next user-facing priorities are the Patient Chart/longitudinal history, operational invoice print/PDF and patient-wise Billing Ledger, followed by expanded patient/provider/date-range appointment search. Patient identity/ledger scope is gated by Doc #254; operational print output is tracked in Doc #255. The Hospital Overview setup checklist and disabled-action prerequisite guidance are now merged U0 work. The next security/platform priorities are the M3 delivery decision (email/recovery scope or explicit deferral), M4 TenantAdmin permission/delegation approval and integrated PlatformOperator/HospitalAdmin acceptance, then the pilot decision for CareFacility/FacilitySite and patient/MRN boundaries under M5. M2's approved assignment lifecycle, audit and Local acceptance are merged; do not reopen or duplicate those increments. Do not begin site-schema work before ADR-019 / issue #198 decisions are accepted.
 
 ## Current delivery pulse — 2026-11-30
 
