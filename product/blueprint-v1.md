@@ -46,7 +46,7 @@ These are personas, not a finalized role matrix. A person may hold multiple scop
 | Customer/group administrator | Organization policy and hospital oversight | Tenant and assigned group/sites |
 | Hospital administrator | Facility setup, staffing and operations | Assigned hospitals |
 | Reception/registration | Patient search, registration, appointments, check-in | Assigned branches and functions |
-| Doctor/consultant | Review history, document encounters, diagnoses and orders | Assigned patients/encounters |
+| Doctor/consultant | Individual OIDC login; review the authorized Patient Chart, document encounters, add approved diagnoses, sign prescriptions/orders and manage follow-up | Verified staff/provider profile plus approved, effective-dated hospital/department/service privileges; assigned patients and encounters |
 | Nurse/triage staff | Vitals, triage and nursing workflows | Assigned clinical areas |
 | Lab/radiology staff | Samples, diagnostic worklists, results and reports | Authorized diagnostic worklists |
 | Pharmacist | Prescription review, dispensing and stock | Pharmacy and permitted prescriptions |
@@ -102,6 +102,43 @@ This recommended boundary requires validation against patient mobility, group op
 
 Each step needs actors, preconditions, alternate paths, permissions, state transitions, audit, failure/retry behaviour and acceptance tests. Clinical terminology, templates and triage protocols require hospital-user validation.
 
+### Doctor / consultant — individual login, clinical privilege and e-prescribing
+
+**Target persona:** Every doctor uses an individual identity-provider login. The authenticated identity is linked to a tenant-owned staff/provider profile through an audited workflow; professional credential evidence and active hospital-specific clinical privileges are separate approvals. The human-facing job label "Doctor" may be represented by an approved permission template or role code after the pilot role matrix is accepted. It must not be inferred from a designation field.
+
+**Current-state boundary:** the current ClinicalUser role supports the existing OPD queue/linked-patient identity confirmation and encounter draft/sign/close/amend foundation. It does not prove professional credentialing, is not linked to the staff/provider profile through a verified workflow, and does not currently create/sign prescriptions or diagnostic orders. No new prescribing permission is granted here.
+
+**Doctor journey (fictional example: Dr. Ananya Deshmukh at Sunrise Multispeciality Hospital, Akola):**
+1. Sign in using a personal OIDC identity; shared department accounts are not allowed.
+2. Select only the assigned tenant, hospital and department context.
+3. Review assigned appointments, queue tokens, consultations, results and follow-ups.
+4. Open the patient through an authorized appointment, queue or encounter and confirm identity.
+5. Review authorized Patient Chart sections: prior encounters and signed notes, observations, allergies, medication history and validated results. Billing remains a separately permissioned section.
+6. Create/resume the queue-linked encounter; record complaint, history, examination, assessment and plan.
+7. Add a diagnosis using the approved clinical catalogue where enabled. HeapCare does not infer or autonomously create a diagnosis.
+8. Create a structured prescription from the approved medicine catalogue, enter the hospital-approved instructions, review and sign.
+9. Route the signed prescription to the selected pharmacy work queue. The pharmacist validates/dispenses; the doctor cannot alter stock or dispense records.
+10. Place permitted laboratory/radiology orders, review validated results, document follow-up and close the encounter.
+
+**Target doctor workflow diagram:**
+
+```mermaid
+flowchart TD
+ A[Individual doctor sign-in] --> B[Verify profile and active hospital privilege]
+ B --> C[Assigned worklist]
+ C --> D[Open patient from authorized context]
+ D --> E[Confirm patient identity and review chart]
+ E --> F[Consultation, assessment and diagnosis]
+ F --> G[Draft and sign prescription]
+ G --> H[Pharmacy validates and dispenses]
+ F --> I[Diagnostic order]
+ I --> J[Lab / Radiology validates result]
+ H --> K[Doctor follow-up and encounter close]
+ J --> K
+```
+
+Prescribing, pharmacy dispensing and nursing medication administration are three distinct workflows. A signed prescription is not proof of dispensing or administration. See the [detailed doctor login, consultation and electronic-prescribing workflow](workflows/doctor-login-consultation-and-prescribing.md) and [ADR-021](../architecture/decisions/ADR-021-doctor-identity-clinical-privileges-and-prescriptions.md).
+
 ### Future workflows
 
 - **IPD:** admission → bed search/reservation → admission → ward/bed assignment → nursing/medical care → orders/medication administration → transfer → discharge planning → settlement → discharge summary → follow-up.
@@ -123,10 +160,10 @@ Modules are logical domain boundaries, not automatic instructions to create repo
 | Patient management | Identity, demographics, identifiers, registration, duplicate review | MVP |
 | Scheduling | Date-specific provider availability, appointment booking/cancellation/rescheduling | MVP — next delivery increment |
 | Front desk & queue | Walk-ins, arrival, check-in, FIFO tokens and queue worklists | MVP — next delivery increment |
-| Clinical/OPD | Encounters, notes, observations, diagnoses, care plan and orders | MVP foundation |
+| Clinical/OPD | Encounters, signed notes, Patient Chart, approved diagnoses, observations, e-prescriptions, diagnostic orders and follow-up | OPD foundation implemented; longitudinal chart, e-prescribing and clinical catalogues planned/gated |
 | Revenue cycle | Tariffs, charges, invoices, receipts, payments and refunds | Minimal pilot scope |
 | Diagnostics | Laboratory and radiology workflows/results | Later |
-| Pharmacy | Medication catalogue, prescription validation, dispensing and stock | Later |
+| Pharmacy | Medication catalogue, pharmacist validation, dispensing, partial fulfilment, returns and stock | Later; depends on approved prescription/order contract |
 | Inpatient | Admission, transfer, bed occupancy, nursing and discharge | Later |
 | Inventory/supply chain | Stores, batches, expiry, procurement and movement | Later |
 | Workforce | Staff/provider profiles and assignments; later identity linking, credentialing, rosters, attendance, leave and HR | Initial profile foundation merged; broader capabilities deferred |
@@ -140,14 +177,14 @@ Modules are logical domain boundaries, not automatic instructions to create repo
 
 The initial staff/provider profile and assignment foundation is implemented. The following capabilities remain planned, but are not part of the first staff increment or initial OPD MVP:
 
-1. Workforce identity: verified staff-profile-to-membership linking and employee self-service.
-2. Credentialing: qualification and licence evidence, verification, expiry/renewal and facility-specific clinical privileges. Provider designation is descriptive and never grants clinical authority.
+1. Workforce identity: verified staff-profile-to-membership linking, individual doctor login provisioning and employee self-service. A login, workforce profile and clinical privilege remain distinct records.
+2. Credentialing: qualification and licence evidence, verification, expiry/renewal and hospital/department/service-specific clinical privileges, including explicit prescribing privilege. Provider designation is descriptive and never grants clinical authority.
 3. Workforce operations: rostering, shifts, attendance and leave with explicit policies and approval workflows.
 4. HR/finance: compensation, payroll, payslips and payroll-provider integrations; prefer integration before building a full payroll engine.
 5. Secure employee records: sensitive identifiers and employment documents behind dedicated encryption, least-privilege access, audit and retention controls.
 6. Cross-tenant workforce: multi-hospital sharing only after legal basis, consent, ownership, authorization and tenant-isolation decisions are approved.
 
-**Provisional pilot defaults (revisit before the relevant milestone):** keep the profile to staff code, name, designation and only operationally necessary contact details; allow concurrent assignments only where policy permits and prevent conflicting effective-date combinations; keep create/update/deactivate with HospitalAdmin initially and treat membership linking as a separately restricted operation; prefer a tenant-configurable designation catalogue; require verified identity and an auditable approval before linking a profile to a login; and confirm applicable Indian requirements plus the pilot hospital's retention policy before collecting employment records or sensitive identifiers. These are product-planning assumptions, not legal advice or final approvals.
+**Doctor account and prescribing boundary:** a ClinicalUser login is the current OPD clinical foundation only. Verified doctor identity, profile linking, credential review, active privilege, Patient Chart and electronic prescription signing are separate target capabilities. Do not grant prescription permissions until the approved doctor/pharmacist/nurse matrix, medication catalogue and pharmacy hand-off rules are accepted and tested.\n\n**Provisional pilot defaults (revisit before the relevant milestone):** keep the profile to staff code, name, designation and only operationally necessary contact details; allow concurrent assignments only where policy permits and prevent conflicting effective-date combinations; keep create/update/deactivate with HospitalAdmin initially and treat membership linking as a separately restricted operation; prefer a tenant-configurable designation catalogue; require verified identity and an auditable approval before linking a profile to a login; and confirm applicable Indian requirements plus the pilot hospital's retention policy before collecting employment records or sensitive identifiers. These are product-planning assumptions, not legal advice or final approvals.
 
 Each module owns its rules and write operations. Modules use explicit application contracts or versioned events, not another module's internals or direct table writes. One PostgreSQL deployment may serve the initial modular monolith, but data ownership, schema ownership and transaction boundaries remain explicit. Do not share domain entities through a common library.
 
