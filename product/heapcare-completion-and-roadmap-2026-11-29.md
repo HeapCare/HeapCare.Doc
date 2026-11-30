@@ -58,15 +58,15 @@ The correct product direction is to keep the current .NET/PostgreSQL modular pla
 
 ---
 
-## 2. Overall completion percentage
+## 2. Previous weighted completion estimate (2026-11-29; not recalculated)
 
 There is no single objective percentage in the repositories. Code-line counts, number of merged PRs and passing CI jobs do not measure product completeness. The estimates below are **scope-weighted planning estimates**, not measured facts.
 
-**78% — foundational web-first roadmap**
+**78% — foundational web-first roadmap (previous estimate)**
 
-**58% — full HeapCare target including current deferrals**
+**58% — full HeapCare target including current deferrals (previous estimate)**
 
-### 2.1 Foundational web-first roadmap: approximately 78%
+### 2.1 Foundational web-first roadmap: approximately 78% at the 2026-11-29 snapshot
 
 This uses the current roadmap's qualitative phase assessments and assigns explicit planning weights to the five phases:
 
@@ -81,7 +81,7 @@ This uses the current roadmap's qualitative phase assessments and assigns explic
 
 The phase weights reflect the relative remaining delivery effort, not equal-sized phases. Phases 1 and 2 are complete. Phases 3–5 are still in progress. The 78% figure does **not** mean that the remaining 22% is only polish: important security, patient workflow, IPD and usability work remains.
 
-### 2.2 Full HeapCare target including deferred scope: approximately 58%
+### 2.2 Full HeapCare target including deferred scope: approximately 58% at the 2026-11-29 snapshot
 
 For the broader target, the additional scope is explicitly included. The workstream weights below make the denominator visible:
 
@@ -106,7 +106,7 @@ This is deliberately lower than the web-first figure because it counts items cur
 - They do not replace hospital-owner decisions, qualified clinical review, privacy/legal review, manual accessibility acceptance or load testing.
 - A module may have merged backend foundations and still be far from a usable hospital workflow, as IPD demonstrates.
 
-**Planning recommendation:** use 78% as the progress indicator for the foundational web-first roadmap and 58% when discussing the complete longer-term HeapCare ambition. Keep both figures until the product scope is formally frozen for a pilot.
+**Status:** these are historical planning estimates, not the current measured completion. The 2026-11-30 status delta above records additional merged work, but the weights and denominator have not yet been formally recalculated. Do not use either figure as a current progress claim until the scope and phase weights are refreshed.
 
 ---
 
