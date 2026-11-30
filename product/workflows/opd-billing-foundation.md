@@ -73,6 +73,12 @@ The initial Web workspace intentionally avoids displaying patient names in the b
 - No card PAN, CVV, UPI PIN, bank credentials or gateway secrets are stored. A payment reference may be stored only as a short non-sensitive reconciliation reference.
 - Billing access must not grant clinical encounter access.
 
+## Pending identity and document increments — 2026-11-30
+
+- **Patient identity and patient-wise ledger policy:** HeapCare.Doc #254 is a decision-only gate. The existing visit selector shows queue token/status, and the invoice/receipt DTOs retain internal PatientId without adding patient name or MRN. The patient identity endpoint remains separately guarded by `patient.identity.read`; `billing.invoice.read` does not imply identity-read. No DTO, role grant or identity visibility changes should be made until the decision defines approved personas, minimum fields, same-assignment permission/scope conjunction and selected-hospital search boundary.
+- **Operational invoice and receipt print:** HeapCare.Doc #255 tracks a dedicated print-friendly invoice and receipt presentation using the existing immutable server DTOs. The receipt already has a basic print action; this increment should isolate the selected document from the rest of the workspace and add the missing invoice print layout. It must not introduce tax fields, legal invoice numbering or a claim of statutory GST/tax-invoice compliance.
+- These are separate increments: printing the current operational invoice/receipt must not wait for, or silently add, broader patient identity visibility or patient-wise ledger search.
+
 ## Explicitly deferred pending pilot confirmation
 
 | Deferred capability | Decision needed |
