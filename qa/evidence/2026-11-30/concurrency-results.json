@@ -1,0 +1,36 @@
+{
+  "runId": "20261130132022",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "tests": [
+    {
+      "testId": "CONC-APPT-01",
+      "title": "5x simultaneous bookings for identical slot",
+      "expected": "1x 201 Created + 4x 409/400 Rejected",
+      "actual": "statuses=[409, 409, 201, 409, 409]",
+      "verdict": "PASS"
+    },
+    {
+      "testId": "CONC-QUEUE-01",
+      "title": "5x simultaneous walk-in arrivals get strictly unique token numbers",
+      "expected": "5 created with 5 unique tokenNumbers",
+      "actual": "created=5, tokens=[1, 2, 3, 4, 5]",
+      "verdict": "PASS"
+    },
+    {
+      "testId": "CONC-BILL-INV",
+      "title": "5x simultaneous invoice creations for same visit",
+      "expected": "1x 201 Created + 4x 409/400 Rejected",
+      "actual": "statuses=[409, 409, 409, 201, 409]",
+      "verdict": "PASS"
+    },
+    {
+      "testId": "CONC-BILL-PAY",
+      "title": "5x simultaneous \u20b9300 payments on \u20b9500 invoice prevent overpayment",
+      "expected": "1x 201 (amountPaid <= 500)",
+      "actual": "payCodes=[409, 409, 409, 201, 409], amountPaid=300.0/500",
+      "verdict": "PASS"
+    }
+  ]
+}

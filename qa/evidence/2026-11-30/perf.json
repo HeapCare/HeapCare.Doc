@@ -1,0 +1,4922 @@
+[
+  {
+    "url": "/api/v1/platform/operator/status",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 27
+  },
+  {
+    "url": "/api/v1/me/tenant-contexts?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 37
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/platform/operator/status",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/me/tenant-contexts?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/platform/tenants",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 6
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/platform/tenants",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 5
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/platform/tenants",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/platform/tenants/f9223c35-1889-4793-80b3-267137eeaa91/initial-administrator",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 58
+  },
+  {
+    "url": "/api/v1/platform/tenants/f9223c35-1889-4793-80b3-267137eeaa91/activate",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 20
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 23
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/platform/tenants/82284c2f-9c19-4226-9ba3-cdfdec6d14a9/initial-administrator",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 40
+  },
+  {
+    "url": "/api/v1/platform/tenants/82284c2f-9c19-4226-9ba3-cdfdec6d14a9/activate",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/platform/tenants/2f2e769e-03e3-497b-815d-be8d2bbdd73f/close",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/platform/tenants/82284c2f-9c19-4226-9ba3-cdfdec6d14a9/suspend",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/platform/tenants/82284c2f-9c19-4226-9ba3-cdfdec6d14a9/activate",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 7
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/platform/tenants?page=2&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/me/tenant-contexts?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/platform/operator/status",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/tenant/roles/permissions",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 21
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 25
+  },
+  {
+    "url": "/api/v1/tenant/roles",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 30
+  },
+  {
+    "url": "/api/v1/hospitals",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/reports/daily-collection?businessDate=2026-11-30&timeZoneId=Asia%2FKolkata",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 29
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patient-identifier-policy",
+    "method": "GET",
+    "status": 404,
+    "durationMs": 31
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 35
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/service-items",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 54
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 55
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 57
+  },
+  {
+    "url": "/api/v1/hospitals",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 20
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/194ba048-5be6-4a2b-87bc-f24e937e6dd3/billing/service-items",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/194ba048-5be6-4a2b-87bc-f24e937e6dd3/patient-identifier-policy",
+    "method": "GET",
+    "status": 404,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/194ba048-5be6-4a2b-87bc-f24e937e6dd3/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/194ba048-5be6-4a2b-87bc-f24e937e6dd3/billing/reports/daily-collection?businessDate=2026-11-30&timeZoneId=Asia%2FKolkata",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/194ba048-5be6-4a2b-87bc-f24e937e6dd3/departments",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/194ba048-5be6-4a2b-87bc-f24e937e6dd3/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/departments/ff105d65-fb05-4825-acf6-37918786ee73/wards?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/194ba048-5be6-4a2b-87bc-f24e937e6dd3/queue?departmentId=ff105d65-fb05-4825-acf6-37918786ee73&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/194ba048-5be6-4a2b-87bc-f24e937e6dd3/billing/reports/daily-collection?businessDate=2026-11-30&timeZoneId=Asia%2FKolkata",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/194ba048-5be6-4a2b-87bc-f24e937e6dd3/appointments?departmentId=ff105d65-fb05-4825-acf6-37918786ee73&fromDate=2026-11-30&toDate=2026-11-30&page=1&pageSize=25",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/service-items",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=ff105d65-fb05-4825-acf6-37918786ee73&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/reports/daily-collection?businessDate=2026-11-30&timeZoneId=Asia%2FKolkata",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patient-identifier-policy",
+    "method": "GET",
+    "status": 404,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/appointments?departmentId=ff105d65-fb05-4825-acf6-37918786ee73&fromDate=2026-11-30&toDate=2026-11-30&page=1&pageSize=25",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 26
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/reports/daily-collection?businessDate=2026-11-30&timeZoneId=Asia%2FKolkata",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b",
+    "method": "PUT",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/platform/operator/status",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/me/tenant-contexts?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/tenant/roles/permissions",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/tenant/roles",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patient-identifier-policy",
+    "method": "GET",
+    "status": 404,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/reports/daily-collection?businessDate=2026-11-30&timeZoneId=Asia%2FKolkata",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/service-items",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/platform/operator/status",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/me/tenant-contexts?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/tenant/roles/permissions",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/tenant/roles",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/tenant/roles/permissions",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/tenant/roles",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patient-identifier-policy",
+    "method": "GET",
+    "status": 404,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/reports/daily-collection?businessDate=2026-11-30&timeZoneId=Asia%2FKolkata",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/service-items",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/reports/daily-collection?businessDate=2026-11-30&timeZoneId=Asia%2FKolkata",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/departments/6464587c-d5ef-47f0-afc9-71d3b1af0983/wards?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/appointments?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&fromDate=2026-11-30&toDate=2026-11-30&page=1&pageSize=25",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/departments/45be6c50-3363-4638-8708-cc27b8c3510b/wards?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments",
+    "method": "POST",
+    "status": 409,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/departments/6464587c-d5ef-47f0-afc9-71d3b1af0983/wards?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/departments/6464587c-d5ef-47f0-afc9-71d3b1af0983/wards",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/departments/6464587c-d5ef-47f0-afc9-71d3b1af0983/wards?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/wards/7e68ef54-0649-47d6-8cdc-b0e50867f147/rooms?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/wards/7e68ef54-0649-47d6-8cdc-b0e50867f147/rooms",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 20
+  },
+  {
+    "url": "/api/v1/wards/7e68ef54-0649-47d6-8cdc-b0e50867f147/rooms?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/rooms/4b243907-8d57-4cc8-bb3a-567a5cb2b9de/beds?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/rooms/4b243907-8d57-4cc8-bb3a-567a5cb2b9de/beds",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/rooms/4b243907-8d57-4cc8-bb3a-567a5cb2b9de/beds?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patient-identifier-policy",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 27
+  },
+  {
+    "url": "/api/v1/staff/",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 25
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 24
+  },
+  {
+    "url": "/api/v1/staff/",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 27
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100&query=Priya",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 22
+  },
+  {
+    "url": "/api/v1/staff/26e21ceb-b19a-416c-a0dc-2eb3a34c0a7a",
+    "method": "PUT",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100&query=Priya",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/staff/26e21ceb-b19a-416c-a0dc-2eb3a34c0a7a/assignments",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100&query=Priya",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/staff/26e21ceb-b19a-416c-a0dc-2eb3a34c0a7a/assignments/09ef27a4-e2d8-480f-b7f0-c78cc9fb543a/end",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 20
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100&query=Priya",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 24
+  },
+  {
+    "url": "/api/v1/staff/0704d783-8e81-433f-b494-22ffde1ce02e/deactivate",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 24
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/staff/0704d783-8e81-433f-b494-22ffde1ce02e/reactivate",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 24
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/tenant/roles",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 21
+  },
+  {
+    "url": "/api/v1/tenant/roles/permissions",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 25
+  },
+  {
+    "url": "/api/v1/tenant/roles",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 25
+  },
+  {
+    "url": "/api/v1/tenant/roles/2fe9497e-cbdd-483c-964f-70692b18050d",
+    "method": "PUT",
+    "status": 200,
+    "durationMs": 28
+  },
+  {
+    "url": "/api/v1/tenant/roles/permissions",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/tenant/roles",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 27
+  },
+  {
+    "url": "/api/v1/tenant/roles/2fe9497e-cbdd-483c-964f-70692b18050d/deactivate",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/tenant/roles/permissions",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/tenant/roles",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/tenant/roles/2fe9497e-cbdd-483c-964f-70692b18050d/reactivate",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/tenant/roles/permissions",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/tenant/roles",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/tenant/memberships?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/tenant/roles",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/tenant/invitations?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 27
+  },
+  {
+    "url": "/api/v1/tenant/invitations",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 33
+  },
+  {
+    "url": "/api/v1/tenant/invitations?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/tenant/invitations/9af0e164-f0ef-4355-b795-797380a1788c/resend",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 23
+  },
+  {
+    "url": "/api/v1/tenant/invitations?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/tenant/invitations/9af0e164-f0ef-4355-b795-797380a1788c/revoke",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/tenant/invitations?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/tenant/memberships",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 28
+  },
+  {
+    "url": "/api/v1/tenant/memberships?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/tenant/memberships",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 26
+  },
+  {
+    "url": "/api/v1/tenant/memberships?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/tenant/memberships",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 25
+  },
+  {
+    "url": "/api/v1/tenant/memberships?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/tenant/memberships",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 23
+  },
+  {
+    "url": "/api/v1/tenant/memberships?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/tenant/memberships",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 21
+  },
+  {
+    "url": "/api/v1/tenant/memberships?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/tenant/memberships",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 25
+  },
+  {
+    "url": "/api/v1/tenant/memberships?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/tenant/memberships",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/tenant/memberships?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/tenant/memberships/7fddb5c3-5cf6-4724-ac6d-11eecdbe92ab",
+    "method": "PUT",
+    "status": 200,
+    "durationMs": 22
+  },
+  {
+    "url": "/api/v1/tenant/memberships?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/tenant/memberships/7fddb5c3-5cf6-4724-ac6d-11eecdbe92ab/deactivate",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/tenant/memberships?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/platform/operator/status",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/me/tenant-contexts?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/tenant/memberships/7fddb5c3-5cf6-4724-ac6d-11eecdbe92ab/reactivate",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/tenant/memberships?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/tenant/memberships/7fcbc1a4-37cc-4db5-8df1-a88060b563c2/role-assignments",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/tenant/memberships/7fcbc1a4-37cc-4db5-8df1-a88060b563c2/role-assignments",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 21
+  },
+  {
+    "url": "/api/v1/tenant/memberships/7fcbc1a4-37cc-4db5-8df1-a88060b563c2/role-assignments",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/tenant/memberships?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/tenant/memberships/7fcbc1a4-37cc-4db5-8df1-a88060b563c2/role-assignments/21d9e5d9-bb23-4685-bd44-03180514c884/scopes",
+    "method": "PUT",
+    "status": 200,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/tenant/memberships/7fcbc1a4-37cc-4db5-8df1-a88060b563c2/role-assignments",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/tenant/memberships?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/platform/operator/status",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/me/tenant-contexts?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 21
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/service-items",
+    "method": "GET",
+    "status": 404,
+    "durationMs": 26
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/reports/daily-collection?businessDate=2026-11-30&timeZoneId=Asia%2FKolkata",
+    "method": "GET",
+    "status": 404,
+    "durationMs": 26
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 28
+  },
+  {
+    "url": "/api/v1/tenant/memberships/7fcbc1a4-37cc-4db5-8df1-a88060b563c2/role-assignments/21d9e5d9-bb23-4685-bd44-03180514c884/revoke",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/tenant/memberships/7fcbc1a4-37cc-4db5-8df1-a88060b563c2/role-assignments",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/tenant/memberships?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/appointments?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&fromDate=2026-11-30&toDate=2026-11-30&page=1&pageSize=25",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/availability-sessions",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 24
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/service-items",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/service-items",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/service-items",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/service-items",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/reports/daily-collection?businessDate=2026-11-30&timeZoneId=Asia%2FKolkata",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patient-identifier-policy",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/service-items",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/appointments?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&fromDate=2026-11-30&toDate=2026-11-30&page=1&pageSize=25",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/staff?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/tenant/memberships?page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 26
+  },
+  {
+    "url": "/api/v1/platform/operator/status",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 23
+  },
+  {
+    "url": "/api/v1/me/tenant-contexts?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 45
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 28
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/service-items",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 28
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 30
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/reports/daily-collection?businessDate=2026-11-30&timeZoneId=Asia%2FKolkata",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 30
+  },
+  {
+    "url": "/api/v1/platform/operator/status",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/me/tenant-contexts?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/reports/daily-collection?businessDate=2026-11-30&timeZoneId=Asia%2FKolkata",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/service-items",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patients/duplicate-candidates",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patients",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patients/0fb07d09-8ca6-46e7-ad14-46bb66b46191/identifiers/mrn",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patients/duplicate-candidates",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patients/duplicate-candidates",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patients",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patients/9df746cf-fbcd-4044-8dcb-f7cddbd3dafd/identifiers/mrn",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patients?query=Meenakshi&page=1&pageSize=25",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 23
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patients/by-mrn/HCP000001",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/appointments?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&fromDate=2026-11-30&toDate=2026-11-30&page=1&pageSize=25",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/availability-sessions?date=2026-11-30&page=1&pageSize=50&departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 21
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/availability-sessions/2396961b-b0af-4e02-a9f3-e975cbe6166a/slots",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/appointments",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/appointments?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&fromDate=2026-11-30&toDate=2026-11-30&page=1&pageSize=25",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/appointments?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&fromDate=2026-11-30&toDate=2026-11-30&page=1&pageSize=25",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 24
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/availability-sessions?date=2026-11-30&page=1&pageSize=50&departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/availability-sessions/2396961b-b0af-4e02-a9f3-e975cbe6166a/slots",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/appointments/6faccba3-f154-41a5-94a8-b2d959f4bd5c/reschedule",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/appointments?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&fromDate=2026-11-30&toDate=2026-11-30&page=1&pageSize=25",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/appointments/11efdf67-def1-4af6-9368-1cee788d5782/cancel",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/appointments?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&fromDate=2026-11-30&toDate=2026-11-30&page=1&pageSize=25",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/availability-sessions?date=2026-11-30&page=1&pageSize=50&departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 20
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/availability-sessions/2396961b-b0af-4e02-a9f3-e975cbe6166a/slots",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/appointments",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/appointments/0a85778e-411b-47a8-a883-78d4e89d7b9b/check-in",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 23
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue/ea06ae60-1ea2-4b37-9a6d-289f2bf4b418/call",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 23
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue/ea06ae60-1ea2-4b37-9a6d-289f2bf4b418/recall",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue/ea06ae60-1ea2-4b37-9a6d-289f2bf4b418/call",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue/ea06ae60-1ea2-4b37-9a6d-289f2bf4b418/start",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 28
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patients/by-mrn/HCP000002",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 22
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 45
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 23
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 21
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 20
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue/walk-ins",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 23
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 24
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 40
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue/6b7383cd-93d6-43a0-8392-892b043aa767/call",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 39
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 28
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue/6b7383cd-93d6-43a0-8392-892b043aa767/start",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 21
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue/6b7383cd-93d6-43a0-8392-892b043aa767/complete",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 20
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patients/by-mrn/HCP000001",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 29
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 33
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 34
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 40
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 36
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 53
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 28
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 24
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 23
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 22
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 24
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 21
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue/walk-ins",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue/85abf99c-5591-4ba3-b44f-e89cce8f1675/cancel",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patients/by-mrn/HCP000002",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 20
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 20
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 7
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue/walk-ins",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 21
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue/09cc4651-1161-4556-a916-f6cdfcbd4404/noshow",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 28
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 1
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 20
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/platform/operator/status",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 20
+  },
+  {
+    "url": "/api/v1/me/tenant-contexts?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 24
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 24
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/platform/operator/status",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/me/tenant-contexts?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/opd/queue/ea06ae60-1ea2-4b37-9a6d-289f2bf4b418/encounter",
+    "method": "GET",
+    "status": 404,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/opd/queue/ea06ae60-1ea2-4b37-9a6d-289f2bf4b418/encounter",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patients/departments/6464587c-d5ef-47f0-afc9-71d3b1af0983/patients/0fb07d09-8ca6-46e7-ad14-46bb66b46191",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/opd/patients/0fb07d09-8ca6-46e7-ad14-46bb66b46191/clinical-history?page=1&pageSize=25&departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/opd/encounters/030e8304-44e9-406f-90e7-44c82640724e/note",
+    "method": "PUT",
+    "status": 200,
+    "durationMs": 22
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/opd/encounters/030e8304-44e9-406f-90e7-44c82640724e/note",
+    "method": "PUT",
+    "status": 200,
+    "durationMs": 22
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/opd/encounters/030e8304-44e9-406f-90e7-44c82640724e/sign",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/opd/patients/0fb07d09-8ca6-46e7-ad14-46bb66b46191/clinical-history?page=1&pageSize=25&departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/opd/encounters/030e8304-44e9-406f-90e7-44c82640724e/amendments",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 27
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/opd/patients/0fb07d09-8ca6-46e7-ad14-46bb66b46191/clinical-history?page=1&pageSize=25&departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/opd/encounters/030e8304-44e9-406f-90e7-44c82640724e/close",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/opd/patients/0fb07d09-8ca6-46e7-ad14-46bb66b46191/clinical-history?page=1&pageSize=25&departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patients/by-mrn/HCP000001",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 24
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue/walk-ins",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 21
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue/283415bf-f066-49b2-b5f3-3efb8bca5225/call",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue/283415bf-f066-49b2-b5f3-3efb8bca5225/start",
+    "method": "POST",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 7
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 10
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 11
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 17
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 33
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 21
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 20
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/opd/queue/283415bf-f066-49b2-b5f3-3efb8bca5225/encounter",
+    "method": "GET",
+    "status": 404,
+    "durationMs": 20
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/opd/queue/283415bf-f066-49b2-b5f3-3efb8bca5225/encounter",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/patients/departments/6464587c-d5ef-47f0-afc9-71d3b1af0983/patients/0fb07d09-8ca6-46e7-ad14-46bb66b46191",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/opd/patients/0fb07d09-8ca6-46e7-ad14-46bb66b46191/clinical-history?page=1&pageSize=25&departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/visits/ea06ae60-1ea2-4b37-9a6d-289f2bf4b418/invoice",
+    "method": "GET",
+    "status": 404,
+    "durationMs": 45
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/invoices",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 158
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/invoices/0da1d8af-9580-4f5e-91b4-470613a5de0c/payments",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 132
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/visits/ea06ae60-1ea2-4b37-9a6d-289f2bf4b418/invoice",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 37
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/invoices/0da1d8af-9580-4f5e-91b4-470613a5de0c/payments",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 61
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/payments/7488a0f5-c609-460c-9d15-583822e4c68c/receipt",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 63
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/invoices/0da1d8af-9580-4f5e-91b4-470613a5de0c/payments",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 86
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/payments/2759c0a1-d4b8-4390-9981-4764ca4f17b5/receipt",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 25
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/visits/ea06ae60-1ea2-4b37-9a6d-289f2bf4b418/invoice",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 28
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/invoices/0da1d8af-9580-4f5e-91b4-470613a5de0c/payments",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 28
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/payments/7488a0f5-c609-460c-9d15-583822e4c68c/receipt",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 88
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/reports/daily-collection?businessDate=2026-11-30&timeZoneId=Asia%2FKolkata",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 30
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/reports/daily-collection?businessDate=2026-11-30&timeZoneId=Asia%2FKolkata",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 8
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/service-items",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 9
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/billing/reports/daily-collection?businessDate=2026-11-30&timeZoneId=Asia%2FKolkata",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 21
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/queue?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&date=2026-11-30&page=1&pageSize=50",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 21
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/appointments?departmentId=6464587c-d5ef-47f0-afc9-71d3b1af0983&fromDate=2026-11-30&toDate=2026-11-30&page=1&pageSize=25",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 22
+  },
+  {
+    "url": "/api/v1/platform/operator/status",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 31
+  },
+  {
+    "url": "/api/v1/me/tenant-contexts?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 39
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 29
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 25
+  },
+  {
+    "url": "/api/v1/departments/6464587c-d5ef-47f0-afc9-71d3b1af0983/wards?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 81
+  },
+  {
+    "url": "/api/v1/departments/6464587c-d5ef-47f0-afc9-71d3b1af0983/wards",
+    "method": "POST",
+    "status": 201,
+    "durationMs": 62
+  },
+  {
+    "url": "/api/v1/wards/7e68ef54-0649-47d6-8cdc-b0e50867f147/rooms?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 38
+  },
+  {
+    "url": "/api/v1/departments/6464587c-d5ef-47f0-afc9-71d3b1af0983/wards?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 32
+  },
+  {
+    "url": "/api/v1/wards/7e92cf0d-cc64-4f93-acfd-2d7cb1f05aad/rooms?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 19
+  },
+  {
+    "url": "/api/v1/rooms/4b243907-8d57-4cc8-bb3a-567a5cb2b9de/beds?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 39
+  },
+  {
+    "url": "/api/v1/platform/operator/status",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 24
+  },
+  {
+    "url": "/api/v1/me/tenant-contexts?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 35
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/platform/operator/status",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 12
+  },
+  {
+    "url": "/api/v1/me/tenant-contexts?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 18
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 16
+  },
+  {
+    "url": "/api/v1/platform/operator/status",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 13
+  },
+  {
+    "url": "/api/v1/me/tenant-contexts?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  },
+  {
+    "url": "/api/v1/hospitals?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 15
+  },
+  {
+    "url": "/api/v1/hospitals/6d3fe0b6-16c8-4b13-818d-135586f7264b/departments?page=1&pageSize=100",
+    "method": "GET",
+    "status": 200,
+    "durationMs": 14
+  }
+]
