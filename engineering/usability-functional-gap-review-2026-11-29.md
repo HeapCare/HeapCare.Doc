@@ -78,11 +78,11 @@ The requested improvements are valid, but a number of them require new API contr
 - Appointment Management, Queue and Billing automatically load their lists when active and a valid API-authorized Department/date context exists. Manual refresh remains available. Clinical Queue still has an explicit refresh action.
 - The shared App remembers the last Department in tab-scoped session storage, scoped by OIDC issuer/subject + Tenant + Hospital. It restores only a Department still present in the current API-filtered list; a multi-Department hospital has no arbitrary fallback.
 - Hospital Overview has a permission-aware setup checklist for Department structure, MRN policy, aggregate staff assignments, billing service catalogue and manageable team membership. It distinguishes Configured, Review, Setup needed and Not verified; the checklist does not certify clinical, finance or production readiness.
-- Some disabled actions already had specific instructions. HeapCare.Web PR #129 adds a shared prerequisite hint to Booking, Appointment Management, Billing, Queue, Patient Registration, Staff assignment and Clinical signing/queue actions. Its latest CI is in progress; do not mark this slice delivered until the exact PR head passes and merges.
+- HeapCare.Web PR #129 is merged as `c271f3e0e7f1addecc77fd5ee46173523803c0fc`. It adds a shared prerequisite hint to Booking, Appointment Management, Billing, Queue, Patient Registration, Staff assignment and Clinical signing/queue actions. Exact-head CI #46357190565 passed 180 tests, production build, Chromium E2E, OIDC suite discovery, Docker/CSP and Firefox/WebKit smoke. The hints distinguish loading from genuinely missing configuration and are linked to disabled actions with `aria-describedby`.
 
 **Remaining backlog**
 1. Patient-first workflow: select/register patient once, then offer additional actions such as View Bill and Collect Payment according to permissions. Existing Reception booking, Queue walk-in and Clinical workflows remain separately permission-gated; do not imply a unified Patient Chart exists.
-2. Add consistent contextual hints for any remaining disabled primary actions. HeapCare.Web PR #129 currently covers Booking, Appointment Management, Billing, Queue, Patient Registration, Staff assignment and Clinical queue/signing; verify exact-head CI and merge before treating this U0 item as delivered.
+2. Validate the contextual hints from Web PR #129 with moderated front-desk, billing and clinical users; extend coverage only where the review finds another disabled action with an actionable prerequisite.
 3. Complete guided team onboarding that links login identity, tenant membership, role assignment and optional Staff/provider assignment without conflating records. Keep privileged identity/role administration separate from clinical staff-directory data.
 
 ## 3. Recommended delivery order
@@ -94,7 +94,7 @@ The requested improvements are valid, but a number of them require new API contr
 - **Delivered:** Appointment Management, Queue and Billing auto-load their lists when the relevant workspace is active and a valid Department/date context is available. Multi-department contexts intentionally remain unloaded until the user selects a Department.
 - **Delivered:** the last Department preference is stored in tab-scoped session storage per OIDC issuer/subject + Tenant + Hospital. It is restored only when the current API-filtered Department list still contains it; stale or inaccessible preferences are cleared; a multi-Department hospital never receives an arbitrary default. Merged in HeapCare.Web PR #126.
 - **Delivered:** Hospital Overview setup checklist merged in Web PR #128 (`8805d98d9cd2429fc8469c558cb8459882d0bc42`); exact-head CI #46341197590 passed tests, build, Chromium E2E, OIDC suite discovery, Docker/CSP and Firefox/WebKit smoke.
-- **In progress:** consistent contextual explanations for disabled primary actions in Web PR #129. Wait for exact latest-head CI and merge before marking delivered.
+- **Delivered:** consistent contextual explanations for disabled primary actions merged in Web PR #129 (`c271f3e0e7f1addecc77fd5ee46173523803c0fc`); exact-head CI #46357190565 passed all required unit/build/browser/Docker/accessibility checks.
 - **Still required:** moderated workflow review with front-desk, billing and clinical users. Automated browser smoke is not evidence that a hospital user can complete each task unaided.
 
 ### U1 — Billing identity, documents and ledger foundation
@@ -125,11 +125,13 @@ This update checks current HeapCare.Web/API main after the M3/M4 PR merges. Thes
 2. **Provider display:** the availability-session contract includes provider name and designation. Booking and rescheduling selectors render both.
 3. **Provider/schedule empty states:** Appointment Management explains when there is no active provider assignment for the selected department/date. Booking distinguishes no published sessions from a session with no available slots.
 4. **Automatic list loading:** Appointment Management loads appointments when active with read permission and a valid Department/date/status context. Queue loads when active with queue-read permission and a valid Department/date context. Billing loads eligible billable visits when active with invoice-read permission and a valid Department/business-date context. Manual refresh remains available.
-5. **Department memory:** Web PR #126 is merged as ac90298c559c63e95b38c5cd8dda9265d5f48b65. The preference is scoped by OIDC issuer/subject, Tenant and Hospital, saved in tab-scoped session storage, and restored only if the selected Department remains in the current API-filtered list. If a stored Department is no longer authorized, HeapCare clears it; a multi-Department hospital remains unselected rather than choosing arbitrarily. Appointment Management, Billing and Clinical share the selected Department with the main workspace.
+5. **Department memory:** Web PR #126 is merged as `ac90298c559c63e95b38c5cd8dda9265d5f48b65`. The preference is scoped by OIDC issuer/subject, Tenant and Hospital, saved in tab-scoped session storage, and restored only if the selected Department remains in the current API-filtered list. If a stored Department is no longer authorized, HeapCare clears it; a multi-Department hospital remains unselected rather than choosing arbitrarily. Appointment Management, Billing and Clinical share the selected Department with the main workspace.
+6. **Overview setup checklist:** Web PR #128 is merged as `8805d98d9cd2429fc8469c558cb8459882d0bc42`; it shows permission-aware setup status for Department structure, MRN policy, aggregate staff assignments, billing catalogue and manageable team memberships.
+7. **Disabled-action prerequisites:** Web PR #129 is merged as `c271f3e0e7f1addecc77fd5ee46173523803c0fc`; Booking, Appointment Management, Billing, Queue, Patient Registration, Staff assignment and Clinical queue/signing actions now explain the next permitted step. Hints are hidden while Department/catalogue data is loading.
 
 ### U0 work that remains
 
-- Complete and merge Web PR #129 after its latest exact-head CI passes; this is the remaining automated U0 usability increment at this checkpoint.
+- Conduct moderated workflow review with front-desk, billing and clinical users. Automated browser smoke is not evidence that a hospital user can complete each task unaided.
 - Conduct moderated workflow review with front-desk, billing and clinical users. Automated browser smoke is not evidence that a hospital user can complete each task unaided.
 
 ### U1/U2/U3 gaps remain open
