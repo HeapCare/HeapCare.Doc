@@ -4,11 +4,12 @@
 
 HeapCare is a hospital and healthcare information/management platform. This roadmap contains only hospital-system capabilities. The [Product Blueprint v1](blueprint-v1.md) is the source for product scope and patient workflows.
 
-## Product execution decisions — 2026-11-29
+## Product execution decisions — 2026-11-30
 
 - **Local-first delivery:** finish local development, local full-stack integration and the prioritised web/product backlog before selecting production hosting, identity provider, region, paid services or production recovery architecture. Production deployment and provider-native backup/PITR remain future release gates; see [deferred production readiness](../operations/heapcare-production-cutover-inventory-2026-11-28.md) and HeapCare.Doc issue #197.
 - **Custom domain:** do not purchase or configure a custom domain during current feature development. Revisit domain/DNS/TLS together with the production deployment decision after the product and currently deprioritised backlog are complete.
 - **Mobile and OTP:** the current delivery is web-first. Mobile application planning and OTP login are deferred until the web version is complete. Do not add mock OTP flows or treat the current OTP service scaffold as production-ready. Before any mobile OTP implementation, complete its credential-rotation/revocation and security, provider, key-management, abuse-control, privacy and tenant/patient binding gates.
+- **Facility/branch/clinic model:** Tenant remains the customer organization boundary. The FacilitySite/CareFacility target is documented for pilot review in [the Facility Site, Operating Facility and Patient-Access Decision Worksheet](../product/decisions/facility-site-organization-and-access-decision.md). Do not add runtime schema or new scope inheritance until hospital owners approve the operating-facility, registration/MRN, patient-sharing, staff and billing boundaries in issue #198.
 - **Accessibility acceptance:** manual sign-off is tracked in HeapCare.Doc issue #201. The agreed combinations are Windows 11 + Chrome + NVDA; Windows 11 + Firefox + NVDA; Windows 11 + Edge + JAWS; macOS + Safari + VoiceOver; macOS + Chrome + VoiceOver; and Ubuntu Linux + Firefox keyboard-only. Brave receives a separate Chromium-family smoke check. Target WCAG 2.2 Level AA. Automated browser checks are supporting regression evidence, not manual AT or conformance sign-off. Web PR #100 is merged and CI run #46100412610 passed the existing Chromium suite plus public accessibility smoke tests in Playwright Firefox and WebKit on Ubuntu; this adds engine-level regression coverage only and does not complete the OS/browser/screen-reader matrix.
 
 
@@ -1353,13 +1354,13 @@ The [Facility Site, Operating Facility and Patient-Access Decision Worksheet](..
 - Accessibility: manual Windows/macOS/Ubuntu and screen-reader acceptance remains open under issue #201; automated CI browser engines are not WCAG conformance evidence.
 - Production: provider identity, SMTP, production hosting, domains and provider-native backup/PITR remain deferred under issue #197.
 
-## Phase completion snapshot
+## Phase completion snapshot — prior qualitative estimates (2026-11-29; not recalculated in this update)
 
 | Phase | Current estimate | Assessment |
 |---|---:|---|
 | Phase 1 — Backend foundation | 100% | API foundation and shared observability are implemented and merged |
 | Phase 2 — Developer platform | 100% | API client, database operations and caching foundations are implemented and merged; production-provider operations remain a later release gate |
-| Phase 3 — Database, identity and security | ~80% | OIDC, persisted RBAC, audit and global identity foundations are implemented; M2 and production/security acceptance remain |
+| Phase 3 — Database, identity and security | ~80% | Prior planning estimate retained; M1/M2 implementation is now complete for the approved scope, while M3 provider delivery, TenantAdmin governance, legacy-column cutover and final security/operational acceptance remain |
 | Phase 4 — Core healthcare domain | ~65% | Outpatient foundations are substantially implemented; IPD ADT is partial and hospital-approved lifecycle policy, Web workflow and FacilitySite decisions remain |
 | Phase 5 — User experience | ~75% | Authenticated workspaces and automated browser journeys exist; native OS/screen-reader acceptance and qualified WCAG 2.2 AA review remain |
 
@@ -1374,7 +1375,7 @@ These are qualitative milestone estimates, not measured code-completion percenta
 
 
 
-## Product completion and U0 usability checkpoint — 2026-11-29
+## Product completion and U0 usability checkpoint — 2026-11-30
 
 The latest source-based project assessment is recorded in [HeapCare completion report and roadmap to 100%](heapcare-completion-and-roadmap-2026-11-29.md). It distinguishes the 78% foundational web-first phase estimate from the approximately 58% broader target that includes currently deferred mobile, production, advanced clinical and ecosystem scope. These are planning estimates, not measured code coverage, hospital-pilot acceptance or production readiness.
 
@@ -1387,7 +1388,7 @@ The following U0 usability increments have merged after the initial source-based
 
 Exact-head CI, unit, browser, Docker/CSP and Firefox/WebKit checks passed for the above increments. These are usability improvements, not completion of the larger Patient Chart, patient billing ledger, onboarding, multi-role lifecycle, IPD or manual accessibility work.
 
-The next user-facing priorities are the Patient Chart/longitudinal history, patient-wise Billing Ledger and printable invoice/receipt, hospital setup checklist, patient/provider/date-range appointment search, and clearer prerequisite guidance. The next security/platform priorities are independent assignment lifecycle APIs, M2 parity and Local real-Keycloak acceptance, then M3 invitations and M4 tenant user administration. Do not begin site-schema work before ADR-019 / issue #198 decisions are accepted.
+The next user-facing priorities are the Patient Chart/longitudinal history, patient-wise Billing Ledger and printable invoice/receipt, hospital setup checklist, patient/provider/date-range appointment search, and clearer prerequisite guidance. The next security/platform priorities are the M3 delivery decision (email/recovery scope or explicit deferral), M4 TenantAdmin permission/delegation approval and integrated PlatformOperator/HospitalAdmin acceptance, then the pilot decision for CareFacility/FacilitySite and patient/MRN boundaries under M5. M2's approved assignment lifecycle, audit and Local acceptance are merged; do not reopen or duplicate those increments. Do not begin site-schema work before ADR-019 / issue #198 decisions are accepted.
 
 ## Current delivery pulse — 2026-11-30
 
