@@ -124,14 +124,15 @@ The current mainline contains the following capabilities.
 - Shared typed API client, database operations/backup helpers and a HybridCache package.
 - Structured logs, metrics, traces, correlation IDs and local observability stack.
 
-### 3.2 Identity and organization security — partially complete
+### 3.2 Identity and organization security — M1/M2 complete; M3/M4 partial; M5 gated
 
-- **M1 global identity registry and membership association is complete.** Identity uses validated issuer + subject, not email as a unique identity key.
-- Assignment persistence/backfill, immutable request assignment snapshot and same-assignment permission/scope evaluator are merged.
-- Twelve of thirteen approved operational consumers are migrated. Both existing control-plane services—TenantRoleAdministrationService and TenantMembershipAdministrationService—are also migrated to assignment-aware checks.
-- The role and membership compatibility endpoints still represent the existing single-role membership contract. Independent assignment list/create/scope-update/revoke/expiry APIs and the corresponding UI are not complete.
-- TenantAdmin permission design, provider-neutral invitations, identity-provider lifecycle and the tenant user directory are not complete.
-- Full before/after authorization parity, non-HTTP consumer verification and integrated Local real-Keycloak acceptance are still release gates.
+- **M1 is complete:** global UserIdentity registry and tenant/platform identity association use the validated OIDC issuer + subject, never email as the unique identity key.
+- **M2 is complete for the approved scope:** additive MembershipRoleAssignment persistence/backfill; immutable request assignment context; same-assignment permission/resource-scope evaluation; migration of the approved operational consumers and both control-plane services; independent list/create/scope-update/revoke/expire APIs; append-only before/after assignment history; Web membership/role-assignment UI; and Local real-Keycloak/PostgreSQL acceptance are merged.
+- Legacy membership role/scope fields and compatibility endpoints remain. Their retirement and global authorization cutover require a separate parity, migration and rollback release gate.
+- **M3 is partially delivered:** invitation persistence/API, invitation administration, real-Keycloak acceptance, provider status/disable/re-enable/session handling and membership/provider lifecycle separation are merged. Outbound email and password-recovery delivery remain NotConfigured / Unsupported until a provider and operational scope are approved.
+- **M4 is partially delivered:** the invitation-first People & Access workspace, assignment history, create/resend/revoke flows and Local real-Keycloak acceptance are merged. First TenantAdmin invitation/activation remains blocked pending an approved TenantAdmin permission/delegation model and the system-role assignment split tracked in API #180.
+- The current blanket membership.role.assign.system can assign ClinicalUser, which carries encounter signing/amendment authority. Do not grant it to TenantAdmin. No TenantAdmin role or grant has been enabled.
+- **M5 remains decision-gated:** the FacilitySite/CareFacility target is documented, but branch/clinic operating ownership, scope inheritance, patient sharing/MRN rules and billing/staff boundaries need hospital-owner approval before schema changes.
 - InpatientService remains intentionally fail-closed. Its six dedicated IPD permissions are not granted to any existing role.
 
 ### 3.3 OPD/outpatient domain — usable foundations, not full HIS maturity
