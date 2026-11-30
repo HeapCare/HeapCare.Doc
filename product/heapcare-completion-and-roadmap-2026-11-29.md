@@ -7,6 +7,32 @@
 
 ---
 
+## Update — 2026-11-30
+
+The assessment below has been reconciled with the 2026-11-30 main branches and current issue/PR state.
+
+### Merged since the previous assessment
+
+- **Identity M2 is now complete for the approved scope.** Multiple independently scoped role assignments, same-assignment authorization, lifecycle APIs, assignment history, Web administration and Local real-Keycloak/PostgreSQL acceptance are merged. Legacy membership role/scope fields remain compatibility adapters; final retirement/global cutover is still a release gate.
+- **M3/M4 are partially delivered, not absent.** Tenant-bound invitation persistence/API, invitation administration, local real-Keycloak acceptance, provider disable/re-enable/session handling, invitation-first People & Access and assignment-history UI are merged. Outbound email/password recovery remain NotConfigured; first TenantAdmin invitation/activation is blocked pending permission/delegation approval and the non-clinical/clinical system-role assignment split.
+- **Web usability U0 improvements are merged.** Hospital Overview includes a permission-aware setup checklist; common disabled actions explain missing prerequisites; Billing, Queue and Appointments auto-load when the current authorized context is valid.
+- **Billing print and visit isolation are now automated and merged.** Web PR #131 verifies selected-document print isolation, wrapping, print-break rules and optional receipt references. PR #132 resets visit-specific unsent cashier state when a visit changes. PR #133 verifies cross-visit invoice/receipt isolation and multi-page A4 PDF output. Exact PR workflow [#46367338847](https://github.com/HeapCare/HeapCare.Web/actions/runs/46367338847) passed unit tests, production build, Chromium E2E, OIDC suite discovery, Firefox/WebKit smoke, Docker build/smoke and cleanup.
+- **Current PR state:** no open pull requests were found across the HeapCare organization at this review. Billing PRs #131–#133 are merged.
+
+### What did not change
+
+- No new TenantAdmin role or system-role assignment grant has been enabled.
+- No IPD permissions have been granted. IPD remains a technical API foundation with no hospital-approved positive role matrix, cancellation/discharge workflow or Web workspace.
+- No FacilitySite schema or patient-sharing/scope inheritance change has been implemented.
+- No doctor credential verification, clinical privilege or e-prescribing workflow has been enabled.
+- No production provider, domain, mobile OTP or paid infrastructure has been selected.
+
+### Percentage treatment
+
+The 78% web-first and 58% full-target figures in section 2 are the **2026-11-29 weighted planning baseline**. They have not been recalculated as part of this status refresh. Do not present them as a measured 2026-11-30 completion percentage. A defensible new estimate requires reweighting the roadmap after the current product scope and approval-dependent work are frozen.
+
+---
+
 ## 1. Executive assessment
 
 HeapCare has a substantial and credible technical foundation. It is no longer just a starter CRUD application: it has tenant/hospital boundaries, OIDC/PKCE authentication, persisted roles and permissions, PostgreSQL-backed domain models, audited workflows, staff/provider management, patient registration/MRN, appointments, queue operations, OPD documentation and an initial billing flow. The initial IPD admission/bed-management API foundation is also present.
