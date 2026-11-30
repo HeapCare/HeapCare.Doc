@@ -1404,6 +1404,12 @@ Exact-head CI, unit, browser, Docker/CSP and Firefox/WebKit checks passed for th
 
 The next user-facing priorities are the Patient Chart/longitudinal history, operational invoice print/PDF and patient-wise Billing Ledger, followed by expanded patient/provider/date-range appointment search. Patient identity/ledger scope is gated by Doc #254; operational print output is tracked in Doc #255. The Hospital Overview setup checklist and disabled-action prerequisite guidance are now merged U0 work. The next security/platform priorities are the M3 delivery decision (email/recovery scope or explicit deferral), M4 TenantAdmin permission/delegation approval and integrated PlatformOperator/HospitalAdmin acceptance, then the pilot decision for CareFacility/FacilitySite and patient/MRN boundaries under M5. M2's approved assignment lifecycle, audit and Local acceptance are merged; do not reopen or duplicate those increments. Do not begin site-schema work before ADR-019 / issue #198 decisions are accepted.
 
+## Phase 5 authenticated keyboard workflows — 2026-11-30
+
+- Web PR #134 is merged as `17e6283b5ba5a165967d02d2cb2963b9d7ce4e61`. Its real-OIDC Playwright suite adds keyboard-driven PatientRegistrar receipt printing, FacilityViewer read-only and FacilityManager write-without-delete assertions, PatientRegistrar booking/check-in/cancellation actions, ClinicalUser identity confirmation and PlatformOperator synthetic Provisioning-tenant closure.
+- Exact-head Web PR CI [#46369409170](https://github.com/HeapCare/HeapCare.Web/actions/runs/46369409170) and push CI [#46369400320](https://github.com/HeapCare/HeapCare.Web/actions/runs/46369400320) passed unit tests, production build, Chromium E2E, real-OIDC suite discovery, Firefox/WebKit smoke, Docker build/smoke and cleanup.
+- Local PR #60 is open to run those changes against the full nine-service Keycloak/PostgreSQL environment. Its exact checkout SHAs, full-stack browser result and cleanup must be recorded before calling this integrated acceptance complete. Native OS/screen-reader accessibility checks remain separate under #201.
+
 ## Current delivery pulse — 2026-11-30
 
 - **M2 scoped role assignments:** implementation and merged API/Web/Local acceptance are complete for the approved scope; API issue #159 is closed. Legacy-column retirement/global cutover remains a separate release gate.
