@@ -131,6 +131,19 @@ These capabilities are intentionally outside the initial staff-profile increment
 
 Each domain workflow requires hospital-user validation, permissions, audit, tenant scope, acceptance criteria, migration and automated tests.
 
+### Doctor identity, clinical privileges and e-prescribing — new tracked workstream
+
+**Status:** Target scope documented; not yet implemented. The current ClinicalUser OPD note/sign foundation is not a verified doctor account or prescribing capability.
+
+- **Product/clinical approval:** [HeapCare.Doc #245](https://github.com/HeapCare/HeapCare.Doc/issues/245) owns the role matrix, identity/profile linking, credential/privilege policy, prescription lifecycle, pharmacy hand-off and clinical acceptance.
+- **API:** [HeapCare.Api #179](https://github.com/HeapCare/HeapCare.Api/issues/179) covers staff/provider identity linking, credential and effective-dated privilege checks, structured diagnoses, immutable prescription lifecycle, scoped authorization, audit and idempotent pharmacy hand-off.
+- **Web:** [HeapCare.Web #121](https://github.com/HeapCare/HeapCare.Web/issues/121) covers the doctor dashboard, Patient Chart, encounter workflow, diagnosis selection, prescription composer/review/sign and pharmacy status.
+- **Integrated acceptance:** [HeapCare.Local #57](https://github.com/HeapCare/HeapCare.Local/issues/57) covers real-Keycloak identities, PostgreSQL, browser workflow, privilege expiry/revocation, negative roles/scopes, signed-prescription immutability and pharmacy hand-off.
+
+**Non-negotiable boundaries:** individual accounts only; identity is issuer + subject rather than email; staff profile, credential and privilege are distinct; designation alone never grants clinical authority; no TenantAdmin/PlatformOperator/HospitalAdmin implicit clinical access; no autonomous diagnosis or prescribing; pharmacy dispensing and nursing MAR are separate from doctor prescribing. New clinical grants remain fail-closed until a hospital-approved matrix and positive/negative tests pass.
+
+**Exit:** a synthetic doctor completes sign-in → profile/privilege check → authorized patient identity/chart → consultation/diagnosis → signed prescription → pharmacy hand-off → results/follow-up. Signed prescriptions preserve immutable history and all forbidden roles/scopes are denied. Clinical, security/privacy and hospital-owner sign-off is required before real-patient activation.
+
 ## Phase 5 — User experience
 
 **Status: In progress — authenticated reception, patient registration/MRN, appointment booking, walk-in arrival, queue operations, OPD clinical workspace, permission-driven feature gating, OIDC silent renewal and the initial billing workspace are implemented and merged. Browser E2E now covers billing recovery, the full walk-in-to-billing path, appointment booking/check-in and successful OIDC silent renewal.**
