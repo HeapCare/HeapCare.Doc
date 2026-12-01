@@ -344,6 +344,7 @@ A feature is not implemented until it has: stable feature ID; actors/workflow/ex
 
 ## 11. Related documents
 
+- [Master feature register](feature-register.md)
 - [Product Blueprint v1](blueprint-v1.md)
 - [Hospital Module Catalogue](module-catalogue.md)
 - [Current delivery roadmap](roadmap.md)
