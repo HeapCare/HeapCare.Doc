@@ -9,6 +9,7 @@ HeapCare is an India-focused hospital information and management platform for ho
 ## Start here
 - [**Enterprise Master Product Roadmap — all 40 modules, phases, estimates and acceptance gates**](product/enterprise-master-roadmap.md) — canonical long-term scope adopted 2026-12-01.
 - [Enterprise UI reference wireframes](product/design/enterprise-ui-reference-wireframes.md) — role-based sample workspaces and OPD-to-IPD journey diagrams.
+- [Master program tracker — issue #268](https://github.com/HeapCare/HeapCare.Doc/issues/268) — phase execution and feature-register reconciliation.
 - [Product Blueprint v1](product/blueprint-v1.md) — product intent, user roles, patient journey, capability map, organization/tenant model, MVP and execution sequence.
 - [Product vision and scope](product/vision-and-scope.md)
 - [MVP scope and non-goals](product/mvp-scope.md)
