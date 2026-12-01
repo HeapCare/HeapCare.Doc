@@ -1,0 +1,66 @@
+{
+  "checkedAtUtc": "2026-11-30T13:20:34.803476+00:00",
+  "prometheus": {
+    "upJobs": [
+      "heapcare-api",
+      "heapcare-otel-collector"
+    ],
+    "httpMetricSeriesCount": 307
+  },
+  "otelCollector": {
+    "metricsEndpointStatus": 200,
+    "collectorExposedHttpMetricLines": 2873,
+    "collectorErrorLogLines": 0
+  },
+  "jaeger": {
+    "services": [
+      "jaeger",
+      "HeapCare.Api",
+      "DefaultService"
+    ],
+    "heapCareApiTraceCount": 50,
+    "heapCareApiSpanCount": 159,
+    "sampleOperations": [
+      "PUT",
+      "postgresql",
+      "OPTIONS",
+      "GET /api/v1/hospitals/{hospitalId:guid}/patient-identifier-policy",
+      "GET /api/v1/wards/{wardId:guid}/rooms/",
+      "GET /api/v1/tenant/memberships/",
+      "POST /api/v1/tenant/invitations/",
+      "POST /api/v1/hospitals/{hospitalId:guid}/availability-sessions",
+      "GET /api/v1/hospitals/{hospitalId:guid}/departments/",
+      "POST /api/v1/tenant/roles/",
+      "POST /api/v1/hospitals/{hospitalId:guid}/patients/{patientId:guid}/identifiers/mrn",
+      "POST /api/v1/hospitals/{hospitalId:guid}/appointments/{appointmentId:guid}/cancel",
+      "GET",
+      "GET /api/v1/hospitals/{hospitalId:guid}/ipd/admissions",
+      "POST /api/v1/platform/tenants/{id:guid}/suspend",
+      "GET /api/v1/audit/events/",
+      "POST /api/v1/invitations/accept",
+      "GET /api/v1/hospitals/{hospitalId:guid}/patients/",
+      "GET /api/v1/hospitals/{hospitalId:guid}/patients/departments/{departmentId:guid}/patients",
+      "GET /api/v1/hospitals/{hospitalId:guid}/patients/{patientId:guid}"
+    ],
+    "hasDatabaseSpan": true
+  },
+  "elasticsearch": {
+    "heapcareIndices": [
+      "heapcare-logs-2026.11"
+    ],
+    "corrAllowHits": 10,
+    "secretOrPhiLeakHits": 0
+  },
+  "kibana": {
+    "dataViews": [
+      {
+        "id": "82343359-aba8-484c-a2ea-706df49f958c",
+        "title": "heapcare-logs-*"
+      },
+      {
+        "id": "1a0d2add-dd44-4395-96c5-c45ef7334723",
+        "title": "compilecare-logs-*"
+      }
+    ]
+  }
+}

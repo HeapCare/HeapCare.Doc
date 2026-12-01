@@ -1,0 +1,157 @@
+{
+  "realm": "compilecare",
+  "keycloakUrl": "http://keycloak.localhost:8082",
+  "webUrl": "http://localhost:8080",
+  "secretsSanitized": true,
+  "tenantAlpha": {
+    "id": "f9223c35-1889-4793-80b3-267137eeaa91",
+    "name": "Heap Master Alpha 20261130131328",
+    "hospitalId": "6d3fe0b6-16c8-4b13-818d-135586f7264b",
+    "hospitalName": "Alpha General 20261130131328 Unit",
+    "hospitalNorthId": "194ba048-5be6-4a2b-87bc-f24e937e6dd3",
+    "hospitalNorthName": "Alpha North 20261130131328",
+    "deptGenId": "6464587c-d5ef-47f0-afc9-71d3b1af0983",
+    "deptPedId": "45be6c50-3363-4638-8708-cc27b8c3510b",
+    "deptNorthId": "ff105d65-fb05-4825-acf6-37918786ee73"
+  },
+  "tenantBeta": {
+    "id": "82284c2f-9c19-4226-9ba3-cdfdec6d14a9",
+    "name": "Heap Master Beta 20261130131328"
+  },
+  "tenantGamma": {
+    "id": "2f2e769e-03e3-497b-815d-be8d2bbdd73f",
+    "name": "Heap Master Gamma 20261130131328",
+    "status": "Closed"
+  },
+  "testPatients": {
+    "patient1Id": "0fb07d09-8ca6-46e7-ad14-46bb66b46191",
+    "mrn1": "HCP000001",
+    "mrn2": "HCP000002",
+    "billingVisitId": "ea06ae60-1ea2-4b37-9a6d-289f2bf4b418",
+    "invoiceId": null
+  },
+  "users": [
+    {
+      "role": "PlatformOperator",
+      "username": "user1",
+      "scope": "Global Platform Control Plane + Identity Provider Admin",
+      "origin": "Pre-seeded local Keycloak account",
+      "navObserved": [
+        "Tenant lifecycle"
+      ]
+    },
+    {
+      "role": "HospitalAdmin",
+      "username": "qa_m_admin_20261130131328",
+      "subject": "585df49e-2b63-4b51-a65e-6d03b6153548",
+      "scope": "Tenant-wide (Heap Master Alpha 20261130131328 & Heap Master Beta 20261130131328)",
+      "origin": "Synthetic per-run Keycloak account",
+      "navObserved": [
+        "Reception",
+        "Patient registration",
+        "Overview",
+        "Appointments",
+        "Staff",
+        "Queue",
+        "Billing",
+        "Facilities",
+        "Memberships",
+        "Roles & permissions"
+      ]
+    },
+    {
+      "role": "PatientRegistrar",
+      "username": "qa_m_reg_20261130131328",
+      "subject": "ad53fae3-63a3-4b47-b4e7-a94554102416",
+      "scope": "Hospital-scoped (Alpha General 20261130131328)",
+      "origin": "Synthetic per-run Keycloak account",
+      "navObserved": [
+        "Reception",
+        "Patient registration",
+        "Overview",
+        "Appointments",
+        "Queue",
+        "Billing",
+        "Facilities"
+      ]
+    },
+    {
+      "role": "ClinicalUser",
+      "username": "qa_m_clin_20261130131328",
+      "subject": "ce6fbcfa-8326-428d-8d7a-d26e7ce0c1bb",
+      "scope": "Hospital-scoped (Alpha General 20261130131328)",
+      "origin": "Synthetic per-run Keycloak account",
+      "navObserved": [
+        "Clinical workspace",
+        "Overview",
+        "Facilities"
+      ]
+    },
+    {
+      "role": "FacilityManager",
+      "username": "qa_m_facmgr_20261130131328",
+      "subject": "506bd49a-5fa7-449e-9e71-c54bb1d48097",
+      "scope": "Hospital-scoped (Alpha General 20261130131328)",
+      "origin": "Synthetic per-run Keycloak account",
+      "navObserved": [
+        "Overview",
+        "Facilities"
+      ]
+    },
+    {
+      "role": "FacilityViewer",
+      "username": "qa_m_view_20261130131328",
+      "subject": "df89cbfa-4188-427f-b812-5f4a568ca2d9",
+      "scope": "Hospital-scoped (Alpha General 20261130131328)",
+      "origin": "Synthetic per-run Keycloak account",
+      "navObserved": [
+        "Overview",
+        "Facilities"
+      ]
+    },
+    {
+      "role": "Custom Role (OPD Triage Coordinator)",
+      "username": "qa_m_custom_20261130131328",
+      "subject": "49933be6-3410-46b3-939c-fb6f370ab61e",
+      "scope": "Hospital-scoped (Alpha General 20261130131328)",
+      "origin": "Synthetic per-run Keycloak account",
+      "navObserved": [
+        "Reception",
+        "Overview",
+        "Facilities"
+      ]
+    },
+    {
+      "role": "MultiRole",
+      "username": "qa_m_multi_20261130131328",
+      "subject": "929ee588-8ae1-4826-9241-18e3145327c6",
+      "scope": "PatientRegistrar @ GEN + ClinicalUser @ PED",
+      "origin": "Synthetic per-run Keycloak account",
+      "navObserved": [
+        "Reception",
+        "Patient registration",
+        "Overview",
+        "Appointments",
+        "Queue",
+        "Billing",
+        "Facilities"
+      ]
+    },
+    {
+      "role": "Revoked / Disabled Identity",
+      "username": "qa_m_revoke_20261130131328",
+      "subject": "45fdc0f0-3760-4099-9069-836a4bdb4dce",
+      "scope": "Disabled/Deactivated/Reactivated verification account",
+      "origin": "Synthetic per-run Keycloak account",
+      "navObserved": []
+    },
+    {
+      "role": "SameEmailDifferentSubject",
+      "username": "qa_m_dupemail_20261130131328",
+      "subject": "06e3ab4a-0248-4e90-9541-22b6c9119ca3",
+      "scope": "Negative same-email distinct-subject probe",
+      "origin": "Synthetic per-run Keycloak account",
+      "navObserved": []
+    }
+  ]
+}

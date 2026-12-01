@@ -1,0 +1,572 @@
+[
+  {
+    "id": "E2E-AUTH-01",
+    "module": "Authentication & OIDC",
+    "userRole": "Anonymous",
+    "title": "Unauthenticated shell hides all patient and tenant data",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Title=\"HeapCare Workspace\"",
+    "screenshot": "screenshots/auth/auth_unauthenticated-shell_anonymous_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-AUTH-02",
+    "module": "Authentication & OIDC",
+    "userRole": "Anonymous",
+    "title": "Direct /billing navigation blocked pre-login",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Redirect/sign-in gate enforced cleanly",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-AUTH-INVALID",
+    "module": "Authentication & OIDC",
+    "userRole": "Anonymous",
+    "title": "Invalid Keycloak credentials rejected cleanly",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Feedback=\"Invalid username or password.\"",
+    "screenshot": "screenshots/auth/auth_invalid-login-rejected_anonymous_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-AUTH-03",
+    "module": "Authentication & OIDC",
+    "userRole": "PlatformOperator (user1)",
+    "title": "OIDC Authorization Code + PKCE sign-in succeeds",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Nav=[Tenant lifecycle]",
+    "screenshot": "screenshots/auth/auth_platform-pkce-login_platform-operator_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-IDP-LIVE-01",
+    "module": "Platform Identity Provider Admin",
+    "userRole": "PlatformOperator (user1)",
+    "title": "Live Keycloak disable blocks login, re-enable & revoke-sessions succeed, password-recovery returns 501",
+    "status": "PASS",
+    "severity": "None",
+    "details": "isConfigured=true, disable=200, loginBlockedAtKC=true (\"Account is disabled, contact your administrator.\"), enable=200, revokeSessions=200, passwordRecovery=501 (Unsupported)",
+    "screenshot": "screenshots/auth/auth_idp-disabled-user-login-blocked_platform-operator_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-PLAT-01",
+    "module": "Platform & Tenant Lifecycle",
+    "userRole": "PlatformOperator (user1)",
+    "title": "Create tenants, provision separate HospitalAdmin, Activate, Suspend/Reactivate Beta & Close Gamma",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Alpha=f9223c35-1889-4793-80b3-267137eeaa91, Beta=Active, Gamma=Closed",
+    "screenshot": "screenshots/platform/platform_tenant-lifecycle-crud_platform-operator_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-AUTH-LOGOUT",
+    "module": "Authentication & OIDC",
+    "userRole": "PlatformOperator (user1)",
+    "title": "OIDC Sign out clears local session cleanly",
+    "status": "PASS",
+    "severity": "None",
+    "details": "signInVisibleAfterLogout=true",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-USER-HOSPADMIN-SEP",
+    "module": "RBAC & Role Scoping",
+    "userRole": "HospitalAdmin",
+    "title": "Pure HospitalAdmin does NOT see global Platform Tenant lifecycle nav",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Nav=[Reception, Patient registration, Overview, Appointments, Staff, Queue, Billing, Facilities, Memberships, Roles & permissions]",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-IDP-RBAC-01",
+    "module": "Platform Identity Provider Admin",
+    "userRole": "HospitalAdmin",
+    "title": "HospitalAdmin denied /platform/identity-provider/* (HTTP 403)",
+    "status": "PASS",
+    "severity": "None",
+    "details": "HTTP 403",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-HOSP-MULTI-CRUD",
+    "module": "Facilities Hierarchy",
+    "userRole": "HospitalAdmin",
+    "title": "Create Alpha General & Alpha North hospitals and update details",
+    "status": "PASS",
+    "severity": "None",
+    "details": "AlphaGeneral=6d3fe0b6-16c8-4b13-818d-135586f7264b, AlphaNorth=194ba048-5be6-4a2b-87bc-f24e937e6dd3, NorthDept=ff105d65-fb05-4825-acf6-37918786ee73",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-CTX-ISO",
+    "module": "Multi-Tenant Isolation",
+    "userRole": "HospitalAdmin",
+    "title": "Tenant Beta hides Alpha hospitals; hard reload persists valid context & rejects forged IDs",
+    "status": "PASS",
+    "severity": "None",
+    "details": "survivedReload=true, forgedRejected=true, betaHasAlpha=false",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-FAC-HIER",
+    "module": "Facilities Hierarchy",
+    "userRole": "HospitalAdmin",
+    "title": "Department + 409 Dup + Ward -> Room -> Bed CRUD",
+    "status": "PASS",
+    "severity": "None",
+    "details": "GEN=6464587c-d5ef-47f0-afc9-71d3b1af0983, PED=45be6c50-3363-4638-8708-cc27b8c3510b, Consult Room 101, BED-101",
+    "screenshot": "screenshots/facilities/facilities_hierarchy-crud_hospital-admin_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-MRN-01",
+    "module": "MRN Policy",
+    "userRole": "HospitalAdmin",
+    "title": "Validate prefix pattern cleanly & create immutable HCP policy",
+    "status": "PASS",
+    "severity": "None",
+    "details": "invalidCheck=false, validCheck=true, HCP immutable active",
+    "screenshot": "screenshots/facilities/facilities_mrn-policy-setup_hospital-admin_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-STAFF-CRUD",
+    "module": "Staff & Provider Management",
+    "userRole": "HospitalAdmin",
+    "title": "Create, search, edit designation, add/end assignment, deactivate & reactivate staff",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Priya Menon edited to Chief Physician; PED assignment ended; Arjun Nair reactivated",
+    "screenshot": "screenshots/staff/staff_directory-crud_hospital-admin_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-ROLES-CRUD",
+    "module": "Roles & Permissions",
+    "userRole": "HospitalAdmin",
+    "title": "Create, edit, deactivate & reactivate custom tenant role with audit reason",
+    "status": "PASS",
+    "severity": "None",
+    "details": "OPD Triage Coordinator created, edited, deactivated, and reactivated",
+    "screenshot": "screenshots/roles/roles_custom-role-lifecycle_hospital-admin_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-INV-UI",
+    "module": "Tenant Invitations",
+    "userRole": "HospitalAdmin",
+    "title": "Invitation primary workflow: Create, Resend & Revoke + manual-link collapsed by default",
+    "status": "PASS",
+    "severity": "None",
+    "details": "invPanel=true, manualCollapsed=true, status=Revoked",
+    "screenshot": "screenshots/memberships/memberships_invitations-workflow_hospital-admin_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-INV-DUP-CHECK",
+    "module": "Tenant Invitations",
+    "userRole": "HospitalAdmin",
+    "title": "Invite creation & existing email lookup handled deterministically",
+    "status": "PASS",
+    "severity": "None",
+    "details": "pendInviteHTTP=201, hospAdminInviteHTTP=201",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-MEM-REVOKED",
+    "module": "Membership Administration",
+    "userRole": "Revoked Account",
+    "title": "Deactivated membership cannot access any tenant or hospital workspace",
+    "status": "PASS",
+    "severity": "None",
+    "details": "navLinks=0, tenantOptions=1",
+    "screenshot": "screenshots/memberships/memberships_revoked-user-blocked_revoked-account_chromium_1280x800_pass.png"
+  },
+  {
+    "id": "E2E-MEM-REACTIVATE",
+    "module": "Membership Administration",
+    "userRole": "HospitalAdmin",
+    "title": "Reactivate previously deactivated membership",
+    "status": "PASS",
+    "severity": "None",
+    "details": "revUser reactivated to Active",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-ROLE-ASSIGN-PR146",
+    "module": "Independent Role Assignments",
+    "userRole": "HospitalAdmin",
+    "title": "PR #146 fix: Panel stays expanded + toast visible + dual-role scope & legacy lock",
+    "status": "PASS",
+    "severity": "None",
+    "details": "toastVisible=true, stayedExpanded=true, legacyLocked=true",
+    "screenshot": "screenshots/memberships/memberships_independent-role-assignments-pr146_hospital-admin_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-ROLE-ASSIGN-ISO",
+    "module": "Independent Role Assignments",
+    "userRole": "MultiRole (Registrar@GEN + Clinical@PED)",
+    "title": "Role cannot borrow another role's department scope",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Registrar@GEN HTTP 200; Registrar@PED HTTP 404; Nav=[Reception, Patient registration, Overview, Appointments, Queue, Billing, Facilities]",
+    "screenshot": "screenshots/memberships/memberships_multirole-department-isolation_multirole-user_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-ROLE-ASSIGN-AUDIT",
+    "module": "Audit Logging",
+    "userRole": "HospitalAdmin",
+    "title": "Role assignment before/after audit history persisted",
+    "status": "PASS",
+    "severity": "None",
+    "details": "History HTTP 200, entries=2",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-ROLE-ASSIGN-REVOKE",
+    "module": "Independent Role Assignments",
+    "userRole": "HospitalAdmin",
+    "title": "Revoke one role assignment independently while keeping other role Active",
+    "status": "PASS",
+    "severity": "None",
+    "details": "ClinicalUser=Revoked, PatientRegistrar remains Active",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-APPT-PUBLISH",
+    "module": "Appointments & Scheduling",
+    "userRole": "HospitalAdmin",
+    "title": "Publish 10-min availability & verify PR #147 bounded date-range/status/provider filters",
+    "status": "PASS",
+    "severity": "None",
+    "details": "provider=true, date=2026-11-30, filters=true",
+    "screenshot": "screenshots/appointments/appointments_publish-availability-and-filters_hospital-admin_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-BILL-CAT",
+    "module": "OPD Billing",
+    "userRole": "HospitalAdmin",
+    "title": "Add OPD Consultation (₹500) & CBC Lab Panel (₹300) catalogue items",
+    "status": "PASS",
+    "severity": "None",
+    "details": "HCP-CON & HCP-LAB configured",
+    "screenshot": "screenshots/billing/billing_catalogue-setup_hospital-admin_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-OV-CHECKLIST",
+    "module": "Overview & Setup Checklist",
+    "userRole": "HospitalAdmin",
+    "title": "Hospital Overview setup checklist renders readiness checks",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Setup checklist items verified",
+    "screenshot": "screenshots/overview/overview_setup-checklist_hospital-admin_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-AUDIT-01",
+    "module": "Audit Logging",
+    "userRole": "HospitalAdmin",
+    "title": "Tenant-scoped JSON audit query & CSV export return persisted trail",
+    "status": "PASS",
+    "severity": "None",
+    "details": "JSON HTTP 200 (20 items); CSV HTTP 200 (70738 bytes)",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-USER-REG-RBAC",
+    "module": "RBAC & Role Scoping",
+    "userRole": "PatientRegistrar",
+    "title": "Registrar nav scoped cleanly, /roles blocked & bogus /invitations/accept fails closed",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Nav=[Reception, Patient registration, Overview, Appointments, Queue, Billing, Facilities], bogusInviteAcceptHTTP=400",
+    "screenshot": "screenshots/rbac/rbac_registrar-workspace-nav_patient-registrar_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-PAT-DUP",
+    "module": "Patient Registration & MRN",
+    "userRole": "PatientRegistrar",
+    "title": "Duplicate candidate detector flags matching registered patient",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Candidate flagged=\"Siddharth Rao\"",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-PAT-REG",
+    "module": "Patient Registration & MRN",
+    "userRole": "PatientRegistrar",
+    "title": "Register patients with sequential hospital MRNs",
+    "status": "PASS",
+    "severity": "None",
+    "details": "MRN1=HCP000001, MRN2=HCP000002",
+    "screenshot": "screenshots/patients/patients_registration-mrn_patient-registrar_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-HOSP-ISO",
+    "module": "Multi-Hospital Isolation",
+    "userRole": "PatientRegistrar",
+    "title": "Alpha North hospital cannot resolve Alpha General MRN1",
+    "status": "PASS",
+    "severity": "None",
+    "details": "AlphaNorth by-mrn/HCP000001 HTTP 404",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-RECEP-SEARCH",
+    "module": "Reception Search",
+    "userRole": "PatientRegistrar",
+    "title": "Search by Patient Name & exact MRN & bind active patient",
+    "status": "PASS",
+    "severity": "None",
+    "details": "NameMatch=true, Bound=HCP000001, BookingHandoffVisible=true",
+    "screenshot": "screenshots/reception/reception_search-and-handoff_patient-registrar_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-RECEP-HANDOFF",
+    "module": "Appointments & Scheduling",
+    "userRole": "PatientRegistrar",
+    "title": "Selected-patient booking handoff opens unified Appointments workspace pre-bound",
+    "status": "PASS",
+    "severity": "None",
+    "details": "boundPatient=Siddharth Rao",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-APPT-LIST",
+    "module": "Appointments & Scheduling",
+    "userRole": "PatientRegistrar",
+    "title": "Bounded fromDate/toDate appointment listing loads persisted bookings",
+    "status": "PASS",
+    "severity": "None",
+    "details": "loadedAppointments=1",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-APPT-RANGE-GUARD",
+    "module": "Appointments & Scheduling",
+    "userRole": "PatientRegistrar",
+    "title": "Over-31-day appointment query range rejected cleanly",
+    "status": "PASS",
+    "severity": "None",
+    "details": ">31 day HTTP 400",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-APPT-PROVIDER-NAME",
+    "module": "Appointments & Scheduling",
+    "userRole": "PatientRegistrar",
+    "title": "Provider name & designation shown in booking and reschedule session lists",
+    "status": "PASS",
+    "severity": "None",
+    "details": "booking=\"Priya Menon · Chief Physician · 06:46 PM–08:46 PM\", reschedule=\"Priya Menon · Chief Physician · Nov 30, 2026, 6:46 PM\"",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-APPT-LIFECYCLE",
+    "module": "Appointments & Scheduling",
+    "userRole": "PatientRegistrar",
+    "title": "Book, reschedule with lineage & cancel appointment cleanly",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Booked -> Rescheduled -> Cancelled",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-APPT-CHECKIN",
+    "module": "Appointments & Scheduling",
+    "userRole": "PatientRegistrar",
+    "title": "Check in booked appointment to issue queue token #01",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Checked in -> Token #01",
+    "screenshot": "screenshots/appointments/appointments_book-and-checkin_patient-registrar_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-AUTOLOAD-QUEUE",
+    "module": "UX Auto-Load Context",
+    "userRole": "PatientRegistrar",
+    "title": "Queue auto-loads Token #01 for active department without clicking Refresh queue",
+    "status": "PASS",
+    "severity": "None",
+    "details": "autoLoadedToken1=true",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-QUEUE-ALL",
+    "module": "Walk-In & Queue Operations",
+    "userRole": "PatientRegistrar",
+    "title": "Exercise Call, Recall->Waiting->Call, Start, Complete, Cancel (reason-gated) & No-show",
+    "status": "PASS",
+    "severity": "None",
+    "details": "#01 InProgress, #02 Completed, #03 Cancelled, #04 NoShow",
+    "screenshot": "screenshots/queue/queue_all-transitions_patient-registrar_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "DEF-WEB-QUEUE-LOOP",
+    "module": "Walk-In & Queue Operations",
+    "userRole": "PatientRegistrar",
+    "title": "Idle /queue tab must NOT trigger infinite GET /queue loop via isWorkflowBusy reset",
+    "status": "FAIL",
+    "severity": "High",
+    "details": "Observed 23 GET /queue requests in 1000ms idle on active /queue tab (QueueWorkspace.tsx:36 resets lastAutoLoadContext when App.tsx:390 sets isWorkflowBusy=queueLoading)",
+    "screenshot": "screenshots/queue/queue_all-transitions_patient-registrar_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-CLIN-GATE",
+    "module": "Clinical OPD & Patient Chart",
+    "userRole": "ClinicalUser",
+    "title": "SOAP note and Patient Visit History stay hidden prior to identity confirmation",
+    "status": "PASS",
+    "severity": "None",
+    "details": "chiefBefore=0, historyBefore=0",
+    "screenshot": "screenshots/clinical/clinical_identity-gate-before-confirm_clinical-user_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-CLIN-FULL",
+    "module": "Clinical OPD & Patient Chart",
+    "userRole": "ClinicalUser",
+    "title": "Identity gate, Save draft, Review & sign, Append-only amendment & Close encounter",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Nav=[Clinical workspace, Overview, Facilities], status=Closed with amendment",
+    "screenshot": "screenshots/clinical/clinical_signed-amended-closed_clinical-user_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-CLIN-HISTORY-UI",
+    "module": "Clinical OPD & Patient Chart",
+    "userRole": "ClinicalUser",
+    "title": "PatientHistoryTimeline (PR #183/#151) loads bounded summary after identity confirm, excludes note/MRN & clears on uncheck",
+    "status": "PASS",
+    "severity": "None",
+    "details": "hiddenBefore=true, clearedOnUncheck=true, summaryOk=true",
+    "screenshot": "screenshots/clinical/clinical_patient-visit-history-timeline_clinical-user_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-CLIN-HISTORY-API",
+    "module": "Clinical OPD & Patient Chart",
+    "userRole": "ClinicalUser / PatientRegistrar",
+    "title": "Clinical History scoped strictly by hospital & department; Registrar denied 403",
+    "status": "PASS",
+    "severity": "None",
+    "details": "GEN=200(items=2), PED=200(items=0), Registrar=403, AlphaNorth=404",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-AUTOLOAD-BILLING",
+    "module": "UX Auto-Load Context",
+    "userRole": "PatientRegistrar",
+    "title": "Billing auto-loads billable visits for active department without manual click",
+    "status": "PASS",
+    "severity": "None",
+    "details": "autoLoadedBillableVisit=true (Token #01)",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-BILL-FULL",
+    "module": "OPD Billing",
+    "userRole": "PatientRegistrar",
+    "title": "Issue invoice, Partial ₹300 Cash, Final ₹200 UPI (Paid), Print invoice & receipt, Daily report",
+    "status": "PASS",
+    "severity": "None",
+    "details": "printCalls=2 (invoice+receipt), Cash ₹300 + UPI ₹200 = ₹500",
+    "screenshot": "screenshots/billing/billing_settled-receipt-and-daily-report_patient-registrar_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-DASH-01",
+    "module": "Overview Dashboard",
+    "userRole": "PatientRegistrar",
+    "title": "Overview reflects live Appointments, Queue entries & Collected Today (₹500)",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Appointments=1, Queue=5, Collected Today=₹500",
+    "screenshot": "screenshots/overview/overview_live-kpis_patient-registrar_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-RESP-1440x900",
+    "module": "Responsive UI Layout",
+    "userRole": "PatientRegistrar",
+    "title": "No horizontal overflow at 1440x900",
+    "status": "PASS",
+    "severity": "None",
+    "details": "overflow=0px",
+    "screenshot": "screenshots/responsive/responsive_overview-layout_patient-registrar_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-RESP-1024x768",
+    "module": "Responsive UI Layout",
+    "userRole": "PatientRegistrar",
+    "title": "No horizontal overflow at 1024x768",
+    "status": "FAIL",
+    "severity": "Info",
+    "details": "overflow=12px",
+    "screenshot": "screenshots/responsive/responsive_overview-layout_patient-registrar_chromium_1024x768_pass.png"
+  },
+  {
+    "id": "E2E-RESP-390x844",
+    "module": "Responsive UI Layout",
+    "userRole": "PatientRegistrar",
+    "title": "No horizontal overflow at 390x844",
+    "status": "PASS",
+    "severity": "None",
+    "details": "overflow=0px",
+    "screenshot": "screenshots/responsive/responsive_overview-layout_patient-registrar_chromium_390x844_pass.png"
+  },
+  {
+    "id": "E2E-FACMGR-01",
+    "module": "RBAC & Role Scoping",
+    "userRole": "FacilityManager",
+    "title": "FacilityManager creates OPD Ward 2; Hospital create & Delete actions blocked",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Nav=[Overview, Facilities], deleteBtns=0",
+    "screenshot": "screenshots/rbac/rbac_facility-manager-facilities_facility-manager_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-VIEW-01",
+    "module": "RBAC & Role Scoping",
+    "userRole": "FacilityViewer",
+    "title": "FacilityViewer read-only Facilities UI & /reception blocked",
+    "status": "FAIL",
+    "severity": "Info",
+    "details": "Nav=[Overview, Facilities], writes=0",
+    "screenshot": "screenshots/rbac/rbac_facility-viewer-readonly_facility-viewer_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-CUSTOM-ROLE-01",
+    "module": "Roles & Permissions",
+    "userRole": "Custom Role (OPD Triage Coordinator)",
+    "title": "Assigned custom role exposes only granted Reception & Facilities modules",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Nav=[Reception, Overview, Facilities]",
+    "screenshot": "screenshots/roles/roles_custom-role-scoped-workspace_custom-triage-role_chromium_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-IPD-FAILCLOSED",
+    "module": "Inpatient ADT (Backend Fail-Closed)",
+    "userRole": "All 7 Personas + Anonymous",
+    "title": "IPD /ipd/admissions mounted & fail-closed (401 Anon, 403 all authenticated roles)",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Anonymous:401, PlatformOperator:403, HospitalAdmin:403, FacilityManager:403, FacilityViewer:403, PatientRegistrar:403, ClinicalUser:403, CustomRole:403",
+    "screenshot": null
+  },
+  {
+    "id": "E2E-XB-WEBKIT-LIVE",
+    "module": "Cross-Browser Compatibility",
+    "userRole": "PatientRegistrar",
+    "title": "WebKit live Keycloak PKCE login & workspace navigation succeed",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Nav=[Reception, Patient registration, Overview, Appointments, Queue, Billing, Facilities]",
+    "screenshot": "screenshots/cross-browser/cross-browser_live-webkit-registrar-pkce_patient-registrar_webkit_1440x900_pass.png"
+  },
+  {
+    "id": "E2E-PERSIST-01",
+    "module": "Restart Persistence",
+    "userRole": "System (API + PostgreSQL)",
+    "title": "PostgreSQL patient, role assignments & clinical history survive API/Web restart",
+    "status": "PASS",
+    "severity": "None",
+    "details": "Post-restart MRN HTTP 200 (Siddharth), ClinicalHistory HTTP 200",
+    "screenshot": null
+  }
+]
