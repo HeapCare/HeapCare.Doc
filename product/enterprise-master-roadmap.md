@@ -335,12 +335,24 @@ A feature is not implemented until it has: stable feature ID; actors/workflow/ex
 
 ## 10. Immediate execution backlog
 
-1. **P0-A:** review all open PRs and exact CI evidence. Diagnose API #184 CI/Docker failure; validate API #185, Web #154 and Local #64/#65 with exact API/Web refs; finish Doc #263/#265.
-2. **P0-B:** create canonical feature register and map existing issues/PRs to master module IDs; identify gaps and duplicates.
-3. **P0-C:** reconcile existing roadmap and blueprint references while preserving accepted decisions and linking doctor and OPD-to-IPD specifications.
-4. **P1-A:** complete clinician identity and effective privilege enforcement before unrestricted prescribing UI.
-5. **P1-B:** complete doctor consultation and prescription vertical slice.
-6. **P1-C:** connect admission recommendation to request/approval and then IPD.
+### Current execution checkpoint — 1 December 2026
+
+- **Merged foundations:** API #189 (shared clinical privilege authorization), API #188 (OPD e-prescription API), Web #157 (encounter-bound prescription composer), Local #70 (exact-ref real-Keycloak prescription acceptance), API #184/#185, Web #154/#156 and the canonical Doc roadmap/specification PRs.
+- **Current API candidate:** API #193 is a clean branch from current `main` for OPD-linked IPD admission request/approval. Exact-head API CI, PostgreSQL migration rehearsal and Docker integration are green. Migration generation passed 36 unit and 313 integration tests. It remains Draft until the full Local acceptance passes.
+- **Current Local candidate:** Local #71 validates the nine-service real-Keycloak request/approval journey against API #193. Its first full run failed an existing keyboard-focus assertion in the tenant role-assignment browser test after the IPD API/persistence stage completed. Web #158 fixes the test timing race without removing the focus assertion; Local #71 now pins that exact Web candidate. The latest Local rerun must pass before the IPD slice is called end-to-end verified.
+- **Current Web test fix:** Web #158 has green build/test and Firefox/WebKit accessibility browser checks. It remains Draft pending the Local exact-ref rerun.
+- **Mainline safety:** no product PR is to be merged on stale feature-branch evidence. Preserve the five baseline system roles without IPD grants. Main branch protection could not be verified or changed through the current GitHub connection (protection endpoint returned 403); this remains an explicit repository-admin check, not an asserted completed task.
+- **Scope maturity:** the feature register has 40 module rows but only 9 atomic feature rows so far. Current module labels are 13 Partial, 25 Planned and 2 Deferred / optional. No broad module group is marked Implemented — verified. Continue atomic decomposition; do not claim a 40-module completion percentage.
+
+### Next execution order
+
+1. **P0-A — finish the OPD/IPD vertical-slice acceptance:** get Web #158 and Local #71 green on exact refs; inspect HTML reports/screenshots and generated run-specific IPD QA evidence; then mark the API/Local PRs ready for review. Merge only after exact-head checks and review, never by weakening the security or accessibility gates.
+2. **P0-B — finish the doctor-facing journey:** verified doctor onboarding, patient/queue context, encounter create/resume, note, structured diagnosis, prescription draft/sign/cancel/reissue and patient-chart context. Validate the complete browser journey against real Keycloak and PostgreSQL.
+3. **P0-C — deliver the IPD operational workspace:** admission request review/approval, admission desk, ward/room/bed visibility and safe bed assignment/transfer; then nursing assessment, observations, handover and MAR as separate reviewed workflows. Add discharge only after hospital policy and role-matrix approval.
+4. **P1-A — complete the independent-hospital operational core:** patient identity/duplicate lifecycle, full appointment/scheduling/no-show, OPD completion, basic diagnostics orders/results, pharmacy acknowledgement/dispensing/stock, patient ledger, OPD/IPD charges, payment/receipt/refund controls and core reports.
+5. **P1-B — make role-based UX usable:** validate daily workspaces with reception, doctors, nursing, billing, pharmacy and diagnostics users; close responsive, keyboard, screen-reader and WCAG 2.2 AA gaps. Preserve screenshots and exact test evidence.
+6. **P1-C — expand the feature register:** decompose every one of the 40 modules into atomic feature IDs with actor, workflow, permission, data scope, API/DB/UI, audit, acceptance, tests, dependency and evidence. Retain all optional/deferred modules in scope.
+7. **P1-D — production-readiness track:** security/privacy assessment, penetration testing, encrypted/offsite backup, PITR/restore and DR drills, RTO/RPO, alerting/runbooks, performance/concurrency, hospital UAT, training, support and go-live sign-offs. Do not treat CI smoke tests as production DR or compliance certification.
 
 ## 11. Related documents
 
