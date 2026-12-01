@@ -60,6 +60,30 @@ This is the first module-level register covering all 40 master catalogue modules
 | HC-M39 | Smart Hospital & IoT Integration | 6 | No; later | Planned | Device registry, vitals, smart beds, pumps, ventilators, nurse call, cold-chain and monitoring |
 | HC-M40 | Multilingual, Accessibility & User Experience | 1–7 | Yes | Partial | Web workspaces and accessibility foundation exist; complete role UX, localization, manual WCAG 2.2 AA and mobile/tablet review remain |
 
+## First atomic clinical feature slices — 2026-12-01
+
+The following feature IDs are the first decomposition of the OPD/doctor/IPD core. Statuses describe evidence in the repositories at this baseline; they do not imply a completed independent-hospital release.
+
+| Feature ID | Module | Feature | Current status | Implementation / evidence | Remaining acceptance |
+|---|---|---|---|---|---|
+| HC-M02-001 | M02 | Verified clinician identity, staff link, credential evidence and effective clinical privilege enforcement | Partial | API #184 merged; OPD signing/amendment now validates issuer+subject, active membership, one approved active staff link, current staff assignment, verified in-date credential and active approved hospital/department capability. Local #64 merged and real-Keycloak acceptance passed. | Hospital governance workflow and role-specific management UX; requester/reviewer separation; real doctor onboarding. No default role grants. |
+| HC-M02-002 | M02 | Shared, reusable clinical privilege authorization | Partial / in review | API #189 centralizes the OPD identity/credential/capability rule for reuse by prescription and IPD services. | Exact-head API unit/integration, Docker and migration checks must pass; follow-on modules must reuse the shared service. |
+| HC-M05-001 | M05 | OPD encounter lifecycle: create/resume draft, identity confirmation, sign, close, cancel and amend | Partial | API OPD lifecycle and Web Clinical Workspace are implemented; API signing requires current verified clinical privilege. Web #156 regression test merged for 403 behavior (draft persists and remains unsigned). | Usable verified-doctor onboarding, end-to-end browser acceptance, diagnosis and structured order/prescription workflow. |
+| HC-M05-002 | M05 / M08 | Doctor queue and Patient Chart history context | Partial | Queue-driven Clinical Workspace and permission-scoped prior OPD visit summary timeline exist. | Complete chart hub, relevant allergies/medications/diagnostics, chart sections, clinical terminology and longitudinal record. |
+| HC-M05-003 | M05 / M08 | Signed electronic prescription lifecycle | Planned | Parent workstream API #179, Web #121, Local #57. Current OPD note/assessment is not an e-prescription. | Hospital-owned medicine catalogue, structured prescribing fields, clinical privilege gate, immutable signed snapshot, cancel/reissue lineage and pharmacy hand-off; qualified clinical review. |
+| HC-M06-001 | M06 | IPD admission, bed placement, list/detail and same-hospital transfer foundation | Partial | API admission/list/detail/initial placement/transfer endpoints and PostgreSQL persistence exist; all dedicated IPD permissions remain ungranted. | User-facing admission desk, bed readiness/reservation, concurrency acceptance, cancellation/discharge and hospital-approved role policy. |
+| HC-M06-002 | M05 / M06 | OPD-linked admission request, separate approval and admission creation | Planned | API #187 created; specification is in Doc #264 and IPD policy gate #200. | Implement source signed-encounter link and current `ipd.admission.request` privilege check, separate admission approval, audit, idempotent approval, Local real-Keycloak acceptance and UI. |
+| HC-M06-003 | M06 / M09 | Nursing assessments, observations, handover and medication administration record | Planned | Retained in master scope; no claim of production-ready nursing/MAR. | Hospital nursing policy, assigned-workspace UX, active medication orders, administration/exception states, audit and clinical acceptance. |
+| HC-M14-001 | M14 | Pharmacy validation, dispensing, partial fulfilment, returns and stock traceability | Planned | Retained in master scope; signed e-prescription hand-off is not yet implemented. | Medicine catalogue/formulary, pharmacy role matrix, dispense/return lifecycle, batch/expiry stock and reconciliation. |
+
+### Evidence and status rules for these slices
+
+- API #184 + Local #64 prove the clinical authorization gate and the synthetic positive OPD signing path; they do not prove a full production doctor onboarding or prescription journey.
+- Web #156 proves the browser component preserves an unsigned draft after server-side signing denial; it does not prove an authorized clinician can sign through a full browser E2E journey.
+- The API #189 refactor is not considered implemented until exact-head checks pass and it is merged.
+- API #187 is a feature issue only; no admission-request implementation or permission grant is implied.
+- All IPD permissions and clinical-management permissions remain fail-closed until the hospital-approved permission/dual-control matrix is accepted.
+
 ## Feature ID convention
 
 Use a stable ID in this format:
