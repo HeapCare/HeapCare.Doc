@@ -310,7 +310,7 @@ The phase ranges overlap; summing them is not a calendar forecast.
 | Capacity scenario | First independent-hospital core pilot | Broad enterprise HIMS scope |
 |---|---|---|
 | 4–6 experienced full-time engineers, product owner and clinical/hospital reviewers | Roughly 6–9 months (Jun–Sep 2027) | Roughly 18–30 months (Jun 2028–Jun 2029) |
-| 1 primary engineer with AI assistance and part-time review | Roughly 12–18 months (Dec 2027–Jun 2028) | Roughly 30–48+ months (Dec 2028 onward) |
+| 1 primary engineer with AI assistance and part-time review | Roughly 12–18 months (Dec 2027–Jun 2028) | Roughly 30–48+ months (Jun 2029–Dec 2030+) |
 
 **Planning baseline:** use the one-primary-engineer scenario until more engineering capacity is explicitly available. AI assistance can accelerate implementation, tests and documentation, but does not replace review, clinical validation, hospital UAT, vendor onboarding, security assessment or operational ownership.
 
