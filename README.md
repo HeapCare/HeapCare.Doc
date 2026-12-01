@@ -7,6 +7,10 @@ HeapCare is an India-focused hospital information and management platform for ho
 > **Status:** Foundation documentation — draft v1. Product scope and several architecture decisions remain proposals until reviewed and approved with hospital stakeholders and technical owners.
 
 ## Start here
+- [**Enterprise Master Product Roadmap — all 40 modules, phases, estimates and acceptance gates**](product/enterprise-master-roadmap.md) — canonical long-term scope adopted 2026-12-01.
+- [Enterprise UI reference wireframes](product/design/enterprise-ui-reference-wireframes.md) — role-based sample workspaces and OPD-to-IPD journey diagrams.
+- [Master program tracker — issue #268](https://github.com/HeapCare/HeapCare.Doc/issues/268) — phase execution and feature-register reconciliation.
+- [40-module master feature register](product/feature-register.md) — initial module-level status and feature-ID convention.
 - [Product Blueprint v1](product/blueprint-v1.md) — product intent, user roles, patient journey, capability map, organization/tenant model, MVP and execution sequence.
 - [Product vision and scope](product/vision-and-scope.md)
 - [MVP scope and non-goals](product/mvp-scope.md)
@@ -55,6 +59,8 @@ HeapCare is an India-focused hospital information and management platform for ho
 - [Local development setup and troubleshooting](engineering/local-development-setup.md) — Docker Compose, Keycloak/OIDC, private NuGet restore, observed issues, fixes and remaining local acceptance checks.
 
 ## Delivery status
+
+> **Roadmap authority:** The [Enterprise Master Product Roadmap](product/enterprise-master-roadmap.md) and [40-module Feature Register](product/feature-register.md) now define the canonical phases and full scope. The historical Phase 1–5 labels below describe the earlier incremental delivery baseline; do not use them instead of the new Phase 0–7 master plan.
 
 1. **Phase 1 — Backend foundation: completed.** HeapCare.Api provides the ASP.NET Core/.NET 10 API foundation, tenant context, middleware, health checks and versioned endpoint structure. HeapCare.Observability provides the shared logging, tracing, metrics and correlation foundation.
 2. **Phase 2 — Developer platform: implemented.** HeapCare.ApiClient, HeapCare.Database and HeapCare.Caching provide typed API access, PostgreSQL/EF migration and operations ownership, and tenant-aware caching. Package-consumer verification, provider-native backup/PITR and production operational hardening remain release tasks.
