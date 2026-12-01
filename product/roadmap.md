@@ -1,5 +1,7 @@
 # HeapCare Delivery Roadmap
 
+> **Master-plan authority (2026-12-01):** The [Enterprise Master Product Roadmap](enterprise-master-roadmap.md) is now the canonical long-term plan across all 40 product modules, with [module-level feature register](feature-register.md), delivery estimates and UI reference wireframes. This file remains the detailed historical implementation log/evidence and prior incremental roadmap. If phase names or scope differ, follow the Enterprise Master Product Roadmap. Do not delete prior repository evidence.
+
 **Status:** Working product-first delivery plan, updated 2026-11-30. The source-verified [HeapCare completion report and roadmap to 100%](heapcare-completion-and-roadmap-2026-11-29.md) records the broader deferred-scope denominator, open issue register and dependency-ordered plan. Phase 5 includes a formal enterprise experience uplift, tracked separately from feature delivery. The 2026-11-25 local full-stack acceptance run is recorded in [Local stack acceptance](qa/local-stack-acceptance-2026-11-25.md). This is a milestone order, not a calendar promise. Exit criteria must pass before a phase is called complete.
 
 HeapCare is a hospital and healthcare information/management platform. This roadmap contains only hospital-system capabilities. The [Product Blueprint v1](blueprint-v1.md) is the source for product scope and patient workflows.
