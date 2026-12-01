@@ -4,6 +4,7 @@
 **Version:** 1.0 | **Baseline:** 2026-12-01
 
 **Canonical scope:** the complete 40-module HIMS/HIS feature catalogue supplied by the product owner.  
+**Master program tracker:** [HeapCare.Doc #268](https://github.com/HeapCare/HeapCare.Doc/issues/268).  
 **Companion:** [Enterprise UI reference wireframes](design/enterprise-ui-reference-wireframes.md)
 
 > This is the authoritative long-term product scope and implementation sequence for HeapCare. Existing roadmaps, issue trackers and repository plans must be reconciled to it. A feature is not complete merely because a screen, API, schema or specification exists.
