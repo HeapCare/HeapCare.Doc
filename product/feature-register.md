@@ -8,7 +8,7 @@
 
 The 40-module register currently reports **13 Partial, 25 Planned, and 2 Deferred / optional**. No broad module group is marked `Implemented — verified`. These counts are module maturity labels, not feature completion percentages.
 
-The register contains **10 atomic feature rows so far**. This is only the first decomposition of the OPD/doctor/IPD/pharmacy core; the remaining requirements across all 40 modules still need atomic feature IDs, acceptance criteria and evidence. Do not infer that the 9 rows represent all planned work or calculate a product-wide completion percentage from them.
+The register contains **11 atomic feature rows so far**. This is only the first decomposition of the OPD/doctor/IPD/pharmacy core; the remaining requirements across all 40 modules still need atomic feature IDs, acceptance criteria and evidence. Do not infer that these 11 rows represent all planned work or calculate a product-wide completion percentage from them.
 
 Latest vertical-slice checkpoints:
 - **OPD e-prescription foundation:** API #188, Web #157 and Local #70 are merged. Local run [#46637756996](https://github.com/HeapCare/HeapCare.Local/actions/runs/46637756996) passed the nine-service real-Keycloak workflow, PostgreSQL logical backup/restore, 16 Chromium tests and 6 tests each on Firefox and WebKit. This proves the implemented draft/sign/cancel/reissue and pending pharmacy-outbox foundation only—not pharmacy acknowledgement, dispensing, stock/MAR or clinical/pharmacy sign-off.
