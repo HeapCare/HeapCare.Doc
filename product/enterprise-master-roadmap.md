@@ -335,7 +335,7 @@ A feature is not implemented until it has: stable feature ID; actors/workflow/ex
 
 ## 10. Immediate execution backlog
 
-### Current execution checkpoint — 2 December 2026
+### Prior implementation checkpoint — 2 December 2026 (superseded by latest acceptance checkpoint below)
 
 - **OPD/IPD request and approval mainline:** API #193 merged as 955885fcb3946c1b601c146359a6233386ec4845; Web #163 merged as eb20786d3e6714986b89765ba4f4bd0e9927479e; Local #71 merged as 68c1b9dae5d9be3b927be822e226b9ef1e6b8737. The mainline supports signed-encounter admission requests, reasoned approve/reject, requester cancel/resubmit, separate coordinator admission desk, idempotent episode creation and no automatic bed placement. Dedicated IPD request/approval permissions remain absent from baseline system roles; hospital-approved requester/reviewer policy is still required.
 - **Clinician governance mainline:** API #196 merged as 68d2d09977d01930e4cc9bf0ca82f44641c1a8c1; Web #160 merged as 418048630e9c3e9113b4ede543db5a7acb0b5bf6; Local #73 merged as 2eb05126d2261ade65cc4a67d1700ef24aae7d5b. Includes governed identity/credential/privilege permissions, custom-role delegation boundaries and Staff governance workspace. Local #46783991203 passed real-Keycloak dual-control acceptance, 22 Chromium, 6 Firefox, 6 WebKit and PostgreSQL restore; artifact [15558112246](https://github.com/HeapCare/HeapCare.Local/actions/runs/46783991203/artifacts/15558112246). No baseline role gains clinical signing or IPD approval permissions.
@@ -354,6 +354,15 @@ A feature is not implemented until it has: stable feature ID; actors/workflow/ex
 4. **P1-B — make role-based UX usable:** validate daily workspaces with reception, doctors, nursing, billing, pharmacy and diagnostics users; close responsive, keyboard, screen-reader and WCAG 2.2 AA gaps. Preserve screenshots and exact test evidence.
 5. **P1-C — expand the feature register:** decompose every one of the 40 modules into atomic feature IDs with actor, workflow, permission, data scope, API/DB/UI, audit, acceptance, tests, dependency and evidence. Retain all optional/deferred modules in scope.
 6. **P1-D — production-readiness track:** security/privacy assessment, penetration testing, encrypted/offsite backup, PITR/restore and DR drills, RTO/RPO, alerting/runbooks, performance/concurrency, hospital UAT, training, support and go-live sign-offs. Do not treat CI smoke tests as production DR or compliance certification.
+
+### Latest post-merge acceptance checkpoint — 2 December 2026
+
+- **IPD authorization and occupancy board:** API #201 same-assignment authorization hardening and API #204 read-only bed occupancy endpoint are merged to API main `873204e3aa6421f9290f2c564ba927fc60a4dd7b`. Web #184 read-only occupancy board and Web #185 Overview department activity are merged to Web main `b8ab797fa57f25e19dd31b8fe093ed2aecce689a`. No inpatient role grant was added; occupancy is not bed readiness, cleaning, reservation or clinical availability.
+- **Local integrated acceptance:** Local #81 merged to Local main as `99f58eaffa70ee36cddd461a20ef25f4b550c7ca`. The exact PR-head run [#46930163647](https://github.com/HeapCare/HeapCare.Local/actions/runs/46930163647) and post-merge mainline run [#46931441216](https://github.com/HeapCare/HeapCare.Local/actions/runs/46931441216) both passed. The mainline run used API `873204e3aa6421f9290f2c564ba927fc60a4dd7b`, Web `b8ab797fa57f25e19dd31b8fe093ed2aecce689a` and Observability `2fca0ef67851b4305c34cc6a7c71a87a497969ee`.
+- The Local acceptance verified the nine-service Compose stack, persisted synthetic Keycloak identities and tenant/hospital workflows, PostgreSQL logical backup/restore, Chromium Authorization Code + PKCE, authenticated six-role Firefox/WebKit baselines, OPD role guides, IPD requesting-clinician/coordinator request lifecycle, e-prescription composer lifecycle, historical prescription read after explicit patient-identity confirmation, report/screenshot upload and isolated-stack cleanup. Artifact [15634134331](https://github.com/HeapCare/HeapCare.Local/actions/runs/46931441216/artifacts/15634134331) contains run-specific HTML reports, screenshots, traces and PASSED QA notes.
+- **Release boundary:** this is synthetic-data technical acceptance, not moderated hospital UAT, clinical/pharmacy policy approval, credential-source SOP approval, manual WCAG 2.2 AA certification, production disaster-recovery testing or go-live approval. Bed-readiness/reservation/housekeeping and discharge policies remain open.
+- **Current web slice:** Web PR #186 adds a state-driven billing workflow guide and closes a manual visit-load permission gap. It remains under exact-head verification and is not merged at this checkpoint.
+- **Governance:** main-branch protection and Render deployment state remain unverified. Do not infer branch protection from missing rulesets; no deployment was initiated.
 
 ## 11. Related documents
 
