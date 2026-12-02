@@ -106,6 +106,15 @@ The following feature IDs are the first decomposition of the OPD/doctor/IPD core
 - IPD request/approval and clinician-governance permissions remain absent from the five baseline system roles. Runtime/production activation and expanded role matrices remain subject to hospital approval; clinical identity, credential and privilege checks stay independent gates.
 - The next OPD increment is structured diagnosis. No local diagnosis codes or defaults are introduced before the terminology source/version, aliasing, primary/secondary and correction/audit policies are approved.
 
+### HC-M40 — Accessibility, multilingual UX and role-based workflows
+
+| Feature ID | Module | Feature | Current status | Implementation / evidence | Remaining acceptance |
+|---|---|---|---|---|---|
+| HC-M40-001 | M40 | Role-aware landing, task-group navigation and permission-filtered workspace discovery | Mainline implementation and exact-head Web CI verified | Web #171 merged as `5495631eb734c75bedb5df49c66d50ca517b9db3` selects an authorized first workspace using membership role plus effective scoped permissions. Web #172 merged as `b1937f036e92bb8522ef94a77eff1d44fec25ad0` groups existing routes into Patient journey, Clinical care, Hospital operations, Administration and Platform with responsive wrapping and role-profile E2E. Web #174 merged as `a5141a8c72f6ebeb921049281463ea11f3b6e62f` adds role-prioritized, capability-filtered Overview starting shortcuts. Exact-head build/test, browser E2E, Docker smoke, Firefox/WebKit accessibility smoke passed for #174. | Complete role-specific live worklists with real task data, patient/encounter context handoffs, first-run guidance, moderated hospital usability, manual WCAG 2.2 AA and tablet/mobile review. Navigation shortcuts are not a live task queue. |
+| HC-M40-002 | M40 / M04 / M03 | Explain the OPD patient journey from registration/search to appointment or walk-in and queue | In progress — Web #173 candidate, not merged | Shared journey progress component wired into Patient Registration, Reception, Appointment Booking and Queue; current state derives from existing patient, appointment and queue context. Permission-aware handoff actions and unavailable-access guidance are covered by component tests. Latest PR head `8bfa933f0abf6ae1333f785639484778148ec847`; exact-head CI is running. Earlier Chromium runs exposed ambiguous Playwright selectors where the same journey status appeared in multiple mounted workspaces; assertions are now scoped to the labelled journey region. No product authorization or clinical workflow logic was weakened. | Require latest-head unit/build, full Chromium E2E, Docker/CSP and Firefox/WebKit accessibility passes; then merge and run manual first-time receptionist usability. No new API permissions or clinical policy are introduced. |
+
+---
+
 ## Feature ID convention
 
 Use a stable ID in this format:
