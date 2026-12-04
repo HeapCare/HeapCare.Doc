@@ -50,7 +50,7 @@ The Web client sends the active tenant header for every request. It reloads chil
 - Delete actions require an explicit in-context confirmation.
 - The API remains responsible for rejecting deletion when child facilities depend on the selected record. A conflict is shown without removing the item from the UI.
 - Read-only memberships see the hierarchy but do not see mutation controls. Facility managers with write but no delete permission can create/update but cannot delete.
-- The initial client collection request uses a page size of 100. Server-side pagination/search for very large facility collections remains a follow-up before large-scale production use.
+- Wards, rooms and bed records load in server-backed pages of up to 100 rows, with an explicit **Load more** action that preserves the current parent and selection context. The shared hospital/department pickers still start at page 1 of 100; directory pagination/search for very large tenant or hospital directories remains a follow-up before large-scale production use.
 
 ## Data and privacy
 
