@@ -366,6 +366,35 @@ A feature is not implemented until it has: stable feature ID; actors/workflow/ex
 - **Latest billing integration candidate:** Local #82 is open and pins API `873204e3aa6421f9290f2c564ba927fc60a4dd7b` with Web `b336d18b9de88dc8778b3de9dba5d71cdcd5c207`; exact branch run [#46932640304](https://github.com/HeapCare/HeapCare.Local/actions/runs/46932640304) has passed stack startup, Keycloak multi-tenant persistence and PostgreSQL backup/restore but its Chromium PKCE stage is still running. It does not include Web #187 (`2c082d2a8feaa53ede7245dda3de882ee84915e2`); a separate Local integrated acceptance will be needed for that later UI commit. Do not mark billing end-to-end integrated until the exact Local #82 run passes.
 - **Governance:** main-branch protection and Render deployment state remain unverified. Do not infer branch protection from missing rulesets; no deployment was initiated.
 
+## Current repository-backed checkpoint — 5 December 2026
+
+This checkpoint adds implementation and acceptance evidence after the 2 December roadmap baseline. It does not change the 40-module scope, release sequence, module maturity counts or hospital-governance gates.
+
+### Merged technical increments
+
+- **Read-only IPD bed board:** Web [#258](https://github.com/HeapCare/HeapCare.Web/pull/258) merged as `94ee63fa935702b171dfcdd7dc81bd7ace54c67e`, adding paging, page-preserving refresh and recoverable read-error regression coverage. Web [#260](https://github.com/HeapCare/HeapCare.Web/pull/260) merged as `1f8cd91fda1d0834ed86564f5325a66008560c43`, resetting board pagination to page 1 when API base URL, tenant or Hospital scope changes. Exact-head and post-merge Web CI passed for #260.
+- **Real-Keycloak IPD denial:** Local [#97](https://github.com/HeapCare/HeapCare.Local/pull/97) merged as `c4f00b448e198017fe1173d1c355f9b310b02584`. It asserts HTTP 403 from `GET /api/v1/hospitals/{hospitalId}/ipd/beds` for all five baseline tenant roles and PlatformOperator, plus absence of all six ADT/bed permissions in the five persisted baseline tenant contexts.
+- **IPD API contract docs:** API [#213](https://github.com/HeapCare/HeapCare.Api/pull/213) merged as `a0a88b719e1d2f48acd507469e77a198036f7a96`. The contract now documents bed-board paging, stable ordering, response minimization, same-assignment tenant/hospital/department visibility, fail-closed context behavior and the fact that an unoccupied bed is not necessarily ready, clean or reserved.
+- **Patient Chart history:** Local mainline acceptance reverified the real-Keycloak signed/cancelled prescription-history journey after patient-identity confirmation. It excludes drafts and does not describe pending pharmacy hand-off as acknowledgement or dispensing.
+
+### Exact mainline acceptance evidence
+
+- Local exact-head PR run [#47537513984](https://github.com/HeapCare/HeapCare.Local/actions/runs/47537513984) and post-merge Local mainline run [#47538184730](https://github.com/HeapCare/HeapCare.Local/actions/runs/47538184730) passed their two jobs.
+- Post-merge Local #47538184730 passed the nine-service Compose/API telemetry stack, persisted real-Keycloak identity/tenant checks, IPD baseline denial checks, PostgreSQL logical backup/restore of 48 application tables with matching row counts, 28 Chromium PKCE browser tests, six Firefox and six WebKit authenticated role-baseline tests, Patient Chart prescription-history journey, evidence upload and isolated-stack cleanup.
+- Artifact `heapcare-real-oidc-qa-47538184730` (ID `15939753918`) contains run-specific HTML reports, screenshots, traces and PASSED QA notes.
+- Web #260 exact-head run [#47538148783](https://github.com/HeapCare/HeapCare.Web/actions/runs/47538148783) and post-merge run [#47538490226](https://github.com/HeapCare/HeapCare.Web/actions/runs/47538490226) passed build/test, browser E2E, Docker smoke and Firefox/WebKit browser smoke.
+
+### Evidence limits and remaining gates
+
+- The Local post-merge run skipped its independent timezone, Queue-copy and OPD terminal-state regression stages; the branch-only Patient Chart source-contract guard was also skipped. The actual Patient Chart browser journey and PASSED QA note did run. Do not report the skipped suites as covered by that run.
+- The 40-module register remains 13 Partial, 25 Planned and 2 Deferred / optional, with 103 atomic feature rows currently recorded. These are inventory counts, not percentage complete; the register still needs deeper residual workflow decomposition across the full catalogue.
+- Moderated first-time-user hospital sessions, manual native screen-reader/OS testing and qualified WCAG 2.2 AA review remain open. Automated browser smoke is not conformance evidence.
+- IPD role/scope activation, admission-before-bed sequencing, bed readiness/reservation/override, cancellation/discharge policy and any production clinical activation remain subject to hospital approval. No baseline IPD permission was granted.
+- The Patient Chart remains a partial longitudinal record. Structured diagnosis governance, diagnostic orders/results, follow-up, broader clinical lifecycle and credential-verification SOP remain incomplete or approval-gated.
+- Pharmacy acknowledgement/dispensing, inventory/returns and nursing MAR remain separate features requiring their own workflow, integration, access and clinical/pharmacy acceptance.
+- Billing patient-identity/ledger visibility decisions remain open under Doc #254. Do not expand billing patient identity or ledger access based on this technical checkpoint.
+- Main-branch protection status remains unverified through the connected integration; repository administrator verification is still required. Production identity, hosting, domain and DR planning remain deferred under Doc #197.
+
 ## 11. Related documents
 
 - [Master feature register](feature-register.md)
