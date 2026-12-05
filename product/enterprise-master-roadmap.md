@@ -1,7 +1,7 @@
 # HeapCare Enterprise Master Product Roadmap
 
 **Document status:** Product-owner accepted master scope; estimates are planning ranges, not commitments  
-**Version:** 1.0 | **Baseline:** 2026-12-02
+**Version:** 1.0 | **Initial baseline:** 2026-12-02 | **Current update:** 2026-12-05
 
 **Canonical scope:** the complete 40-module HIMS/HIS feature catalogue supplied by the product owner.  
 **Master program tracker:** [HeapCare.Doc #268](https://github.com/HeapCare/HeapCare.Doc/issues/268).  
