@@ -230,8 +230,9 @@ The following changes improve role-based journeys, presentation consistency and 
 
 Local #97 adds the `GET /ipd/beds` endpoint to the real-Keycloak HTTP 403 matrix for all five baseline tenant roles plus PlatformOperator. A follow-up commit also asserts the five persisted baseline role contexts do not contain IPD read/admit/bed-assignment/transfer/cancel/discharge permissions. The synthetic verified ClinicalUser keeps its separately assigned admission-request permission; the separate coordinator identity remains responsible for approval. No baseline `inpatient.read` grant is introduced.
 
-- First Local run #47536260249 passed nine-service startup, persisted Keycloak tenant/identity checks and PostgreSQL backup/restore, but the PKCE stage failed on the stale Overview heading assertion; Web #259 fixed it.
-- Local full-stack PR rerun #47537513984 is running on head `d0d8fa5d2457861f2d3f73ac9c9261582d324c65`. Do not mark Local #97 accepted or merge it until PKCE, the six-role Firefox/WebKit baseline, timezone/queue/OPD regressions, evidence generation and cleanup all pass.
+- First Local run #47536260249 passed nine-service startup, persisted Keycloak tenant/identity checks and PostgreSQL backup/restore, but the PKCE stage failed on a stale Overview heading assertion; Web #259 fixed it.
+- Local #97 then passed the full required PR-head acceptance on head `d0d8fa5d2457861f2d3f73ac9c9261582d324c65` and merged as `c4f00b448e198017fe1173d1c355f9b310b02584`. Exact full-stack run [#47537513984](https://github.com/HeapCare/HeapCare.Local/actions/runs/47537513984) passed nine-service Compose, persisted Keycloak identity/tenant checks, PostgreSQL backup/restore, real Authorization Code + PKCE, six-role Firefox/WebKit baseline, QA evidence upload and isolated cleanup. Artifact [15939659563](https://github.com/HeapCare/HeapCare.Local/actions/runs/47537513984/artifacts/15939659563).
+- Post-merge Local mainline [#47538184730](https://github.com/HeapCare/HeapCare.Local/actions/runs/47538184730) is running. This verifies the baseline IPD denial boundary only; it does not approve or grant IPD permissions, bed placement/transfer, discharge or hospital policy.
 
 ### Remaining acceptance boundaries
 
