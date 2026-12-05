@@ -1,10 +1,10 @@
 # HeapCare Master Feature Register
 
-**Baseline:** 2026-12-03  
+**Baseline:** 2026-12-05  
 **Authority:** [Enterprise Master Product Roadmap](enterprise-master-roadmap.md)  
 **Master tracker:** [HeapCare.Doc #268](https://github.com/HeapCare/HeapCare.Doc/issues/268)
 
-## Evidence-based progress snapshot — 3 December 2026
+## Evidence-based progress snapshot — 5 December 2026
 
 The 40-module register currently reports **13 Partial, 25 Planned, and 2 Deferred / optional**. No broad module group is marked `Implemented — verified`. These counts are module maturity labels, not feature completion percentages.
 
@@ -26,6 +26,18 @@ Latest vertical-slice checkpoints:
 - **Release boundary:** These are technical implementation/automation results, not hospital UAT, credential-source SOP approval, clinical-policy approval, regulatory conformance, production DR or go-live approval. Bed lifecycle, nursing/MAR, discharge, pharmacy acknowledgement/dispensing, broader longitudinal chart and approved IPD requester/reviewer role policy remain incomplete.
 
 The module maturity table and atomic feature register are separate views: the former summarizes 40 module-level release states, while the latter currently decomposes scope into 103 testable feature rows. Continue refining the atomic register until each module’s master-plan behaviors, workflow actors, permissions, data scope, API/DB/UI design, audit, validation, dependencies, acceptance criteria, tests and evidence are represented. Do not infer completion of every capability in a module from either a module-level status or a row count.
+
+## Current mainline acceptance update — 5 December 2026
+
+The module maturity labels remain **13 Partial, 25 Planned, and 2 Deferred / optional**. The atomic register remains **103 rows across the 40 catalogue modules**; this update adds evidence and does not change module status or claim a completion percentage.
+
+- **Read-only IPD bed-board regressions:** Web [#258](https://github.com/HeapCare/HeapCare.Web/pull/258) merged as `94ee63fa935702b171dfcdd7dc81bd7ace54c67e`. Its exact-head and post-merge CI passed. Component regressions cover next/previous paging, refresh retaining the selected page, retry after a read failure, and preservation of the existing identity-minimization and permission-gate assertions.
+- **Bed-board hospital-context reset:** Web [#260](https://github.com/HeapCare/HeapCare.Web/pull/260) merged as `1f8cd91fda1d0834ed86564f5325a66008560c43`. When the API base URL, tenant or selected Hospital changes, the read-only board clears prior results and reloads page 1. Exact-head CI [#47538148783](https://github.com/HeapCare/HeapCare.Web/actions/runs/47538148783) and post-merge mainline CI [#47538490226](https://github.com/HeapCare/HeapCare.Web/actions/runs/47538490226) passed.
+- **Baseline IPD denial:** Local [#97](https://github.com/HeapCare/HeapCare.Local/pull/97) merged as `c4f00b448e198017fe1173d1c355f9b310b02584`. Exact PR run [#47537513984](https://github.com/HeapCare/HeapCare.Local/actions/runs/47537513984) and post-merge Local mainline run [#47538184730](https://github.com/HeapCare/HeapCare.Local/actions/runs/47538184730) passed. Real-Keycloak checks assert HTTP 403 for all five baseline tenant roles plus PlatformOperator on `GET /ipd/beds`; persisted baseline tenant contexts also contain none of the six ADT/bed permissions. The post-merge run passed the nine-service Compose/telemetry job, PostgreSQL logical backup/restore (48 application tables with matching row counts), 28 Chromium PKCE tests, six Firefox and six WebKit role-baseline tests, evidence upload and cleanup.
+- **Patient Chart prescription-history browser acceptance:** the Local mainline run above executed the verified-clinician browser journey after explicit patient-identity confirmation. It retrieved history in the selected hospital/department, displayed signed and cancelled snapshots, omitted drafts, and did not describe a pending pharmacy hand-off as acknowledgement or dispensing. The run-specific Patient Chart QA note was generated as PASSED in artifact `heapcare-real-oidc-qa-47538184730` (ID `15939753918`). This is a read-only history slice, not completion of the longitudinal chart or pharmacy fulfilment.
+- **IPD API documentation:** API [#213](https://github.com/HeapCare/HeapCare.Api/pull/213) merged as `a0a88b719e1d2f48acd507469e77a198036f7a96`, reconciling `docs/modules/inpatient/README.md` with the merged read-only bed-board route, same-assignment scope rules, response minimization and separate clinical-policy gates.
+
+The Local post-merge run skipped its independent timezone, Queue-copy and OPD terminal-state stages; these are not claimed as passing in this checkpoint. The branch-only Patient Chart source-contract guard was also skipped, although the actual real-Keycloak browser journey and its PASSED QA note ran. Automated browser evidence remains technical acceptance only: moderated hospital usability, native assistive-technology/WCAG 2.2 AA, clinical/hospital policy approval, hospital UAT, production DR and go-live readiness remain separate gates.
 
 ## Status rules
 
