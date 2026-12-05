@@ -215,6 +215,28 @@ The following records establish an initial feature ID and bounded delivery slice
 
 ---
 
+## Cross-cutting delivery evidence — 5 December 2026
+
+The following changes improve role-based journeys, presentation consistency and automated acceptance. They do **not** change the 40-module maturity labels or prove any broad module complete.
+
+- **Hospital-local consultation timestamps:** Web #250 and Local #95 are merged. Consultation queue rows and opened encounter start times use the selected hospital timezone, including when the browser uses UTC. Exact Web/Local and post-merge mainline acceptance passed; no clinical state, data or authorization changed.
+- **Queue and Reception last-recorded guidance:** Web #254 and Local #96 are merged. The UI distinguishes last-recorded status from live queue state, provides status-specific next-step guidance and uses the existing queue-read capability to avoid directing users to inaccessible queue screens. Exact Web and Local nine-service real-Keycloak/PostgreSQL/browser acceptance passed, as did both post-merge mainline runs. No queue transition, role or permission grant changed.
+- **Readable OPD encounter status:** Web #255 and #257 are merged. Historical OPD visit history and the active Consultation note use a shared display formatter for known and future statuses while preserving the original server value for workflow logic. Exact and post-merge Web CI passed; 466 unit tests and the full browser/Docker/accessibility suite passed on #257. This is not an extension of chart visibility or clinical authority.
+- **Selected-date Overview snapshot wording:** Web #256 is merged. Since the business date is selectable and refresh is manual, the Overview is now labelled as a selected-date read-only activity snapshot rather than live/today-only data. Exact and post-merge Web CI passed.
+- **Read-only IPD bed-board reliability tests:** Web #258 is merged. Component regressions now cover next/previous paging, refresh while on a later page and recovery after a failed read, retaining the existing `inpatient.read` gate and no-patient/admission-identity display. Exact-head and post-merge Web CI passed. The bed board remains read-only; this does not establish bed readiness or authorize placement/transfer.
+- **Persisted-role Overview browser assertion:** Web #259 is merged. It updates the real-Keycloak ClinicalUser E2E assertion to the selected-date Overview heading introduced by #256. Exact-head and post-merge Web CI passed. This was a stale test assertion, not a product authorization defect.
+
+### Open Local bed-board security acceptance
+
+Local #97 adds the `GET /ipd/beds` endpoint to the real-Keycloak HTTP 403 matrix for all five baseline tenant roles plus PlatformOperator. A follow-up commit also asserts the five persisted baseline role contexts do not contain IPD read/admit/bed-assignment/transfer/cancel/discharge permissions. The synthetic verified ClinicalUser keeps its separately assigned admission-request permission; the separate coordinator identity remains responsible for approval. No baseline `inpatient.read` grant is introduced.
+
+- First Local run #47536260249 passed nine-service startup, persisted Keycloak tenant/identity checks and PostgreSQL backup/restore, but the PKCE stage failed on the stale Overview heading assertion; Web #259 fixed it.
+- Local full-stack PR rerun #47537513984 is running on head `d0d8fa5d2457861f2d3f73ac9c9261582d324c65`. Do not mark Local #97 accepted or merge it until PKCE, the six-role Firefox/WebKit baseline, timezone/queue/OPD regressions, evidence generation and cleanup all pass.
+
+### Remaining acceptance boundaries
+
+Moderated first-time-user hospital sessions, manual keyboard/screen-reader/mobile WCAG 2.2 AA review, clinical governance and privilege approval, IPD requester/reviewer and bed-operation policy approval, pharmacy/nursing workflows, production DR/security and hospital UAT remain separate release gates. Automated CI is technical evidence only.
+
 ## Feature ID convention
 
 Use a stable ID in this format:
