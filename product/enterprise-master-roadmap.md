@@ -384,7 +384,7 @@ This checkpoint supersedes the 5 December evidence snapshot below while retainin
 
 - Local post-merge run [#47591902552](https://github.com/HeapCare/HeapCare.Local/actions/runs/47591902552) is running. It is the combined mainline verification for Web #267, Local #101 and Local #103; do not mark the merged integration fully re-verified on `main` until this run passes.
 - Web post-merge run [#47646045274](https://github.com/HeapCare/HeapCare.Web/actions/runs/47646045274) completed successfully on merge commit `a3d75c79116c2662ee3f45d64da87668e98975bb`.
-- Web post-merge run [#47647700224](https://github.com/HeapCare/HeapCare.Web/actions/runs/47647700224) is running for Billing hand-off merge commit `31bc7999553fd3b7202d87ba44c770ec9a00b2db`; exact PR-head CI passed, but post-merge verification remains pending.
+- Web post-merge run [#47647700224](https://github.com/HeapCare/HeapCare.Web/actions/runs/47647700224) completed successfully for Billing hand-off merge commit `31bc7999553fd3b7202d87ba44c770ec9a00b2db`; all `build-test`, Firefox and WebKit jobs passed.
 - Local #101's earlier post-merge retry [#47590400153](https://github.com/HeapCare/HeapCare.Local/actions/runs/47590400153) completed infrastructure/restore and Chromium PKCE, but was cancelled during the Firefox/WebKit stage by the subsequent Local #103 main push. It is not a passing post-merge baseline.
 - The exact Local #103 PR run is accepted; the separate post-merge Local run remains pending/in progress.
 
