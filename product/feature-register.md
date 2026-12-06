@@ -1,10 +1,10 @@
 # HeapCare Master Feature Register
 
-**Baseline:** 2026-12-05  
+**Baseline:** 2026-12-06  
 **Authority:** [Enterprise Master Product Roadmap](enterprise-master-roadmap.md)  
 **Master tracker:** [HeapCare.Doc #268](https://github.com/HeapCare/HeapCare.Doc/issues/268)
 
-## Evidence-based progress snapshot — 5 December 2026
+## Evidence-based progress snapshot — 6 December 2026
 
 The 40-module register currently reports **13 Partial, 25 Planned, and 2 Deferred / optional**. No broad module group is marked `Implemented — verified`. These counts are module maturity labels, not feature completion percentages.
 
@@ -41,6 +41,19 @@ The module maturity labels remain **13 Partial, 25 Planned, and 2 Deferred / opt
 - **Recurring mainline regression suites:** Local #98 merged as `6e46c48ad021d738093bf7e4503b2f396d2e4548`. The mainline run above executes the combined 12-test OPD journey suite plus OPD and Patient Chart source-contract guards. The timezone/Queue-only focused feature-branch steps remain branch-gated; their relevant scenarios run within the combined mainline suite.
 
 The earlier Local #47538184730 run skipped independent timezone, Queue-copy and OPD terminal-state focused steps and the branch-only Patient Chart source-contract guard; its Patient Chart browser journey and PASSED note did run. The newer Local #47548297766 mainline run executes the always-on source-contract checks and the combined 12-test OPD journey browser suite, including the timezone scenario; the separate focused timezone/Queue feature-branch steps remain intentionally branch-gated. Firefox/WebKit six-role browser baselines each skip the separate custom-role mutation test by design. Automated evidence remains technical acceptance only: moderated hospital usability, native assistive-technology/WCAG 2.2 AA, clinical/hospital policy approval, hospital UAT, production DR and go-live readiness remain separate gates.
+
+## Current mainline acceptance update — 6 December 2026
+
+The 40-module maturity counts remain **13 Partial, 25 Planned, and 2 Deferred / optional**. The feature inventory remains **103 atomic feature rows**. No module status or completion percentage is changed by this evidence update.
+
+- **Web #267 — PlatformOperator navigation readiness:** merged as `2561c436336b509d2237c4e2f3b351d2b315e406`. The test waits for the asynchronously authorized `#nav-platform` group before counting navigation disclosures for PlatformOperator, preserving the existing access, target-size and keyboard-focus assertions. Exact Web CI [#47591058211](https://github.com/HeapCare/HeapCare.Web/actions/runs/47591058211) and post-merge Web mainline [#47591351869](https://github.com/HeapCare/HeapCare.Web/actions/runs/47591351869) passed all three jobs.
+- **Local #101 — mobile navigation integration:** merged as `b7fefe3ffc5705ba666a4377cff9939bee54da1e`. Exact integrated run [#47551327666](https://github.com/HeapCare/HeapCare.Local/actions/runs/47551327666) passed nine-service Compose/telemetry, persisted real-Keycloak identity/tenancy, PostgreSQL restore, 28 Chromium PKCE tests, six-role Firefox/WebKit baselines, mobile navigation accessible-name/focus guards, evidence upload and cleanup. Its separate post-merge retry [#47590400153](https://github.com/HeapCare/HeapCare.Local/actions/runs/47590400153) passed infrastructure/restore and Chromium before being cancelled during the browser baseline when the next Local main push superseded it; it is not counted as completed post-merge acceptance.
+- **Local #103 — cancelled-encounter integration:** merged as `9573f02e51c133fbb1c7fbade5800b0ff91dcad3`. Exact-head acceptance [#47591325005](https://github.com/HeapCare/HeapCare.Local/actions/runs/47591325005) passed both jobs: nine-service Compose/telemetry, persisted real-Keycloak tenant/role workflows, PostgreSQL logical backup/restore, 28 Chromium PKCE tests, six-role Firefox/WebKit baseline, full OPD browser regression suite (**13/13 passed**), PASSED role/IPD/Patient Chart/OPD QA notes, artifact upload and isolated-stack cleanup.
+- The 13-test OPD suite explicitly passed `ClinicalUser sees a cancelled encounter as stopped before identity confirmation`, the identity-confirmation gate and no-duplicate-encounter assertion, queue terminal-state guidance, mobile/phone responsiveness and the selected-hospital timezone encounter-start case. The cancellation fixture uses two adjacent PatientRegistrar slots: the API cancellation lifecycle uses the first and the browser booking uses the second. No application scheduling/cancellation semantics changed.
+- Evidence artifact: `heapcare-real-oidc-qa-47591325005` (ID `15963310750`).
+- Post-merge Local mainline run [#47591902552](https://github.com/HeapCare/HeapCare.Local/actions/runs/47591902552) is in progress. It must pass before the combined Local #101/#103 state is certified on mainline.
+
+The focused timezone and queue-only Local steps are skipped on this run because their cases execute inside the full OPD journey suite; the suite output records the selected-hospital timezone case as passed. Clinical governance, moderated hospital usability, manual WCAG 2.2 AA, production DR and branch-protection checks remain separate release gates.
 
 ## Status rules
 
