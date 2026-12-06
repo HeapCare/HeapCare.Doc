@@ -8,7 +8,7 @@
 
 The 40-module register currently reports **13 Partial, 25 Planned, and 2 Deferred / optional**. No broad module group is marked `Implemented — verified`. These counts are module maturity labels, not feature completion percentages.
 
-The register currently contains **103 atomic feature rows across the 40 catalogue modules**. This is an expanding decomposition, not proof that every requirement in every module has been fully captured. Continue identifying residual workflow behaviors, actors, permissions, data scopes, API/DB/UI design, audit, validation, dependencies, acceptance criteria, tests and evidence. Do not infer that a listed feature makes its whole module complete or calculate a product-wide completion percentage from row counts.
+The register currently contains **105 atomic feature rows across the 40 catalogue modules**. This is an expanding decomposition, not proof that every requirement in every module has been fully captured. Continue identifying residual workflow behaviors, actors, permissions, data scopes, API/DB/UI design, audit, validation, dependencies, acceptance criteria, tests and evidence. Do not infer that a listed feature makes its whole module complete or calculate a product-wide completion percentage from row counts.
 
 Latest vertical-slice checkpoints:
 - **OPD e-prescription foundation:** API #188, Web #157 and Local #70 are merged. Local #46637756996 passed the exact mainline real-Keycloak workflow and restore smoke. This proves prescription draft/sign/cancel/reissue and pending pharmacy outbox only—not pharmacy acknowledgement, dispensing, stock/MAR or clinical/pharmacy sign-off.
@@ -44,7 +44,7 @@ The earlier Local #47538184730 run skipped independent timezone, Queue-copy and 
 
 ## Current mainline acceptance update — 6 December 2026
 
-The 40-module maturity counts remain **13 Partial, 25 Planned, and 2 Deferred / optional**. The feature inventory remains **103 atomic feature rows**. No module status or completion percentage is changed by this evidence update.
+The 40-module maturity counts remain **13 Partial, 25 Planned, and 2 Deferred / optional**. The feature inventory remains **105 atomic feature rows**. No module status or completion percentage is changed by this evidence update.
 
 - **Web #267 — PlatformOperator navigation readiness:** merged as `2561c436336b509d2237c4e2f3b351d2b315e406`. The test waits for the asynchronously authorized `#nav-platform` group before counting navigation disclosures for PlatformOperator, preserving the existing access, target-size and keyboard-focus assertions. Exact Web CI [#47591058211](https://github.com/HeapCare/HeapCare.Web/actions/runs/47591058211) and post-merge Web mainline [#47591351869](https://github.com/HeapCare/HeapCare.Web/actions/runs/47591351869) passed all three jobs.
 - **Local #101 — mobile navigation integration:** merged as `b7fefe3ffc5705ba666a4377cff9939bee54da1e`. Exact integrated run [#47551327666](https://github.com/HeapCare/HeapCare.Local/actions/runs/47551327666) passed nine-service Compose/telemetry, persisted real-Keycloak identity/tenancy, PostgreSQL restore, 28 Chromium PKCE tests, six-role Firefox/WebKit baselines, mobile navigation accessible-name/focus guards, evidence upload and cleanup. Its separate post-merge retry [#47590400153](https://github.com/HeapCare/HeapCare.Local/actions/runs/47590400153) passed infrastructure/restore and Chromium before being cancelled during the browser baseline when the next Local main push superseded it; it is not counted as completed post-merge acceptance.
