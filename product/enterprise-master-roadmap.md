@@ -454,3 +454,11 @@ This checkpoint adds implementation and acceptance evidence after the 2 December
 ---
 
 **Master-plan rule:** all 40 modules remain in HeapCare's long-term product scope. Delivery order, release subset and estimates may be refined with evidence, but a module cannot disappear without an explicit product-owner decision.
+
+
+## 6 December 2026 — Appointment reschedule lookup race hardening
+
+- Web PR [#286](https://github.com/HeapCare/HeapCare.Web/pull/286) merged as `8cfc8026fe14ca794ef7d1678e99d059f0d356f2`.
+- Reschedule provider-session and slot lookups now use independent latest-request-wins guards. Earlier requests cannot replace newer date/session results; pending reads are invalidated when the reschedule is closed, appointment context changes, or the component unmounts. The UI clears old choices immediately and explains provider-session/slot loading and empty results.
+- Deferred-promise regression tests cover both date and provider-session response ordering. Exact-head Web PR CI [#47662402522](https://github.com/HeapCare/HeapCare.Web/actions/runs/47662402522) and post-merge mainline [#47662770772](https://github.com/HeapCare/HeapCare.Web/actions/runs/47662770772) passed the full unit/build/Chromium/OIDC-discovery/Docker smoke/Firefox/WebKit pipeline.
+- No API, database, permission, role, cancellation or booking lifecycle changes. Appointment & Scheduling remains **Partial**: waitlist, reminders, no-show handling, broader booking concurrency/idempotency and manual receptionist usability remain open.
