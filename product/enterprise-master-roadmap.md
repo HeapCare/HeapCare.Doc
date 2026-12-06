@@ -388,7 +388,7 @@ This checkpoint supersedes the 5 December evidence snapshot below while retainin
 
 ### Remaining product and release gates
 
-- The master register remains 13 Partial, 25 Planned and 2 Deferred / optional; its 103 atomic rows are not a percentage-complete calculation.
+- The master register remains 13 Partial, 25 Planned and 2 Deferred / optional; its 105 atomic rows are not a percentage-complete calculation.
 - Moderated hospital usability sessions and manual OS/native screen-reader/keyboard/mobile/zoom review for WCAG 2.2 AA remain outstanding. Automated CI is not a conformance certificate.
 - IPD role/scope activation, admission-before-bed sequencing, bed readiness/reservation/override, cancellation/discharge and production clinical activation still require hospital approval; no baseline IPD grants were added.
 - Diagnosis terminology/governance (Doc #284 / ADR-022), diagnostic orders/results, full longitudinal Patient Chart and follow-up remain incomplete or approval-gated.
