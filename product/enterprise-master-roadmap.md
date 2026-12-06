@@ -366,7 +366,35 @@ A feature is not implemented until it has: stable feature ID; actors/workflow/ex
 - **Latest billing integration candidate:** Local #82 is open and pins API `873204e3aa6421f9290f2c564ba927fc60a4dd7b` with Web `b336d18b9de88dc8778b3de9dba5d71cdcd5c207`; exact branch run [#46932640304](https://github.com/HeapCare/HeapCare.Local/actions/runs/46932640304) has passed stack startup, Keycloak multi-tenant persistence and PostgreSQL backup/restore but its Chromium PKCE stage is still running. It does not include Web #187 (`2c082d2a8feaa53ede7245dda3de882ee84915e2`); a separate Local integrated acceptance will be needed for that later UI commit. Do not mark billing end-to-end integrated until the exact Local #82 run passes.
 - **Governance:** main-branch protection and Render deployment state remain unverified. Do not infer branch protection from missing rulesets; no deployment was initiated.
 
-## Current repository-backed checkpoint — 5 December 2026
+## Current repository-backed checkpoint — 6 December 2026
+
+This checkpoint supersedes the 5 December evidence snapshot below while retaining the same full 40-module product scope, release sequencing and governance gates.
+
+### Merged implementation and verification
+
+- **Web #267** merged as `2561c436336b509d2237c4e2f3b351d2b315e406`. It removes a PlatformOperator accessibility-test timing race by waiting for the authorized Platform navigation group before running the unchanged visible-navigation and keyboard assertions. Exact PR CI [#47591058211](https://github.com/HeapCare/HeapCare.Web/actions/runs/47591058211) and post-merge Web CI [#47591351869](https://github.com/HeapCare/HeapCare.Web/actions/runs/47591351869) passed.
+- **Local #101** merged as `b7fefe3ffc5705ba666a4377cff9939bee54da1e`. Its exact integrated acceptance [#47551327666](https://github.com/HeapCare/HeapCare.Local/actions/runs/47551327666) passed nine-service Compose/telemetry, persisted real-Keycloak identities/tenant workflows, PostgreSQL restore, 28 Chromium PKCE tests, six-role Firefox/WebKit baseline, mobile navigation keyboard/name/focus guards, evidence upload and cleanup.
+- **Local #103** merged as `9573f02e51c133fbb1c7fbade5800b0ff91dcad3`. Exact-head acceptance [#47591325005](https://github.com/HeapCare/HeapCare.Local/actions/runs/47591325005) passed both CI jobs and the integrated stack, 28 Chromium PKCE tests, six-role Firefox/WebKit baseline and the full OPD browser suite (**13/13 passed**). This includes the cancelled-encounter terminal state before patient identity confirmation, preserved identity gating, no duplicate encounter creation, hospital-local timezone handling, queue terminal-state guidance and responsive checks.
+- The PatientRegistrar fixture now creates two adjacent five-minute slots so API-side cancellation consumes the first slot while the browser books the second. The previous HTTP 409 was a synthetic fixture collision; no API cancellation or scheduling semantics changed.
+- Local #103 uploaded artifact `heapcare-real-oidc-qa-47591325005` (ID `15963310750`) with HTML reports, screenshots and PASSED QA notes.
+
+### Current mainline acceptance
+
+- Local post-merge run [#47591902552](https://github.com/HeapCare/HeapCare.Local/actions/runs/47591902552) is running. It is the combined mainline verification for Web #267, Local #101 and Local #103; do not mark the merged integration fully re-verified on `main` until this run passes.
+- Local #101's earlier post-merge retry [#47590400153](https://github.com/HeapCare/HeapCare.Local/actions/runs/47590400153) completed infrastructure/restore and Chromium PKCE, but was cancelled during the Firefox/WebKit stage by the subsequent Local #103 main push. It is not a passing post-merge baseline.
+- The exact Local #103 PR run is accepted; the separate post-merge Local run remains pending/in progress.
+
+### Remaining product and release gates
+
+- The master register remains 13 Partial, 25 Planned and 2 Deferred / optional; its 103 atomic rows are not a percentage-complete calculation.
+- Moderated hospital usability sessions and manual OS/native screen-reader/keyboard/mobile/zoom review for WCAG 2.2 AA remain outstanding. Automated CI is not a conformance certificate.
+- IPD role/scope activation, admission-before-bed sequencing, bed readiness/reservation/override, cancellation/discharge and production clinical activation still require hospital approval; no baseline IPD grants were added.
+- Diagnosis terminology/governance (Doc #284 / ADR-022), diagnostic orders/results, full longitudinal Patient Chart and follow-up remain incomplete or approval-gated.
+- Pharmacy acknowledgement/dispensing, inventory/returns and nursing MAR remain separate workflows.
+- Billing patient identity and patient-wise ledger access remain blocked on Doc #254.
+- Main-branch protection remains unverified via the connected GitHub capability; repository administrator verification is required. Production identity/hosting/domain/DR planning remains deferred under Doc #197.
+
+## Historical repository-backed checkpoint — 5 December 2026
 
 This checkpoint adds implementation and acceptance evidence after the 2 December roadmap baseline. It does not change the 40-module scope, release sequence, module maturity counts or hospital-governance gates.
 
