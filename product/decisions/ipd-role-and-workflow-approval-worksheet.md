@@ -121,7 +121,7 @@ Complete this section without including patient data, credentials or other secre
 | Approved matrix version | Pending |
 
 
-## 7A. Solo-development rule — synthetic simulation only (7 December 2026)
+## Development-only direction — synthetic simulation only (7 December 2026)
 
 The product owner has directed that HeapCare development continue with no external hospital participants for the current engineering phase. Accordingly:
 
