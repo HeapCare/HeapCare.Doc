@@ -1,6 +1,6 @@
 # ADR-022: Structured diagnosis and terminology governance
 
-- **Status:** Proposed decision record — no terminology source, diagnosis catalogue, diagnosis permission or production workflow is approved by this ADR.
+- **Status:** Real terminology remains Proposed and gated. Product-owner direction approved 2026-12-07 for synthetic-only Development/CI fixtures; no real code system, diagnosis permission or production workflow is approved.
 - **Date:** 2026-12-02
 - **Decision owners:** Pilot-hospital medical administration and designated clinical terminology owner, with HeapCare Product & Engineering, privacy/security and records-governance reviewers.
 - **Related:** ADR-015 (OPD encounter and clinical documentation boundaries), ADR-021 (doctor identity, clinical privileges and prescriptions), HeapCare.Doc #245 (doctor journey), HeapCare.Api #179 (clinical API work), HeapCare.Web #121 (doctor workspace), HeapCare.Local #57 (real-Keycloak acceptance), and feature HC-M05-005.
@@ -55,6 +55,21 @@ The following are deliberately open. The implementation team must record an acce
 | D9 | Retention, export, audit review and lawful use of coded diagnoses | Privacy/legal and hospital records owner | Retention periods, statutory reporting or legal basis |
 
 A decision log must link every accepted value to an approved source/version and named hospital owner. An unanswered decision remains a delivery gate; it must not be filled by an engineering assumption.
+
+
+## 3A. Product-owner direction — synthetic Development/CI fixtures only (7 December 2026)
+
+The product owner approves synthetic fixture catalogues for engineering, automated tests and non-production UX demonstrations while the real terminology and licensing decision remains open.
+
+- Fixture records must be unmistakably synthetic, for example SYN-DX-0001 and Synthetic test concept 0001. Do not copy real ICD, SNOMED CT or other clinical codes, descriptions, aliases or terminology content into fixtures.
+- Every fixture screen and dataset must display SYNTHETIC — NOT A VALID CLINICAL DIAGNOSIS. Fixture selections must never be represented as clinical diagnoses or attached to real patient records.
+- Fixture catalogues may load only in explicit Development/Test environments. Application startup/configuration validation must fail if the fixture provider is selected in Staging or Production.
+- CI and browser tests use deterministic synthetic records only. No real patient data, copied hospital records or personal health information is permitted.
+- No real terminology source is selected by this decision. ICD-10, ICD-11 and SNOMED CT remain candidates only; do not choose, import, redistribute or deploy any until the designated Terminology Owner confirms source, release/version, jurisdiction, licence and permitted use.
+- The Terminology Owner is currently unassigned. This is not a blocker for synthetic engineering work; it remains a hard gate for real catalogues and clinical use.
+- No diagnosis suggestions, inference, ranking, default selection, coding advice or treatment decision support is authorized. The clinician remains the decision-maker when a separately approved clinical workflow exists.
+
+This product-owner direction authorizes development fixtures only. It does not approve clinical semantics, real terminology, clinical privileges, production data or patient-care use.
 
 ## 4. Proposed terminology catalogue boundary
 
@@ -196,7 +211,7 @@ Implementation may begin only after the following minimum decisions are recorded
 3. D7: an approved role/scope/clinical-privilege matrix, with no default-role permission expansion.
 4. D8–D9: inactive concept, historical display, retention, audit and privacy requirements.
 
-A first bounded implementation can then deliver only catalogue search and encounter-bound draft diagnosis selection, with signing/correction added after its specific gates are approved. Production activation additionally requires hospital clinical-owner, privacy/security and records-governance sign-off, manual accessibility/usability acceptance and exact Local real-Keycloak/PostgreSQL integration evidence.
+A first Development-only increment may implement fixture-backed catalogue search and encounter-bound synthetic draft-selection demonstrations, isolated from patient data and production configuration. Real diagnosis persistence/signing/correction and patient-care workflows remain blocked until D1–D9 and required clinical/security gates are approved. Production activation additionally requires hospital clinical-owner, privacy/security and records-governance sign-off, manual accessibility/usability acceptance and exact Local real-Keycloak/PostgreSQL integration evidence.
 
 ## 12. Consequences and unresolved questions
 
