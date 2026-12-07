@@ -1,16 +1,17 @@
 # HeapCare Master Feature Register
 
-**Baseline:** 2026-12-06  
+**Baseline:** 2026-12-07  
 **Authority:** [Enterprise Master Product Roadmap](enterprise-master-roadmap.md)  
 **Master tracker:** [HeapCare.Doc #268](https://github.com/HeapCare/HeapCare.Doc/issues/268)
 
-## Evidence-based progress snapshot — 6 December 2026
+## Evidence-based progress snapshot — 7 December 2026
 
 The 40-module register currently reports **13 Partial, 25 Planned, and 2 Deferred / optional**. No broad module group is marked `Implemented — verified`. These counts are module maturity labels, not feature completion percentages.
 
 The register currently contains **108 atomic feature rows across the 40 catalogue modules**. This is an expanding decomposition, not proof that every requirement in every module has been fully captured. Continue identifying residual workflow behaviors, actors, permissions, data scopes, API/DB/UI design, audit, validation, dependencies, acceptance criteria, tests and evidence. Do not infer that a listed feature makes its whole module complete or calculate a product-wide completion percentage from row counts.
 
 Latest vertical-slice checkpoints:
+- **7 December 2026 — M17 Billing reliability:** Web #292 / Local #111 separated loading, retryable failure and a successful empty service catalogue; Web #293 / Local #112 made daily collection reports tenant-, hospital- and business-date-bound and protected against stale overlapping requests. Exact Web CI [#47769141803](https://github.com/HeapCare/HeapCare.Web/actions/runs/47769141803) and [#47771205473](https://github.com/HeapCare/HeapCare.Web/actions/runs/47771205473), Local integrated runs [#47769165829](https://github.com/HeapCare/HeapCare.Local/actions/runs/47769165829) and [#47771224554](https://github.com/HeapCare/HeapCare.Local/actions/runs/47771224554), and post-merge Web/Local mainline runs [#47772923191](https://github.com/HeapCare/HeapCare.Web/actions/runs/47772923191) and [#47772942011](https://github.com/HeapCare/HeapCare.Local/actions/runs/47772942011) passed. This remains an incremental, synthetic-data UI reliability slice; no finance/identity permissions, patient ledger, invoices, refunds, tax or reconciliation behavior was changed.
 - **OPD e-prescription foundation:** API #188, Web #157 and Local #70 are merged. Local #46637756996 passed the exact mainline real-Keycloak workflow and restore smoke. This proves prescription draft/sign/cancel/reissue and pending pharmacy outbox only—not pharmacy acknowledgement, dispensing, stock/MAR or clinical/pharmacy sign-off.
 - **OPD-linked IPD admission request and coordinator desk:** API #193, Web #163 and Local #71 are merged. This slice supports signed-encounter request, reasoned decisions, requester cancel/resubmit and separate coordinator approve/reject; approval creates an inpatient episode but never automatically places a bed. Dedicated request/approval permissions remain absent from baseline system roles pending hospital policy.
 - **Clinician governance workspace:** API #196, Web #160 and Local #73 are merged. API permission/delegation primitives, opaque tenant identity lookup and Staff identity/credential/privilege review workspace passed exact API/Web/Local CI and real-Keycloak dual-control acceptance. Local #46783991203 passed 22 Chromium, 6 Firefox and 6 WebKit; artifact [15558112246](https://github.com/HeapCare/HeapCare.Local/actions/runs/46783991203/artifacts/15558112246). Credential source/SOP and hospital governance approval remain separate gates.
