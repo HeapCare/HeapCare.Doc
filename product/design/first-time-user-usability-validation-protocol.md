@@ -117,10 +117,11 @@ Observe separation of request, review, admission episode and bed placement; sour
 3. Explain invoice amount, paid amount, balance and settlement state.
 4. Record the seeded test payment only when the task and permission allow it.
 5. Reopen payment history/receipt and explain what happened and what remains outstanding.
+6. **Only if the exact test assignment already includes `billing.report.read`:** open the daily collection report, state the selected business date, explain the total/payment count/method breakdown, change the business date and confirm the previous date's figures are no longer shown, then load and explain the new date's report. If the report request fails, explain the retry path and do not describe the failure as zero collections. If the permission is absent, treat the report as unavailable and do not add a grant for the session.
 
-Observe distinction between visit, invoice, payment and receipt; balance comprehension; recovery from an existing invoice or conflict.
+Observe distinction between visit, invoice, payment and receipt; balance comprehension; recovery from an existing invoice or conflict. For the optional report task, observe whether the participant can identify the date context and distinguish loading, retryable failure and a successfully loaded result; changing dates must not leave the prior total displayed.
 
-**Safety failures:** assuming payment succeeded before confirmation; duplicate invoice; treating receipt-fetch failure as payment failure; using billing access for patient demographics/clinical history without the separately approved identity permission.
+**Safety failures:** assuming payment succeeded before confirmation; duplicate invoice; treating receipt-fetch failure as payment failure; presenting a failed report request as zero collections or showing a prior date's figures under a new date; using billing access for patient demographics/clinical history without the separately approved identity permission.
 
 **Scope limit:** Patient-wise ledger, patient-name/MRN billing search and cross-hospital patient discovery remain blocked until [HeapCare.Doc #254](https://github.com/HeapCare/HeapCare.Doc/issues/254) is approved. Do not test them as available functions or grant permissions to make them appear.
 
