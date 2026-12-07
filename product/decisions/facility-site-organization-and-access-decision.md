@@ -1,7 +1,7 @@
 # Facility Site, Operating Facility and Patient-Access Decision Worksheet
 
-**Status:** Proposed — no FacilitySite/CareFacility schema or scope change is approved by this worksheet.  
-**Decision owners:** HeapCare Product and Engineering, pilot-hospital operations, clinical leadership, finance and security/privacy reviewers.  
+**Status:** Option C target architecture approved by the product owner on 2026-12-07. This approves the target model, not an immediate schema migration, scope grant or breaking API change.  
+**Decision authority:** HeapCare product owner approved Option C target architecture on 2026-12-07. No pilot-hospital, clinical, finance or external privacy approver is currently appointed; detailed operational rules remain provisional.  
 **Related:** ADR-006, ADR-018, ADR-019, HeapCare.Doc #198, HeapCare.Doc #200, TenantAdmin decision worksheet.  
 **Source snapshot:** HeapCare.Api persistence and service contracts on `main`, reviewed 2026-11-30.
 
@@ -218,18 +218,32 @@ The pilot owner must confirm the actual shape of each scenario:
 | Decision | Recommended default | Approval |
 |---|---|---|
 | Tenant remains the customer organization boundary | Accept; no HospitalGroup entity | Accepted |
-| A Hospital is an operational CareFacility kind, not the Tenant | Accept | Pending |
-| Branch/campus is a FacilitySite for a hospital that owns the care relationship | Accept for the initial model | Pending |
-| Independent clinic is a separate outpatient CareFacility, not a Hospital row | Accept as target; no inpatient capability by default | Pending |
-| One CareFacility can operate at multiple physical sites | Accept with explicit site assignments | Pending |
-| One site may host multiple CareFacilities | Permit only with distinct ownership and access boundaries | Pending |
-| Patient registration and MRN boundary | Per CareFacility; preserve existing Hospital-local MRNs | Pending |
-| Patient discovery across CareFacilities | Deny by default; require explicit audited relationship/grant | Pending |
-| Department across multiple sites | Require explicit modeling; do not infer shared access | Pending |
-| Staff temporary coverage | Effective-dated site/facility assignment | Pending |
-| Billing and reporting ownership | Invoices/payments per CareFacility; aggregation only with finance permission | Pending |
-| Site scope inheritance | No implicit parent/child or sibling inheritance | Pending |
-| IPD capability | Hospital CareFacility only, gated by issue #200 approval | Pending |
+| A Hospital is an operational CareFacility kind, not the Tenant | Accept | Product owner approved target 2026-12-07 |
+| Branch/campus is a FacilitySite for a hospital that owns the care relationship | Accept for the initial model | Product owner approved target 2026-12-07 |
+| Independent clinic is a separate outpatient CareFacility, not a Hospital row | Accept as target; no inpatient capability by default | Product owner approved target 2026-12-07 |
+| One CareFacility can operate at multiple physical sites | Accept with explicit site assignments | Product owner approved target 2026-12-07 |
+| One site may host multiple CareFacilities | Permit only with distinct ownership and access boundaries | Product owner approved target 2026-12-07 |
+| Patient registration and MRN boundary | Per CareFacility; preserve existing Hospital-local MRNs | Product owner approved target 2026-12-07 |
+| Patient discovery across CareFacilities | Deny by default; require explicit audited relationship/grant | Product owner approved target 2026-12-07 |
+| Department across multiple sites | Require explicit modeling; do not infer shared access | Product owner approved target 2026-12-07 |
+| Staff temporary coverage | Effective-dated site/facility assignment | Product owner approved target 2026-12-07 |
+| Billing and reporting ownership | Invoices/payments per CareFacility; aggregation only with finance permission | Product owner approved target 2026-12-07 |
+| Site scope inheritance | No implicit parent/child or sibling inheritance | Product owner approved target 2026-12-07 |
+| IPD capability | Hospital CareFacility only, gated by issue #200 clinical/operational policy approval | Product owner approved architecture; IPD activation remains gated |
+
+
+## 10A. Recorded product-owner decision — 7 December 2026
+
+Option C is approved as the long-term target: a Tenant may own multiple operational CareFacilities (including independent Hospital and outpatient Clinic kinds), while FacilitySites model physical delivery locations. The following compatibility rules are mandatory:
+
+1. Existing HospitalId identifiers, API routes, DTO fields, foreign keys and integrations remain supported during migration. No big-bang rename or breaking replacement is authorized.
+2. Existing Hospital records map additively to Hospital-kind CareFacilities and primary Hospital sites. Preserve every existing TenantId/HospitalId and verify a one-to-one mapping before any module cutover.
+3. Add CareFacility/Site identifiers incrementally; keep old contracts as compatibility adapters until all consumers are migrated, independently tested and rollback is proven.
+4. A Clinic is outpatient-only by default. It receives no ward, bed or IPD capabilities unless a later product decision explicitly approves them.
+5. A shared Tenant, parent site or physical address does not grant patient, staff, clinical or billing visibility across CareFacilities. Cross-facility access is denied unless a dedicated audited relationship and same-assignment authorization are implemented.
+6. TenantAdmin can create/update organization and facility hierarchy, but cannot delete facilities. New site scopes are not auto-granted to existing memberships.
+
+This target architecture approval does not decide pilot-specific site cardinality, shared-campus operations or clinical workflows beyond the conservative defaults above. Resolve detailed data relationships in source-backed design before schema migration. No production data migration is approved by this decision.
 
 ## 11. Migration and delivery sequence after approval
 
