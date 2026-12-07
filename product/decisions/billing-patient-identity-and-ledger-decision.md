@@ -1,4 +1,3 @@
-
 # Billing Patient Identity and Ledger Visibility Decision
 
 - **Status:** Product-owner direction approved 2026-12-07 for minimum-necessary display and authorization design. Runtime identity exposure and ledger search remain behind implementation/test gates.
@@ -54,7 +53,7 @@ Use deterministic synthetic users/patients only. Tests must cover:
 ## 6. Explicitly not approved
 
 This decision does not approve:
-- Default patient identity or billing permission grants to TenantAdmin, HospitalAdmin, PatientRegistrar, custom roles or a new Cashier role.
+- No new default patient-identity or billing permission grants are made by this decision. Existing baseline role mappings are preserved unchanged; TenantAdmin receives neither capability. Any new role or assignment must be explicitly approved and tested.
 - DOB display or demographic exports.
 - Cross-Hospital or cross-CareFacility patient discovery/ledger consolidation.
 - Deposits, refunds, payment allocation, statutory invoices, GST/tax, reconciliation, insurance or payer workflows beyond existing separately approved contracts.
