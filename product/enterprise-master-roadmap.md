@@ -366,6 +366,24 @@ A feature is not implemented until it has: stable feature ID; actors/workflow/ex
 - **Latest billing integration candidate:** Local #82 is open and pins API `873204e3aa6421f9290f2c564ba927fc60a4dd7b` with Web `b336d18b9de88dc8778b3de9dba5d71cdcd5c207`; exact branch run [#46932640304](https://github.com/HeapCare/HeapCare.Local/actions/runs/46932640304) has passed stack startup, Keycloak multi-tenant persistence and PostgreSQL backup/restore but its Chromium PKCE stage is still running. It does not include Web #187 (`2c082d2a8feaa53ede7245dda3de882ee84915e2`); a separate Local integrated acceptance will be needed for that later UI commit. Do not mark billing end-to-end integrated until the exact Local #82 run passes.
 - **Governance:** main-branch protection and Render deployment state remain unverified. Do not infer branch protection from missing rulesets; no deployment was initiated.
 
+## Current repository-backed checkpoint — 7 December 2026
+
+This checkpoint records two bounded Billing workspace correctness fixes and their exact Web/Local acceptance. It does not change the full 40-module product scope, release sequencing, finance/privacy approvals or hospital UAT gates.
+
+### Merged Billing implementation and verification
+
+- **Web #292 — Billing catalogue failure and empty states:** merged to Web main as `b9ec25ba4c6804518d8e5ffc9445ee05ce61e67a`. The Service catalogue now distinguishes loading, request failure and a successful response with no active services; failures include a retry action, and invoice issuance remains blocked without an active service. Exact Web CI [#47769141803](https://github.com/HeapCare/HeapCare.Web/actions/runs/47769141803) passed unit/build, Chromium E2E, Firefox/WebKit and Docker/CSP smoke. The focused Billing tests cover retry after a rejected request and an inactive-only catalogue.
+- **Local #111 — Billing catalogue real-environment acceptance:** merged as `0bb608ec9c630123644bc23641561596e645decc`. Exact integrated run [#47769165829](https://github.com/HeapCare/HeapCare.Local/actions/runs/47769165829) passed the nine-service Compose/telemetry stack, persisted real-Keycloak identities and tenant workflows, PostgreSQL logical backup/restore, Chromium Authorization Code + PKCE, six-role Firefox/WebKit, OPD and Billing catalogue browser checks, evidence upload and isolated-stack cleanup.
+- **Web #293 — Billing daily report context isolation:** merged to Web main as `89294000cb2d5cb77d787b61ac0718311cb34154`. The daily collection report is bound to tenant, hospital and business date; it clears when that context changes, reports its own loading/error state, and ignores stale responses from an earlier request. Exact Web CI [#47771205473](https://github.com/HeapCare/HeapCare.Web/actions/runs/47771205473) passed unit tests, production build, Chromium E2E, Firefox/WebKit and Docker/CSP smoke. Regression tests cover date-change clearing and an older request completing after a newer report.
+- **Local #112 — Billing daily report real-environment acceptance:** merged as `bce59b04d2ee19aa1433efb6703486c21af5068e`. Exact integrated run [#47771224554](https://github.com/HeapCare/HeapCare.Local/actions/runs/47771224554) passed the same nine-service real-Keycloak/PKCE and PostgreSQL backup/restore acceptance, the exact Web #293 checkout, six-role browser baseline, OPD journey checks, Billing daily-report context guards, run-specific QA evidence upload and isolated-stack cleanup.
+- **Post-merge mainline replay:** Web run [#47772923191](https://github.com/HeapCare/HeapCare.Web/actions/runs/47772923191) and Local run [#47772942011](https://github.com/HeapCare/HeapCare.Local/actions/runs/47772942011) were started against the merged mainline commits. At this checkpoint, both are still in progress; record their final outcomes separately rather than infer them from PR-head runs.
+
+### Release and governance boundary
+
+- These changes improve Billing UI state and reporting-context correctness only. They do not implement patient-wise ledger visibility, patient identity display, deposits/allocation, refunds/credit notes, statutory/GST invoice semantics, reconciliation or accounting controls.
+- Patient identity and ledger scope remain gated by Doc #254. Finance/accounting/legal approvals remain required for refunds, tax, numbering, statutory documents and reconciliation. No baseline role grants or new billing permissions were added.
+- Exact automated acceptance uses synthetic identities and data. It is not moderated cashier/hospital UAT, finance reconciliation sign-off, statutory approval, manual WCAG 2.2 AA certification or production/go-live approval.
+
 ## Current repository-backed checkpoint — 6 December 2026
 
 This checkpoint supersedes the 5 December evidence snapshot below while retaining the same full 40-module product scope, release sequencing and governance gates.
