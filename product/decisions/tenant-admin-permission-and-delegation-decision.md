@@ -1,7 +1,7 @@
 # TenantAdmin Permission and Delegation Decision Worksheet
 
-**Status:** Proposed — not approved for runtime implementation or permission grants.  
-**Decision owners:** HeapCare Product and Engineering, Security/Privacy reviewer, and representative pilot-hospital owners.  
+**Status:** Product-owner direction approved on 2026-12-07 for the bounded role model below. Implementation may proceed behind fail-closed authorization and migration/test gates; this is not clinical approval or production activation.  
+**Decision authority:** HeapCare product owner (direction approved 2026-12-07). No external medical, hospital-operations or privacy approver is currently appointed. Clinical activation remains separately gated.  
 **Related:** ADR-020, ADR-019, HeapCare.Doc #228, HeapCare.Web #110, HeapCare.Api #160, HeapCare.Doc #198.  
 **Source snapshot:** HeapCare.Api `TenantPermissionCatalog`, `TenantRoleAdministrationService`, `TenantMembershipAdministrationService`, and `TenantRoleAssignmentContext` on `main`, reviewed 2026-11-30.
 
@@ -55,7 +55,7 @@ The current assignment-aware control plane evaluates requested permissions and t
 - A system role is handled differently: the actor's same assignment must grant `membership.manage` and `membership.role.assign.system` at a scope covering the target.
 - `membership.role.assign.system` is marked non-assignable and system-only. It cannot be added through a tenant-custom role.
 
-The current system-role assignment capability does not distinguish clinical from non-clinical system roles. It can authorize assignment of any of the five current system roles, including ClinicalUser.
+The current system-role assignment capability does not distinguish clinical from operational system roles. It can authorize assignment of any of the five current system roles, including ClinicalUser. The approved TenantAdmin model therefore requires the API #180 authority split before TenantAdmin can be activated.
 
 ### 2.4 Clinical consequence
 
@@ -188,17 +188,31 @@ HospitalAdmin should remain able to administer only the hospitals/departments in
 
 | Decision | Recommended default | Approval |
 |---|---|---|
-| TenantAdmin can create/update hospital hierarchy | Yes; no delete permission | Pending |
-| TenantAdmin can deactivate/reactivate memberships | Yes, with reasoned audit and last-admin protection | Pending |
-| TenantAdmin can assign HospitalAdmin | Yes, only through the approved non-clinical system-role path and scoped to the Tenant | Pending |
-| TenantAdmin can assign PatientRegistrar / FacilityManager / FacilityViewer | Yes, through the approved non-clinical allowlist | Pending |
-| TenantAdmin can assign ClinicalUser | No, until separately approved medical-privilege workflow exists | Pending |
-| TenantAdmin can create custom roles | Only within its own grant set and explicit delegation policy | Pending |
-| TenantAdmin can view general audit export | Not by default; narrower membership history is available | Pending |
-| TenantAdmin can read staff/financial data | No by default; separate assignments required | Pending |
-| Who can invite the first TenantAdmin | PlatformOperator through an audited, single-use invitation | Pending |
+| TenantAdmin can create/update hospital hierarchy | Yes; no delete permission | Product owner approved 2026-12-07 |
+| TenantAdmin can deactivate/reactivate memberships | Yes, with reasoned audit and last-admin protection | Product owner approved 2026-12-07 |
+| TenantAdmin can assign HospitalAdmin | Yes, within the Tenant boundary, but the resulting assignment is Hospital-scoped (never Tenant-wide) | Product owner approved 2026-12-07 |
+| TenantAdmin can assign PatientRegistrar / FacilityManager / FacilityViewer | Yes, through the approved allowlist and only within Tenant/resource scope | Product owner approved 2026-12-07 |
+| TenantAdmin can assign ClinicalUser | No; separate medical-privilege authority required | Product owner approved 2026-12-07 |
+| TenantAdmin can create custom roles | Only within its own grant set and explicit delegation policy | Product owner approved 2026-12-07 |
+| TenantAdmin can view general audit export | Not by default; narrower membership history is available | Product owner approved 2026-12-07 |
+| TenantAdmin can read staff/financial data | No by default; separate assignments required | Product owner approved 2026-12-07 |
+| Who can invite the first TenantAdmin | PlatformOperator through an audited, single-use invitation | Product owner approved 2026-12-07 |
 | Last TenantAdmin recovery / break-glass | Must be separately specified and audited | Pending |
 | Outbound invitation delivery | Local development hand-off remains; external delivery needs separate approved configuration | Pending |
+
+
+## 8A. Recorded product-owner decision — 7 December 2026
+
+The product owner approved this bounded model:
+
+- TenantAdmin is Tenant-scoped and receives organization/membership administration only. It does not receive patient identity/search, clinical/encounter/IPD, staff credential, billing, invoice, payment or financial-report permissions by default.
+- facility.delete remains denied.
+- TenantAdmin may delegate HospitalAdmin, FacilityManager, FacilityViewer and PatientRegistrar within its own Tenant boundary using a system-role allowlist. ClinicalUser is excluded.
+- A delegated HospitalAdmin assignment must name one Hospital. To administer multiple Hospitals, create separately scoped assignments; do not make HospitalAdmin Tenant-wide.
+- The existing HospitalAdmin role currently has a broader compatibility grant set that includes patient-identity and billing capabilities. Assignment of HospitalAdmin therefore delegates those existing capabilities within the selected Hospital. This is distinct from granting them to TenantAdmin. Any future narrowing of HospitalAdmin must be a separately tested, privilege-preserving redesign; do not silently change existing users.
+- A dedicated split between operational/non-clinical system-role assignment and clinical system-role assignment is a prerequisite before TenantAdmin can be activated. No clinical role assignment or privilege activation is authorized.
+
+This is product-owner approval of the design and engineering target only. It does not substitute for medical, hospital-operation, privacy/legal or production approval. Outbound invitation email, password-recovery delivery and last-administrator break-glass policy remain unresolved.
 
 ## 9. Delivery sequence once approved
 
