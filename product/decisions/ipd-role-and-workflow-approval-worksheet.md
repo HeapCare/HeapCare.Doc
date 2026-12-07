@@ -1,6 +1,6 @@
 # IPD Role and Workflow Approval Worksheet
 
-**Status:** Pending hospital, product, clinical and security approval.  
+**Status:** Product-owner development direction recorded 2026-12-07. Hospital/clinical/operations approval is not available; all live IPD permissions remain ungranted and all operational rules remain Pending.  
 **Prepared:** 2026-11-28  
 **Related:** HeapCare.Doc issue #200; ADR-018; ADR-019; `security/persisted-role-permission-matrix.md`.
 
@@ -119,6 +119,17 @@ Complete this section without including patient data, credentials or other secre
 | Finance owner for billing hand-off | Pending |
 | Decision date and revision | Pending |
 | Approved matrix version | Pending |
+
+
+## 7A. Solo-development rule — synthetic simulation only (7 December 2026)
+
+The product owner has directed that HeapCare development continue with no external hospital participants for the current engineering phase. Accordingly:
+
+- Engineering may build policy-neutral foundations, synthetic UI demonstrations, fixtures, validation, audit, concurrency and fail-closed authorization tests.
+- Simulated admission/bed/discharge scenarios must be labelled synthetic and may not mutate real patient records or be activated for any tenant role.
+- The six IPD permissions above remain ungranted. No positive real-role authorization matrix is approved by the product owner alone.
+- Do not invent admission eligibility, bed readiness, reservation/override, cancellation, discharge, clinical summary or billing-settlement policy.
+- Real hospital workflows and permission grants require later qualified operational/clinical validation before activation. Until then, the only acceptable status is Development/Test simulation.
 
 ## 7. Implementation gate
 
