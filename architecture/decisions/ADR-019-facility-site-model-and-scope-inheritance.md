@@ -1,6 +1,6 @@
 # ADR-019: Facility Sites, Branches and Clinic Scope
 
-- **Status:** Proposed — requires product and hospital-operations review; not accepted for implementation.
+- **Status:** Accepted target architecture (Option C), approved by the product owner on 2026-12-07. Implementation is additive and staged; pilot-specific operating procedures and module cutovers remain separately gated.
 - **Date:** 2026-11-28
 - **Decision owners:** HeapCare Product & Engineering with hospital operations, clinical and finance stakeholders.
 - **Related:** [ADR-006: Tenant, Organization and Patient Data Boundaries](ADR-006-tenant-organization-patient-boundaries.md), [ADR-018: Inpatient ADT and Bed-Management Boundaries](ADR-018-inpatient-ADT-bed-management-boundaries.md), HeapCare.Doc issue #198, and the [Facility Site, Operating Facility and Patient-Access Decision Worksheet](../../product/decisions/facility-site-organization-and-access-decision.md).
@@ -36,13 +36,13 @@ Introduce explicit physical operating locations without changing the meaning of 
 
 **Rejected.** This conflicts with the accepted customer model. A single hospital organization may operate several hospitals and sites under one customer account; using Hospital as the tenant boundary would force account duplication or later data consolidation.
 
-### Option C — Add a first-class FacilitySite aggregate
+### Option C — Separate operational CareFacility and physical FacilitySite (Accepted target architecture)
 
-**Recommended for detailed design, not yet approved.** Introduce a Tenant-owned site registry for physical operating locations, while retaining the current Hospital entity as the hospital-specific operational model during a compatibility period. A one-to-one mapping can represent every existing Hospital as a Hospital-type site. New clinic/branch/campus sites can be represented without pretending they are physical hospitals.
+**Accepted by the product owner on 2026-12-07.** Introduce a Tenant-owned CareFacility as the operational owner of a care relationship and a Tenant-owned FacilitySite as a physical delivery location. Existing Hospital remains the physical-hospital and inpatient hierarchy compatibility aggregate. During staged migration, each existing Hospital maps to one Hospital-kind CareFacility and one primary Hospital-kind FacilitySite without changing any HospitalId contract. A CareFacility may operate at multiple FacilitySites, and a shared physical site may host multiple CareFacilities only when their operational and data boundaries remain separate.
 
-This option is the most flexible but requires a carefully staged transition of operational ownership and authorization. The linked [Facility Site, Operating Facility and Patient-Access Decision Worksheet](../../product/decisions/facility-site-organization-and-access-decision.md) proposes an additional distinction between the operational CareFacility (the owner of registrations, encounters and billing) and the physical FacilitySite where care is delivered. This is a target option for pilot review, not an accepted entity model or runtime change.
+An independent Clinic is a separate outpatient-only CareFacility by default; it is not represented as a Hospital row and receives no ward, bed or IPD capability automatically. Branches and campuses are FacilitySites associated with the appropriate CareFacility. The linked [Facility Site, Operating Facility and Patient-Access Decision Worksheet](../../product/decisions/facility-site-organization-and-access-decision.md) records the approved defaults and remaining pilot-specific decisions.
 
-## Proposed target concepts
+## Accepted target concepts
 
 ### Tenant
 
@@ -50,9 +50,13 @@ This option is the most flexible but requires a carefully staged transition of o
 - Owns users/memberships, site registry records and tenant-wide administrative configuration.
 - Tenant-wide membership does **not** automatically grant unrestricted access to every patient's clinical information or every site's operations.
 
+### CareFacility
+
+A Tenant-owned operational owner for a distinct care-delivery relationship. The initial target kinds are Hospital and independent outpatient Clinic. A Hospital-kind CareFacility preserves the existing HospitalId compatibility relationship; a Clinic does not become a Hospital and receives no inpatient capability by default. A CareFacility owns registration/MRN policy, encounters, appointments, queues, billing and operational reporting, and may operate at multiple physical sites.
+
 ### FacilitySite
 
-A proposed Tenant-owned record representing a physical care-delivery location.
+A Tenant-owned record representing a physical care-delivery location.
 
 Potential attributes for evaluation:
 - Stable site identifier and TenantId.
@@ -68,7 +72,7 @@ Parent relationships must remain within one Tenant. A site hierarchy must not im
 ### Hospital
 
 - Retains its current meaning as a physical hospital and continues to own the inpatient bed hierarchy during the compatibility phase.
-- Each current Hospital should map to exactly one Hospital-type FacilitySite if this option is approved.
+- Each current Hospital maps additively to exactly one Hospital-kind CareFacility and one primary Hospital-kind FacilitySite; preserve the HospitalId compatibility link.
 - A Clinic or Branch must not become a Hospital merely to reuse existing APIs.
 - The eventual relationship between a Hospital and its sites must distinguish the hospital's clinical/operational authority from the location where a service is delivered.
 
@@ -85,12 +89,14 @@ Do not settle this distinction by adding optional foreign keys without defining 
 
 ## Patient identity and registration
 
+The accepted target defaults are:
+
 - Keep one Tenant-owned Patient master; do not create a duplicate Patient per site.
-- The current HospitalPatientRegistration remains valid for the existing Hospital workflows during migration.
-- New site workflows need an explicit rule for whether registration belongs to a FacilitySite, a Hospital, or both.
-- The preferred direction is an explicit registration/access relationship at the site where care is delivered, with separately approved sharing/access grants for cross-site use.
-- Registration at one site must not automatically authorize a user at another site to search for or view the patient's identity, clinical record or history.
-- MRN uniqueness must be defined at the agreed registration boundary. Existing hospital-local MRNs must remain stable through any migration.
+- Patient registration and MRN ownership are per CareFacility. Existing HospitalPatientRegistration remains the compatibility representation for Hospital CareFacilities during migration.
+- FacilitySite records the physical service-delivery location; moving a care encounter between physical sites does not silently create a duplicate Patient or MRN.
+- MRN uniqueness is scoped to the owning CareFacility. Existing hospital-local MRNs must remain stable through migration.
+- Registration at one CareFacility does not authorize staff at another CareFacility to discover or view the patient's identity, clinical record or history.
+- Cross-CareFacility patient discovery or clinical sharing is denied by default. Any exception requires a separately modelled, auditable access relationship and an explicit same-assignment permission/scope check. Cross-Tenant matching or sharing remains denied by default.
 
 ## Staff, appointments, billing and audit
 
@@ -103,11 +109,11 @@ The target model must explicitly represent:
 
 Reports may aggregate across sites only through explicit tenant-level permissions and defined financial/clinical ownership. Aggregation is not an authorization grant.
 
-## Authorization proposal
+## Authorization boundary
 
-The current Tenant, Hospital and Department scopes remain fail-closed while the target is designed.
+The existing Tenant, Hospital and Department scope contracts remain unchanged during the initial registry migration. Do not automatically migrate or grant new CareFacility/FacilitySite scopes to existing roles.
 
-Evaluate adding an explicit FacilitySite scope. A site scope should grant access only to resources linked to that site and its explicitly declared child scope, not to sibling sites. Parent/child inheritance must be capability-specific and must not silently turn a clinic membership into hospital-wide patient access.
+The target requires explicit CareFacility, FacilitySite and (where applicable) Department authorization at the resource/service boundary. A physical site association or parent/child relationship is descriptive and grants no access. Parent/child and sibling inheritance are not implicit. Tenant scope is valid only for permissions explicitly designed for organization-level configuration or reporting; it is not a patient or clinical visibility grant.
 
 Required rules:
 1. Tenant isolation remains mandatory.
@@ -120,7 +126,7 @@ Required rules:
 
 ## Backward-compatible migration approach
 
-If Option C is accepted, implement the change as separate, reviewable increments:
+Implement Option C as separate, reviewable increments:
 
 1. **Model and inventory:** confirm site types, parentage, hospital-to-site mapping, registration semantics, scope inheritance and capability rules with a pilot organization.
 2. **Additive site registry:** introduce FacilitySite and Tenant-scoped constraints without removing or renaming current HospitalId fields. Backfill one Hospital-type site per existing Hospital and preserve historical identifiers.
@@ -131,20 +137,18 @@ If Option C is accepted, implement the change as separate, reviewable increments
 
 Every schema step requires EF model snapshot updates, fresh-install and upgrade migration rehearsal, PostgreSQL integration tests, tenant/site isolation tests and Local real-Keycloak verification. No destructive migration is implied by this proposal.
 
-## Required product decisions before acceptance
+## Remaining pilot and operating decisions before production activation
 
-Use the [Facility Site, Operating Facility and Patient-Access Decision Worksheet](../../product/decisions/facility-site-organization-and-access-decision.md) to record the pilot organization's answers, including whether an independent clinic is its own operational CareFacility or simply a service location of a Hospital. The worksheet also defines representative positive/negative scenarios and the proposed phased migration without replacing HospitalId contracts.
+The product owner has approved the target defaults recorded in the [Facility Site, Operating Facility and Patient-Access Decision Worksheet](../../product/decisions/facility-site-organization-and-access-decision.md). Remaining pilot-specific work concerns actual site cardinality, whether any Department operates across multiple sites, the operating process for temporary cross-site staff coverage, legal/financial ownership for invoice numbering and reporting, and any approved Clinic service capabilities. Any deviation from the target defaults requires a separately recorded product and relevant operations/clinical/privacy/finance decision.
 
-- Is a branch a child physical site of a Hospital or an independent operating site under the Tenant?
-- Can a Clinic be a top-level Tenant site, or must every clinic be affiliated with a Hospital?
-- Can one Department operate at multiple sites, or must each site have its own Department record?
-- Is patient registration hospital-wide, site-specific or a combination? What explicit sharing is permitted between sites?
-- What MRN uniqueness boundary is required for hospitals, campuses and clinics?
-- Which roles may be tenant-wide, hospital-wide, site-wide or department-only?
-- How are staff assignments and temporary cross-site coverage authorized and audited?
-- Which services and bed capabilities may a clinic or branch operate?
-- Which entity owns billing catalogues, invoices, receipts and financial reports across sites?
-- What is the pilot organization's representative hierarchy and which sites must be isolated?
+- The pilot Tenant's actual Hospital, independent Clinic, campus, branch and shared-physical-campus cardinality.
+- Whether any Department genuinely operates across multiple sites and how its staffing, schedules, encounter ownership and audit context are represented.
+- The approval, effective-date, expiry and revocation process for temporary cross-site staff coverage.
+- Legal/financial ownership for invoice numbering, tax entity, receipts, refunds, catalogue ownership and cross-CareFacility reporting.
+- The explicit service capabilities that a pilot Clinic or Branch may operate; IPD remains Hospital-only and separately gated.
+- Named hospital operations, clinical governance, privacy/security and finance approvers before enabling production patient/clinical workflows or any exception to the default access boundaries.
+
+The worksheet's target defaults are accepted; this section is only for pilot-specific operating detail and any explicitly requested deviation. Any deviation requires a separately recorded product and relevant operations, clinical/privacy or finance decision.
 
 ## Guardrails
 
@@ -153,8 +157,10 @@ Use the [Facility Site, Operating Facility and Patient-Access Decision Worksheet
 - Do not represent every Clinic or Branch as a Hospital row solely to reuse existing API contracts.
 - Do not make Tenant-wide membership synonymous with unrestricted clinical access.
 - Do not infer patient, staff, appointment, billing or audit sharing from parent/child site relationships.
-- Do not change runtime schema or existing HospitalId contracts until the site definitions, mappings and rollback plan are approved.
+- Preserve existing HospitalId routes, DTOs, foreign keys and integrations throughout the staged migration. Do not cut over module ownership or enable new access scopes until the compatibility mappings, migration, rollback and positive/negative authorization tests are independently verified.
 
 ## Current implementation status
 
-This ADR is a proposal only. No FacilitySite entity, migration, scope grant or runtime behavior is introduced by this document. HeapCare.Doc issue #198 remains open until the product and hospital-operational decisions above are resolved and accepted.
+The Option C target architecture was approved by the product owner on 2026-12-07. On 2026-12-08, API PR #218 introduced the first additive CareFacility/FacilitySite persistence slice, including Hospital-to-CareFacility and primary-site backfill, with no FacilitySite authorization scope, patient-sharing behavior or module cutover. API exact-head build/tests, Docker integration and PostgreSQL migration rehearsal passed. Local PR #115 is validating the exact API merge candidate with real Keycloak and PostgreSQL; it remains a merge gate until the full-stack run succeeds.
+
+HeapCare.Doc issue #198 remains open for phased module cutovers, pilot-specific operating details, cross-site authorization implementation and production acceptance. The initial registry does not make independent Clinics operational or grant patient, staff, clinical or billing access across sites.
