@@ -318,3 +318,10 @@ During Phase 0, existing issues and PRs must be mapped to one or more module/fea
 - Tenant/facility-site organization hierarchy and access boundaries.
 - Cross-browser/screen-reader accessibility acceptance.
 - Backup/restore and production-readiness evidence.
+---
+
+## Cross-cutting delivery evidence — 9 December 2026
+
+- **Clinical worklist hospital-local date:** Web #301 and Local #120 are merged. The default worklist date now comes from the selected hospital timezone when no preferred date is supplied. Exact Web and Local acceptance passed; Web post-merge mainline [#48277519885](https://github.com/HeapCare/HeapCare.Web/actions/runs/48277519885) passed. Local post-merge mainline [#48277532770](https://github.com/HeapCare/HeapCare.Local/actions/runs/48277532770) completed successfully, including the full nine-service integration and 13-step validation job; evidence artifact [#16271595145](https://github.com/HeapCare/HeapCare.Local/actions/runs/48277532770/artifacts/16271595145). Server-side queue validation, appointment behavior and encounter state remain unchanged.
+- **Patient Chart pagination announcement (in validation):** Web #302 gives visit and prescription history count changes a polite live announcement and exposes busy state while pagination runs. Exact Web CI [#48278032419](https://github.com/HeapCare/HeapCare.Web/actions/runs/48278032419) passed. Local #121 pins that Web head and is running the nine-service real-Keycloak/PostgreSQL integration. This candidate is not merged/accepted yet.
+- These cross-cutting changes do not modify the 40-module feature maturity labels. The register remains 108 atomic rows, 13 Partial, 25 Planned and 2 Deferred / optional. Automated browser checks do not substitute for moderated first-time-user sessions or manual WCAG 2.2 AA evaluation.
