@@ -1,7 +1,7 @@
 # HeapCare Enterprise Master Product Roadmap
 
 **Document status:** Product-owner accepted master scope; estimates are planning ranges, not commitments  
-**Version:** 1.0 | **Initial baseline:** 2026-12-02 | **Current update:** 2026-12-05
+**Version:** 1.0 | **Initial baseline:** 2026-12-02 | **Current update:** 2026-12-09
 
 **Canonical scope:** the complete 40-module HIMS/HIS feature catalogue supplied by the product owner.  
 **Master program tracker:** [HeapCare.Doc #268](https://github.com/HeapCare/HeapCare.Doc/issues/268).  
@@ -62,7 +62,7 @@ This is a qualitative repository-backed snapshot, not a percentage-complete clai
 |---|---|---|
 | .NET/API foundation | Implemented foundation | Production hardening and feature completion |
 | Shared API client/developer platform | Implemented foundation | Contract and integration quality gates |
-| Tenant/hospital context | Partial | Approved facility hierarchy and access boundaries |
+| Tenant/hospital context | Partial | Option C target model approved; additive CareFacility / FacilitySite persistence and tenant-scoped registry merged. Site scope inheritance, patient-sharing and detailed operational policies remain subject to hospital/security/privacy approval |
 | OIDC/Keycloak | Partial | Identity lifecycle, policies and production decisions |
 | Memberships/scoped roles | Partial | Complete redesign and clinical/non-clinical authority |
 | Observability | Foundation exists | Trace gaps, alerting and operational acceptance |
@@ -70,16 +70,25 @@ This is a qualitative repository-backed snapshot, not a percentage-complete clai
 | Appointments/queue | Partial | Scheduling edge cases and integrated acceptance |
 | OPD encounter | Partial foundation | Doctor workspace, structured diagnosis, orders and complete clinical journey; patient history now includes a server-authorized minimal signed-note endpoint, with the UI merge and integrated Local rerun still pending |
 | Doctor identity/privileges | Authorization and Staff governance workspace merged; real-Keycloak Local acceptance passed | Complete onboarding UX and credential evidence SOP; hospital-approved governance/role policy, positive/negative end-to-end doctor journey and qualified clinical review |
-| Patient Chart | Partial | Longitudinal permission-aware record; metadata-only timeline exists, API #197 adds a minimized composite-authorized signed-note read, Web #164 UI is in final CI, and full integrated acceptance remains |
+| Patient Chart | Partial | Longitudinal permission-aware record; metadata timeline and minimized composite-authorized historical signed-note read are merged. Full longitudinal record and clinical workflow approvals remain |
 | IPD | OPD-linked request/approval API and doctor/coordinator UI merged; exact Local acceptance passed on the earlier merged refs | Bed states/readiness, bed lifecycle, nursing/MAR, safe assignment/transfer UX and discharge only after hospital policy |
 | OPD billing | Basic foundation | Patient ledger, payments/refunds and approved billing documents |
 | Pharmacy/LIS/RIS | Planned | Domain workflows and integrations |
 | Emergency/OT/ICU/blood bank | Planned | Dedicated clinical and operational requirements |
 | HR/payroll, patient app, AI, IoT | Not in core implementation | Optional/future increments |
-| Local automated QA | Nine-service real-Keycloak acceptance passed on merged IPD/governance refs; final newest-mainline run pending | Re-pin and repeat against API #197 + Web #164 mainline; hospital UAT/manual clinical acceptance and production DR remain separate |
+| Local automated QA | Nine-service real-Keycloak/PostgreSQL exact-head acceptance passed for FacilitySite administration and the Tenant/Hospital context correction; latest post-merge mainline run is in progress | Complete newest-mainline acceptance; hospital UAT/manual clinical acceptance, qualified accessibility review and production DR remain separate |
 | Production readiness | Not complete | Security, deployment, RTO/RPO, restore, monitoring and UAT |
 
 **Historical Phase 0 snapshot (superseded by the current checkpoint below):** earlier on 1 December 2026, seven PRs were open across API #184/#185, Web #154, Local #64/#65 and Doc #263/#265. Those foundation items have since been merged/closed and reconciled. The current review set is API #193, Web #158, Local #71 and Doc #271, all Ready for review; older stacked API #190 and Local #67 were closed as superseded. The current exact-ref IPD acceptance is green. Main branch protection remains unverified and must be checked by a repository administrator before merges.
+
+## Latest verified delivery checkpoint — 9 December 2026
+
+This checkpoint supplements the historical 2 December baseline below. The 40-module status remains **13 Partial, 25 Planned and 2 Deferred / optional across 108 atomic feature rows** as recorded in the current feature register. These counts are maturity labels, not a completion percentage.
+
+- **Facility / site model:** API #218 and #220, Web #298, Local #115 and #117 are merged. The additive CareFacility / FacilitySite compatibility model, tenant-owned physical-site registry, and first non-primary operating-facility association are implemented. Exact API/Web CI and Local real-Keycloak/PostgreSQL acceptance passed; Local post-merge mainline [#48263900335](https://github.com/HeapCare/HeapCare.Local/actions/runs/48263900335) passed. Existing HospitalId contracts remain intact. FacilitySite scope inheritance, patient sharing, primary-site reassignment and delete behavior were not enabled.
+- **Organization and operating context:** Web #299 and Local #118 are merged. The signed-in shell identifies Tenant as the active organization and separately names Hospital and Department. Exact Web CI [#48266677307](https://github.com/HeapCare/HeapCare.Web/actions/runs/48266677307) and Local nine-service real-Keycloak acceptance [#48266969097](https://github.com/HeapCare/HeapCare.Local/actions/runs/48266969097) passed. Web post-merge mainline [#48269165668](https://github.com/HeapCare/HeapCare.Web/actions/runs/48269165668) passed all jobs. Local post-merge mainline [#48269184824](https://github.com/HeapCare/HeapCare.Local/actions/runs/48269184824) passed its validation job; the full nine-service job remains in progress at this checkpoint.
+- **Repository governance:** GitHub branch objects report `protected: false` for `main` in HeapCare.Api, HeapCare.Web, HeapCare.Local and HeapCare.Doc. The connected integration cannot inspect organization/repository ruleset administration (HTTP 403), so the effective ruleset/bypass state is not verified. Repository administrators must enforce and verify required PR review, CI status checks, force-push/deletion restrictions and emergency bypass policy. Green CI and successful merges are not evidence of branch protection.
+- **Safety / approval boundaries:** No clinical role grants, FacilitySite scope inheritance, cross-hospital patient sharing, primary-site reassignment, IPD discharge policy or automatic billing side effects were introduced by these slices. Moderated hospital-user UAT, native assistive-technology testing, qualified WCAG 2.2 AA review, external finance/privacy review and production DR/go-live sign-offs remain separate gates.
 
 ## 5. Master delivery phases
 
