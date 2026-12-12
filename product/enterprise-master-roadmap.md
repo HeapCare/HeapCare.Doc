@@ -545,3 +545,26 @@ This checkpoint adds implementation and acceptance evidence after the 2 December
 - Therefore Web #304 / Local #123 are now fully mainline-verified, not merely exact-PR verified.
 - New follow-up **actual department worklist region busy state** is in validation: Web [#305](https://github.com/HeapCare/HeapCare.Web/pull/305) adds a named `Department worklist` region with `aria-busy` bound to the current queue-loading flag and a deferred-request test. Exact Web run [#48294012036](https://github.com/HeapCare/HeapCare.Web/actions/runs/48294012036) has passed Firefox 9/9 and WebKit 9/9; build/test is in Chromium E2E. Paired Local [#124](https://github.com/HeapCare/HeapCare.Local/pull/124) pins the exact Web commit; its real-Keycloak/PostgreSQL job is at 36/71 and validation at 7/12 at this checkpoint, with no failures reported.
 - The change remains accessibility-only; request parameters, queue data, patient identity, encounter/queue actions, scope, roles, permissions and clinical authority are unchanged. Feature maturity labels remain 108 rows / 13 Partial / 25 Planned / 2 Deferred or optional. Manual WCAG 2.2 AA and moderated hospital usability remain outstanding.
+
+
+## Latest verified delivery checkpoint — 12 December 2026
+
+This checkpoint supersedes the earlier 6–9 December operational status where newer verified evidence is available. It does not change the 40-module scope or maturity counts.
+
+### Merged and verified slices
+
+- **Appointment session reliability:** Web #312 merged as `011080fa148fc203227dd153d4834b07ac45617b`; Local #131 merged as `d5deba5c9173fb998050f8f99b1d51b03bbffc9b`. Exact Local acceptance [#48938274946](https://github.com/HeapCare/HeapCare.Local/actions/runs/48938274946) passed validation 13/13 and the full nine-service real-Keycloak/PostgreSQL workflow. Web post-merge mainline [#48938568587](https://github.com/HeapCare/HeapCare.Web/actions/runs/48938568587) passed all three jobs. Local post-merge mainline [#48939027416](https://github.com/HeapCare/HeapCare.Local/actions/runs/48939027416) also completed successfully: nine-service stack, real-Keycloak PKCE, six-role Firefox/WebKit baseline, PostgreSQL backup/restore, evidence upload and cleanup all passed.
+- **Read-only IPD bed-board announcements:** Web #313 merged as `0284c793d641ceddb5b28f67b3138399163c666d`; Local #133 merged as `4e1551f9a67ce85a4c40bde25dd242cb3d14ca68`. Web exact-head CI [#48938851894](https://github.com/HeapCare/HeapCare.Web/actions/runs/48938851894) passed build/test, Chromium E2E, Firefox and WebKit jobs. Local exact-source acceptance [#48939252712](https://github.com/HeapCare/HeapCare.Local/actions/runs/48939252712) passed both validation and the full nine-service workflow, including the read-only bed-board source guard, PostgreSQL backup/restore, real-Keycloak PKCE, authenticated six-role Firefox/WebKit baseline, evidence upload and cleanup.
+- **Post-merge checks still in progress at this checkpoint:** Web mainline [#48939913544](https://github.com/HeapCare/HeapCare.Web/actions/runs/48939913544) is running build/test/Chromium E2E and Firefox/WebKit accessibility smoke. Local mainline [#48939919266](https://github.com/HeapCare/HeapCare.Local/actions/runs/48939919266) is running validation and the nine-service full-stack replay. Do not record either mainline replay as passed until its final workflow conclusion is successful.
+
+### Scope and release boundaries
+
+- Appointment changes guard stale provider-slot responses and preserve keyboard focus while switching provider sessions. No appointment API, database, booking lifecycle, patient identity, role, permission or authorization behavior changed.
+- Bed-board changes only expose loading state on the existing authorized read-only occupancy region and politely announce the count. No patient/admission identity is displayed. An unoccupied bed is not necessarily cleaned, reserved, available or clinically ready.
+- No IPD read/admit/assign/transfer/cancel/discharge permission has been granted. Bed readiness, cleaning, reservation, placement, transfer, cancellation, discharge and billing hand-off policies remain hospital-approval gated.
+- TenantAdmin delegation, clinician diagnosis/e-prescription lifecycle, patient identity and patient-wise billing visibility, facility-site scope inheritance and cross-hospital patient sharing remain subject to their explicit decision/approval issues. No runtime behavior is to be inferred from draft proposals.
+- Manual native keyboard/screen-reader/OS testing and moderated hospital-user acceptance remain not run. Automated browser and real-Keycloak tests are regression evidence, not WCAG 2.2 AA conformance or hospital UAT.
+
+### Next execution gate
+
+Continue only policy-neutral UX, reliability and test work on already-approved behavior. Before starting approval-gated identity, clinical, billing-visibility or IPD mutations, obtain and record the corresponding product/security/hospital decision. Review the post-merge Web and Local mainline runs above before opening another implementation slice.
