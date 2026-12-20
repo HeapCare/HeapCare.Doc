@@ -11,6 +11,7 @@ HeapCare is an India-focused hospital information and management platform for ho
 - [Enterprise UI reference wireframes](product/design/enterprise-ui-reference-wireframes.md) — role-based sample workspaces and OPD-to-IPD journey diagrams.
 - [Master program tracker — issue #268](https://github.com/HeapCare/HeapCare.Doc/issues/268) — phase execution and feature-register reconciliation.
 - [40-module master feature register](product/feature-register.md) — initial module-level status and feature-ID convention.
+- [Feature-register traceability audit](qa/feature-register-audit-2026-12-20.md) — current 40-module/109-row invariant and HC-M36/M37 evidence-link check.
 - [Product Blueprint v1](product/blueprint-v1.md) — product intent, user roles, patient journey, capability map, organization/tenant model, MVP and execution sequence.
 - [Product vision and scope](product/vision-and-scope.md)
 - [MVP scope and non-goals](product/mvp-scope.md)
@@ -79,6 +80,8 @@ HeapCare is exclusively a hospital and healthcare systems product. Unrelated pro
 ## Contributing
 
 Use short-lived branches, focused commits, reviewable pull requests, automated tests and documentation updates. Follow [Engineering Standards](engineering/standards.md) and [Definition of Done](engineering/definition-of-done.md).
+
+For the documentation-only register guard, run `python3 tools/validate_feature_register.py` from the repository root.
 
 ## Operations and security
 
