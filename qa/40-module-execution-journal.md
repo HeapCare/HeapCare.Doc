@@ -41,8 +41,7 @@ This journal records repository-backed execution checkpoints. The feature regist
 
 ### Next execution tasks
 
-1. Open the Doc evidence update for review/merge after register validation and master-issue reconciliation.
-2. Capture post-merge Web mainline replay evidence for M14 and M20 when available.
-3. Add real-Keycloak/browser cross-hospital acceptance for the new M14/M20 workspaces before treating the slices as broader acceptance-ready.
-4. Update master issue #268 with this checkpoint while preserving historical context.
-5. Continue the next safe vertical slice only after the clinical, privacy, legal, commercial, and production approval gates remain explicit.
+1. Capture post-merge Web mainline replay evidence for M14 and M20 when available.
+2. Add real-Keycloak/browser cross-hospital acceptance for the new M14/M20 workspaces before treating the slices as broader acceptance-ready.
+3. Keep the master issue #268 aligned with each evidence checkpoint while preserving historical context.
+4. Continue the next safe vertical slice only after the clinical, privacy, legal, commercial, and production approval gates remain explicit.
