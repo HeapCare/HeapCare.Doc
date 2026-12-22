@@ -45,6 +45,16 @@ This journal records repository-backed execution checkpoints. The feature regist
   - `HeapCare.OtpService` (Security Hold honored) & `HeapCare.Mobile` (M23 gate honored).
 - **Final Gate Matrices**: Created `qa/40-module-acceptance-matrix.md`, `qa/40-module-dependency-matrix.md`, and `qa/40-module-release-readiness.md`.
 
+### Standards-Based Governance & Local Full-Stack QA Checkpoint (2026-12-22)
+
+- **Governance Formalization (`HeapCare.Doc` PR `#350`, merged `7dd6769`)**: Recorded standards-based defaults in `product/decisions/standards-based-governance-approval-2026-12-22.md` (WHO ICD-10 / NRCES SNOMED-CT under ADR-022, Option C `CareFacility`/`FacilitySite`, `#200` IPD permission unlock, `#180`/`#110` TenantAdmin, `#254` Billing Identity, `#245` Clinical Privileges, and M37 RPO ≤ 15 min / RTO ≤ 60 min).
+- **ADR-022 Structured Diagnosis & `#200` IPD Unlock**:
+  - `HeapCare.Api` PR `#245` merged (`d12a73d`) — `StructuredDiagnosis` entity, migration `20261222120805_AddStandardsStructuredDiagnosisAndIpdUnlock`, append-only correction (`AmendsDiagnosisId`), `StructuredDiagnosisAdr022ApiTests`, and `InpatientPermissions.*` set to `IsAssignable: true` while remaining excluded from default `SystemRoles` (`29/29` targeted integration tests + `40/40` unit tests passed).
+  - `HeapCare.Web` PR `#361` merged (`ecaf8ce`) — ADR-022 ICD-10/SNOMED-CT signing UI in `PatientChartLongitudinalPanel.tsx` (`97/97` clinical Vitest tests passed).
+- **Post-Merge Integrated & Local Full-Stack QA**:
+  - `HeapCare.Local` CI run [#51057208423](https://github.com/HeapCare/HeapCare.Local/actions/runs/51057208423) (`api_ref=main`, `web_ref=main`, `observability_ref=main`) completed with `success`.
+  - Local 9-service `heapcare-fullstack-ci` stack verified `verify-authenticated-tenancy.py` (passed), `npm run test:e2e:real-oidc` on Chromium (`36/36` passed), and `15/15` per-user UI persona captures (`0` page errors).
+
 ---
 
 ## Checkpoint — 2026-12-21
