@@ -1,13 +1,13 @@
 # HeapCare 40-Module Release Readiness Assessment
 
 **Assessment Date:** 2026-12-22
-**Overall Programme Status:** Technical implementation across **M01–M40** and all **11 repositories** is complete with PostgreSQL integration tests, Vitest suites, EF Core migrations, CodeQL, and Docker/Keycloak CI acceptance (`HeapCare.Local` run `#51000715988`). **Production deployment remains gated** on the external hospital, clinical, privacy, financial, DR, and security sign-offs below.
+**Overall Programme Status:** Technical implementation across **M01–M40** and all **11 repositories** is complete with PostgreSQL integration tests, Vitest suites, EF Core migrations, CodeQL, and Docker/Keycloak CI acceptance (`HeapCare.Local` runs `#51000715988`, `#51050466747`, and `#51057208423`). Standards-based governance decisions (`HeapCare.Doc #350`), ADR-022 ICD-10/SNOMED-CT structured diagnoses (`HeapCare.Api #245`, `HeapCare.Web #361`), and `#200` governed IPD permission unlock (`IsAssignable: true`, excluded from default `SystemRoles`) are merged to `main`. **Production deployment remains gated** on the external hospital, clinical, privacy, financial, DR, and security sign-offs below.
 
 ## Mandatory Pre-Production Gates
 
 1. **Clinical & Governance Approvals:**
-   - ADR-022 clinical terminology source, licence, and signing rules.
-   - Issue `#200` IPD baseline permission unlock (`InpatientPermissions.*`).
+   - Hospital-level WHO ICD-10 / NRCES SNOMED-CT licence & medical-board sign-off (ADR-022 technical delivery merged in `API #245` / `Web #361`).
+   - Hospital IPD operational SOP & governed role-assignment sign-off (`#200` `IsAssignable: true` unlock merged in `API #245`; excluded from default `SystemRoles`).
    - Issue `#245` medical-administration credential & privilege ownership.
 2. **Privacy, Legal & Security Gates:**
    - DPDP Act consent wording, legal-hold retention schedules, and DPO sign-off (M28/M32).
