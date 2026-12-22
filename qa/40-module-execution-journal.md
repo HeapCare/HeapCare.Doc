@@ -2,6 +2,51 @@
 
 This journal records repository-backed execution checkpoints. The feature register remains the authoritative module inventory; a module is not treated as complete unless its data/API/auth/UI/audit/test/negative/cross-scope/browser and approval evidence is present.
 
+## Checkpoint — 2026-12-22 (Wave 1 Complete)
+
+### Wave 1 Merged Deliverables
+
+- **M14 Pharmacy Complete**:
+  - `HeapCare.Api` PR `#237` merged to `main` (`9137e4d`) — prescription dispensing (full/partial), interventions, substitutions, batch/expiry inventory, FEFO allocation, returns/reversals, wastage, batch recall.
+  - `HeapCare.Web` PR `#353` merged to `main` (`7e76b41`) — `PharmacyWorkspace.tsx`, `workspaceRoutes.ts` (`"pharmacy"`), `App.tsx`, `heapcare.ts`.
+- **M20 Procurement & Inventory Complete**:
+  - `HeapCare.Api` PR `#238` merged to `main` (`740ec52`) — requisition approval, quotations/comparison, POs w/ maker-checker, GRNs/inspection, stock ledger, transfers, adjustments, write-offs, valuation.
+  - `HeapCare.Web` PR `#354` merged to `main` (`f4af60b`) — `ProcurementCompleteTabs.tsx`, `ProcurementRequisitionWorkspace.tsx`.
+- **M17 Billing & Revenue Cycle Complete**:
+  - `HeapCare.Api` PR `#239` merged to `main` (`566f204`) — OPD/IPD charge capture, patient deposits, multi-invoice payment allocation, maker-checker refunds/credit notes, shift reconciliation, department summary, billing identity minimization preserved.
+  - `HeapCare.Web` PR `#355` merged to `main` (`796d823`) — `BillingRevenueCyclePanels.tsx`, `BillingWorkspace.tsx`.
+- **M06 IPD / M08 Patient Chart / M09 Nursing & MAR**:
+  - `HeapCare.Api` PR `#240` merged to `main` (`da093d9`) — admission cancel/discharge, 6-state Bed operational lifecycle + ward occupancy + blocked-bed override audit, longitudinal chart (allergies, narrative problems w/ ADR-022 gate notice, med history), nursing census/assessments/care plans/tasks/flowsheets/SBAR handovers/MAR w/ mandatory `IdentityConfirmed`.
+  - `HeapCare.Web` PR `#356` merged to `main` (`687a5dd`) — `BedOperationalBoardPanel.tsx`, `PatientChartLongitudinalPanel.tsx`, `NursingMarWorkspace.tsx`.
+- **Shared Infrastructure (M36 / M37 / ApiClient / Caching)**:
+  - `HeapCare.Observability` PR `#19` merged to `main` (`195f307`) — `HeapCareSloMetrics`, `ObservabilityRedactor`, `HealthDiagnosticsBuilder`, `TraceActivityHelper` (`21/21` unit tests).
+  - `HeapCare.Database` PR `#10` merged to `main` (`6cfde20`) — `backup-encrypted.sh` (AES-256-CBC + HMAC-SHA256 Encrypt-then-MAC), `pitr-rehearsal.sh`, `dr-rpo-rto-runbook.md`.
+  - `HeapCare.ApiClient` PR `#7` merged to `main` (`49e63c5`) — `IdempotencyKeyHandler`, `PagedResponse<T>` (`32/32` unit tests).
+  - `HeapCare.Caching` PR `#8` merged to `main` (`870ed74`) — `TenantHospitalCacheKeyBuilder` (`15/15` unit tests).
+
+- **Wave 1 Real-Keycloak Full-Stack Acceptance (`HeapCare.Local`)**:
+  - Run [#51000715988](https://github.com/HeapCare/HeapCare.Local/actions/runs/51000715988) passed (`validate` + `Full nine-service Docker stack and API telemetry verification`) against `main` of `HeapCare.Api`, `HeapCare.Web`, and `HeapCare.Observability`.
+
+### Wave 2, Wave 3, Wave 4 & Site Deliverables (2026-12-22)
+
+- **Wave 2A (`M01/M02/M31/M32 + M21`)**:
+  - `HeapCare.Api` PR `#241` merged (`3db184b`) — entitlements w/ M22/M23/M38/M39 gate lock, break-glass, non-self access reviews, privacy consent & DSR, asset PM work orders, calibration & utility inspections (`14/14` integration + `40/40` unit tests).
+  - `HeapCare.Web` PR `#357` merged (`0ebeaba`) — `GovernanceAndFacilityOpsWorkspace.tsx` (`8/8` CI green).
+- **Wave 2B (`M07/M10/M11/M12/M13/M15/M16`)**:
+  - `HeapCare.Api` PR `#242` merged (`47f4161`) — LIS, RIS/PACS, Blood Bank crossmatch-before-issue, ED triage, OT WHO checklist gate, ICU flowsheets, Specialty sessions (`13/13` integration + `40/40` unit tests).
+  - `HeapCare.Web` PR `#358` merged (`7989b89`) — `DiagnosticsAcuteWorkspace.tsx` (`8/8` CI green).
+- **Wave 3 (`M18/M19/M26/M27/M28/M29/M33/M34/M35`)**:
+  - `HeapCare.Api` PR `#243` merged (`31419e2`) — Insurance/TPA, balanced GL journals, NABH quality, safety/CSSD, MLC/legal hold, live KPIs, SLA rules, auto-versioned templates, subscriptions (`13/13` integration + `40/40` unit tests).
+  - `HeapCare.Web` PR `#359` merged (`f35ae86`) — `Wave3OperationsWorkspace.tsx` (`8/8` CI green).
+- **Wave 4 (`M03/M04/M24/M25/M30` + Gated `M22/M23/M38/M39` + `HeapCare.Site`)**:
+  - `HeapCare.Site` PR `#19` merged (`c4a3832`) — `Features.razor` synced with 40-module catalogue.
+  - `HeapCare.Api` Wave 4 PR (`feat/w4-ecosystem-interoperability-gated`) — MPI two-person merge review, waitlist, consent-checked CRM/Telemedicine, ABDM/FHIR/HL7/DICOM queue, gate-locked M22/M23/M38/M39 (`13/13` integration + `40/40` unit tests).
+  - `HeapCare.Web` PR `#360` (`feat/w4-ecosystem-interoperability-gated`) — `Wave4EcosystemWorkspace.tsx`.
+  - `HeapCare.OtpService` (Security Hold honored) & `HeapCare.Mobile` (M23 gate honored).
+- **Final Gate Matrices**: Created `qa/40-module-acceptance-matrix.md`, `qa/40-module-dependency-matrix.md`, and `qa/40-module-release-readiness.md`.
+
+---
+
 ## Checkpoint — 2026-12-21
 
 ### Baseline
