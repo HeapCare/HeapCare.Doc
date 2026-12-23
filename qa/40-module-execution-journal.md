@@ -55,6 +55,14 @@ This journal records repository-backed execution checkpoints. The feature regist
   - `HeapCare.Local` CI run [#51057208423](https://github.com/HeapCare/HeapCare.Local/actions/runs/51057208423) (`api_ref=main`, `web_ref=main`, `observability_ref=main`) completed with `success`.
   - Local 9-service `heapcare-fullstack-ci` stack verified `verify-authenticated-tenancy.py` (passed), `npm run test:e2e:real-oidc` on Chromium (`36/36` passed), and `15/15` per-user UI persona captures (`0` page errors).
 
+### Final Implementation & Verification Drive (2026-12-23)
+
+- **`HeapCare.Api` PR `#246` (`8336276`) & `HeapCare.Web` PR `#363` (`8de7f4c`)**: Unified `HospitalAdmin` delegable permissions across `TenantRoleAdministrationService` and `TenantMembershipAdministrationService`, and restored `ClinicalUser` baseline in `real-keycloak-pkce.spec.ts`.
+- **`HeapCare.Local` PR `#158` (`5eabfc0`)**: Verified ADR-022 `ICD-10` / `SNOMED-CT` structured diagnoses, append-only correction, `FacilityViewer` `403`, cross-hospital `404` isolation, and `#200` IPD governed delegation in `verify-authenticated-tenancy.py` (`0` CI failures).
+- **M24 `HeapCare.OtpService` PR `#4` (`0e50bf6`)**: Implemented provider-neutral `HeapCare.OtpService.Core` (CSPRNG, keyed `HMACSHA256`, `FixedTimeEquals`, atomic consumption, rate-limiter, PII/code redaction, `OtpSecurityHoldOptions` active) with `5/5` security/concurrency tests passing.
+- **M23 `HeapCare.Mobile` PR `#5` (`a0e5a47`)**: Implemented `@heapcare/mobile-portal-sdk` (`MobileSessionManager`, `HeapCareMobilePortalClient`, DPDP consent & `409 ActivationGated` handling) with `tsc` + `3/3` Vitest tests passing.
+- **M40 & Feature Register Reconciliation**: Added `qa/m40-manual-hospital-acceptance-checklist.md` and reconciled `product/feature-register.md` and `qa/40-module-acceptance-matrix.md`.
+
 ---
 
 ## Checkpoint — 2026-12-21
