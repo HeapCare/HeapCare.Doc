@@ -1,5 +1,8 @@
 # HeapCare 40-Module Execution Journal
 
+
+> **Pre-commercial Product Owner baseline (2026-12-23):** HeapCare is currently a standalone software product with no registered legal entity, GSTIN, or hospital partner. Product-level engineering defaults are recorded separately from external approvals. See the [Pre-Commercial Governance Baseline](../product/governance/pre-commercial-governance-baseline-2026-12-23.md) and [Pre-Commercial Approval & Evidence Register](pre-commercial-approval-evidence-register-2026-12-23.md). Do not interpret Product Owner decisions as hospital, legal, clinical, licensing, tax, independent security, or accessibility approval.
+
 This journal records repository-backed execution checkpoints. The feature register remains the authoritative module inventory; a module is not treated as complete unless its data/API/auth/UI/audit/test/negative/cross-scope/browser and approval evidence is present.
 
 ## Checkpoint — 2026-12-22 (Wave 1 Complete)
