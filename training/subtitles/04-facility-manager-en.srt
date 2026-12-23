@@ -1,0 +1,34 @@
+1
+00:00:00,000 --> 00:00:07,835
+Chapter 1: Structural Management Role
+The Facility Manager maintains the physical structure of the hospital: departments, wards, rooms, and beds.
+
+2
+00:00:07,835 --> 00:00:13,716
+Chapter 2: Accessing Facility & Beds
+Sign in, select your Hospital, and open Hospital operations → Facility and beds.
+
+3
+00:00:13,716 --> 00:00:20,325
+Chapter 3: Departments, Wards, Rooms & Beds
+Add or update departments, configure ward capacities, and maintain room and bed records cleanly.
+
+4
+00:00:20,325 --> 00:00:25,558
+Chapter 4: Practical Structure Update
+Inspect existing departments and wards and confirm updates persist accurately.
+
+5
+00:00:25,558 --> 00:00:33,216
+Chapter 5: Strict Non-Clinical Boundary
+Facility Managers receive 403 Forbidden on patient search, clinical notes, billing, and audit routes.
+
+6
+00:00:33,216 --> 00:00:37,600
+Chapter 6: Daily Operations
+Keep ward and bed inventory accurate before morning admissions begin.
+
+7
+00:00:37,600 --> 00:00:44,996
+Chapter 7: Summary
+You can now manage hospital departments, wards, rooms, and beds without risking clinical data exposure.

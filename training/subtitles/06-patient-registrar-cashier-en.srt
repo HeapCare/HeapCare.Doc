@@ -1,0 +1,34 @@
+1
+00:00:00,000 --> 00:00:11,875
+Chapter 1: Front-Desk & Revenue Role
+The Patient Registrar and Billing Cashier manages patient registration, duplicate prevention, appointments, OPD queue tokens, invoicing, payments, and receipts.
+
+2
+00:00:11,875 --> 00:00:23,655
+Chapter 2: Login & Patient Desk Navigation
+Sign in as a registrar, select your Hospital and Working Department, and use Patient desk, Register a patient, Appointments, Arrival queue, and Billing and payments.
+
+3
+00:00:23,655 --> 00:00:41,623
+Chapter 3: Registration, Queue & Professional Billing
+Search by patient name or hospital MRN before registering to avoid duplicates. Issue OPD queue tokens, select billable services, generate a professional Invoice, collect payment via Cash, UPI, Card, or Bank Transfer, and print the Payment Receipt.
+
+4
+00:00:41,623 --> 00:00:51,464
+Chapter 4: Practical End-to-End Arrival to Receipt
+Follow the three-step reception journey from patient lookup to queue check-in, then open Billing and payments to issue an invoice and verify the settled balance.
+
+5
+00:00:51,464 --> 00:01:02,913
+Chapter 5: Common Mistakes & Identity Boundaries
+Always verify department selection before loading visits. Billing views minimize patient identity to authorized name and hospital MRN only and never expose clinical notes.
+
+6
+00:01:02,913 --> 00:01:10,587
+Chapter 6: Daily Front-Desk Routine
+Load your daily collection summary at shift close, reconcile cash and UPI totals, and sign out securely.
+
+7
+00:01:10,587 --> 00:01:17,739
+Chapter 7: Summary
+You are ready to run patient registration, scheduling, OPD queuing, and billing settlement accurately.

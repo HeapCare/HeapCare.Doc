@@ -1,0 +1,1346 @@
+[
+  {
+    "moduleId": "00-product-overview",
+    "language": "en",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/00-product-overview-en.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/00-product-overview-en.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 134.16,
+    "sizeBytes": 2561823,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "Chapter 1: Introduction to HeapCare",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "Chapter 2: Signing In & Workspace Navigation",
+        "timestamp": "00:24"
+      },
+      {
+        "chapter": 3,
+        "title": "Chapter 3: How All 40 Modules Work Together",
+        "timestamp": "00:47"
+      },
+      {
+        "chapter": 4,
+        "title": "Chapter 4: End-to-End Hospital Coordination",
+        "timestamp": "01:11"
+      },
+      {
+        "chapter": 5,
+        "title": "Chapter 5: Common Mistakes & Troubleshooting",
+        "timestamp": "01:34"
+      },
+      {
+        "chapter": 6,
+        "title": "Chapter 6: Daily Operational Guidance",
+        "timestamp": "01:47"
+      },
+      {
+        "chapter": 7,
+        "title": "Chapter 7: Summary",
+        "timestamp": "02:00"
+      }
+    ]
+  },
+  {
+    "moduleId": "00-product-overview",
+    "language": "hi",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/00-product-overview-hi.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/00-product-overview-hi.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 104.96,
+    "sizeBytes": 1976205,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "अध्याय 1: हीपकेयर का परिचय",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "अध्याय 2: लॉगिन और मुख्य नेविगेशन",
+        "timestamp": "00:18"
+      },
+      {
+        "chapter": 3,
+        "title": "अध्याय 3: सभी 40 मॉड्यूल कैसे साथ काम करते हैं",
+        "timestamp": "00:37"
+      },
+      {
+        "chapter": 4,
+        "title": "अध्याय 4: अस्पताल में एंड-टू-एंड समन्वय",
+        "timestamp": "00:55"
+      },
+      {
+        "chapter": 5,
+        "title": "अध्याय 5: सामान्य गलतियां और समाधान",
+        "timestamp": "01:13"
+      },
+      {
+        "chapter": 6,
+        "title": "अध्याय 6: दैनिक कार्य दिशानिर्देश",
+        "timestamp": "01:25"
+      },
+      {
+        "chapter": 7,
+        "title": "अध्याय 7: सारांश",
+        "timestamp": "01:34"
+      }
+    ]
+  },
+  {
+    "moduleId": "02-tenant-admin",
+    "language": "en",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/02-tenant-admin-en.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/02-tenant-admin-en.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 55.41,
+    "sizeBytes": 1132208,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "Chapter 1: Role & Organization Scope",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "Chapter 2: Login & Context",
+        "timestamp": "00:11"
+      },
+      {
+        "chapter": 3,
+        "title": "Chapter 3: Sites, Invitations & Scoped Roles",
+        "timestamp": "00:18"
+      },
+      {
+        "chapter": 4,
+        "title": "Chapter 4: Practical Staff Invitation Scenario",
+        "timestamp": "00:28"
+      },
+      {
+        "chapter": 5,
+        "title": "Chapter 5: Security Boundaries",
+        "timestamp": "00:34"
+      },
+      {
+        "chapter": 6,
+        "title": "Chapter 6: Daily Operations",
+        "timestamp": "00:45"
+      },
+      {
+        "chapter": 7,
+        "title": "Chapter 7: Summary",
+        "timestamp": "00:50"
+      }
+    ]
+  },
+  {
+    "moduleId": "01-platform-operator",
+    "language": "en",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/01-platform-operator-en.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/01-platform-operator-en.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 65.66,
+    "sizeBytes": 1433100,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "Chapter 1: Role & Control-Plane Scope",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "Chapter 2: Login & Platform Navigation",
+        "timestamp": "00:12"
+      },
+      {
+        "chapter": 3,
+        "title": "Chapter 3: Tenant Lifecycle & Entitlements",
+        "timestamp": "00:23"
+      },
+      {
+        "chapter": 4,
+        "title": "Chapter 4: Practical Provisioning Scenario",
+        "timestamp": "00:38"
+      },
+      {
+        "chapter": 5,
+        "title": "Chapter 5: Common Mistakes & Boundaries",
+        "timestamp": "00:44"
+      },
+      {
+        "chapter": 6,
+        "title": "Chapter 6: Daily Operations",
+        "timestamp": "00:51"
+      },
+      {
+        "chapter": 7,
+        "title": "Chapter 7: Summary",
+        "timestamp": "00:59"
+      }
+    ]
+  },
+  {
+    "moduleId": "00b-admin-onboarding",
+    "language": "en",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/00b-admin-onboarding-en.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/00b-admin-onboarding-en.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 85.8,
+    "sizeBytes": 1690837,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "Chapter 1: Onboarding Scope & Responsibilities",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "Chapter 2: Login & Organization Context",
+        "timestamp": "00:13"
+      },
+      {
+        "chapter": 3,
+        "title": "Chapter 3: Facility Structure, Invitations & Roles",
+        "timestamp": "00:26"
+      },
+      {
+        "chapter": 4,
+        "title": "Chapter 4: End-to-End Hospital Readiness Scenario",
+        "timestamp": "00:43"
+      },
+      {
+        "chapter": 5,
+        "title": "Chapter 5: Common Setup Mistakes",
+        "timestamp": "00:57"
+      },
+      {
+        "chapter": 6,
+        "title": "Chapter 6: Daily Governance Checklist",
+        "timestamp": "01:08"
+      },
+      {
+        "chapter": 7,
+        "title": "Chapter 7: Summary",
+        "timestamp": "01:16"
+      }
+    ]
+  },
+  {
+    "moduleId": "02-tenant-admin",
+    "language": "hi",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/02-tenant-admin-hi.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/02-tenant-admin-hi.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 49.9,
+    "sizeBytes": 982149,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "अध्याय 1: भूमिका और संगठन कार्यक्षेत्र",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "अध्याय 2: लॉगिन और संदर्भ",
+        "timestamp": "00:09"
+      },
+      {
+        "chapter": 3,
+        "title": "अध्याय 3: साइट, आमंत्रण और भूमिकाएं",
+        "timestamp": "00:16"
+      },
+      {
+        "chapter": 4,
+        "title": "अध्याय 4: स्टाफ आमंत्रण का व्यावहारिक उदाहरण",
+        "timestamp": "00:24"
+      },
+      {
+        "chapter": 5,
+        "title": "अध्याय 5: सुरक्षा सीमाएं",
+        "timestamp": "00:30"
+      },
+      {
+        "chapter": 6,
+        "title": "अध्याय 6: दैनिक कार्य",
+        "timestamp": "00:38"
+      },
+      {
+        "chapter": 7,
+        "title": "अध्याय 7: सारांश",
+        "timestamp": "00:44"
+      }
+    ]
+  },
+  {
+    "moduleId": "01-platform-operator",
+    "language": "hi",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/01-platform-operator-hi.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/01-platform-operator-hi.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 56,
+    "sizeBytes": 1200896,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "अध्याय 1: भूमिका और कार्यक्षेत्र",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "अध्याय 2: लॉगिन और नेविगेशन",
+        "timestamp": "00:10"
+      },
+      {
+        "chapter": 3,
+        "title": "अध्याय 3: टेनेंट लाइफसाइकिल और अधिकार",
+        "timestamp": "00:19"
+      },
+      {
+        "chapter": 4,
+        "title": "अध्याय 4: व्यावहारिक टेनेंट सेटअप",
+        "timestamp": "00:30"
+      },
+      {
+        "chapter": 5,
+        "title": "अध्याय 5: सामान्य गलतियां और सीमाएं",
+        "timestamp": "00:36"
+      },
+      {
+        "chapter": 6,
+        "title": "अध्याय 6: दैनिक संचालन",
+        "timestamp": "00:43"
+      },
+      {
+        "chapter": 7,
+        "title": "अध्याय 7: सारांश",
+        "timestamp": "00:50"
+      }
+    ]
+  },
+  {
+    "moduleId": "00b-admin-onboarding",
+    "language": "hi",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/00b-admin-onboarding-hi.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/00b-admin-onboarding-hi.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 71.34,
+    "sizeBytes": 1365975,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "अध्याय 1: ऑनबोर्डिंग का उद्देश्य और जिम्मेदारियां",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "अध्याय 2: लॉगिन और संगठन संदर्भ",
+        "timestamp": "00:11"
+      },
+      {
+        "chapter": 3,
+        "title": "अध्याय 3: विभाग, वार्ड, स्टाफ आमंत्रण और भूमिकाएं",
+        "timestamp": "00:22"
+      },
+      {
+        "chapter": 4,
+        "title": "अध्याय 4: प्रारंभिक सेटअप का व्यावहारिक उदाहरण",
+        "timestamp": "00:35"
+      },
+      {
+        "chapter": 5,
+        "title": "अध्याय 5: सेटअप की सामान्य गलतियां",
+        "timestamp": "00:46"
+      },
+      {
+        "chapter": 6,
+        "title": "अध्याय 6: दैनिक प्रशासनिक जांच",
+        "timestamp": "00:56"
+      },
+      {
+        "chapter": 7,
+        "title": "अध्याय 7: सारांश",
+        "timestamp": "01:03"
+      }
+    ]
+  },
+  {
+    "moduleId": "05-facility-viewer",
+    "language": "en",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/05-facility-viewer-en.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/05-facility-viewer-en.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 40.12,
+    "sizeBytes": 818460,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "Chapter 1: Read-Only Audit Role",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "Chapter 2: Login & Dashboard",
+        "timestamp": "00:07"
+      },
+      {
+        "chapter": 3,
+        "title": "Chapter 3: What Is Visible & What Is Restricted",
+        "timestamp": "00:11"
+      },
+      {
+        "chapter": 4,
+        "title": "Chapter 4: Practical Inspection Walkthrough",
+        "timestamp": "00:20"
+      },
+      {
+        "chapter": 5,
+        "title": "Chapter 5: Understanding 403 Restrictions",
+        "timestamp": "00:24"
+      },
+      {
+        "chapter": 6,
+        "title": "Chapter 6: Daily Review Routine",
+        "timestamp": "00:32"
+      },
+      {
+        "chapter": 7,
+        "title": "Chapter 7: Summary",
+        "timestamp": "00:35"
+      }
+    ]
+  },
+  {
+    "moduleId": "04-facility-manager",
+    "language": "en",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/04-facility-manager-en.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/04-facility-manager-en.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 46.12,
+    "sizeBytes": 933415,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "Chapter 1: Structural Management Role",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "Chapter 2: Accessing Facility & Beds",
+        "timestamp": "00:07"
+      },
+      {
+        "chapter": 3,
+        "title": "Chapter 3: Departments, Wards, Rooms & Beds",
+        "timestamp": "00:13"
+      },
+      {
+        "chapter": 4,
+        "title": "Chapter 4: Practical Structure Update",
+        "timestamp": "00:20"
+      },
+      {
+        "chapter": 5,
+        "title": "Chapter 5: Strict Non-Clinical Boundary",
+        "timestamp": "00:25"
+      },
+      {
+        "chapter": 6,
+        "title": "Chapter 6: Daily Operations",
+        "timestamp": "00:33"
+      },
+      {
+        "chapter": 7,
+        "title": "Chapter 7: Summary",
+        "timestamp": "00:37"
+      }
+    ]
+  },
+  {
+    "moduleId": "03-hospital-admin",
+    "language": "en",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/03-hospital-admin-en.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/03-hospital-admin-en.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 64.24,
+    "sizeBytes": 1282623,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "Chapter 1: Hospital Administration Scope",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "Chapter 2: Login & Hospital Navigation",
+        "timestamp": "00:14"
+      },
+      {
+        "chapter": 3,
+        "title": "Chapter 3: Custom Roles, Assets, Security & Quality",
+        "timestamp": "00:20"
+      },
+      {
+        "chapter": 4,
+        "title": "Chapter 4: Practical Role Delegation Scenario",
+        "timestamp": "00:33"
+      },
+      {
+        "chapter": 5,
+        "title": "Chapter 5: Separation of Duties",
+        "timestamp": "00:41"
+      },
+      {
+        "chapter": 6,
+        "title": "Chapter 6: Daily Hospital Oversight",
+        "timestamp": "00:48"
+      },
+      {
+        "chapter": 7,
+        "title": "Chapter 7: Summary",
+        "timestamp": "00:55"
+      }
+    ]
+  },
+  {
+    "moduleId": "06-patient-registrar-cashier",
+    "language": "en",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/06-patient-registrar-cashier-en.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/06-patient-registrar-cashier-en.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 78.96,
+    "sizeBytes": 1757947,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "Chapter 1: Front-Desk & Revenue Role",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "Chapter 2: Login & Patient Desk Navigation",
+        "timestamp": "00:11"
+      },
+      {
+        "chapter": 3,
+        "title": "Chapter 3: Registration, Queue & Professional Billing",
+        "timestamp": "00:23"
+      },
+      {
+        "chapter": 4,
+        "title": "Chapter 4: Practical End-to-End Arrival to Receipt",
+        "timestamp": "00:41"
+      },
+      {
+        "chapter": 5,
+        "title": "Chapter 5: Common Mistakes & Identity Boundaries",
+        "timestamp": "00:51"
+      },
+      {
+        "chapter": 6,
+        "title": "Chapter 6: Daily Front-Desk Routine",
+        "timestamp": "01:02"
+      },
+      {
+        "chapter": 7,
+        "title": "Chapter 7: Summary",
+        "timestamp": "01:10"
+      }
+    ]
+  },
+  {
+    "moduleId": "05-facility-viewer",
+    "language": "hi",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/05-facility-viewer-hi.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/05-facility-viewer-hi.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 41.84,
+    "sizeBytes": 817088,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "अध्याय 1: केवल-पठन ऑडिट भूमिका",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "अध्याय 2: लॉगिन और डैशबोर्ड",
+        "timestamp": "00:07"
+      },
+      {
+        "chapter": 3,
+        "title": "अध्याय 3: क्या दिखता है और क्या प्रतिबंधित है",
+        "timestamp": "00:12"
+      },
+      {
+        "chapter": 4,
+        "title": "अध्याय 4: व्यावहारिक निरीक्षण",
+        "timestamp": "00:20"
+      },
+      {
+        "chapter": 5,
+        "title": "अध्याय 5: प्रतिबंधों को समझना",
+        "timestamp": "00:23"
+      },
+      {
+        "chapter": 6,
+        "title": "अध्याय 6: दैनिक समीक्षा",
+        "timestamp": "00:31"
+      },
+      {
+        "chapter": 7,
+        "title": "अध्याय 7: सारांश",
+        "timestamp": "00:35"
+      }
+    ]
+  },
+  {
+    "moduleId": "04-facility-manager",
+    "language": "hi",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/04-facility-manager-hi.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/04-facility-manager-hi.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 41.79,
+    "sizeBytes": 846504,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "अध्याय 1: संरचना प्रबंधन भूमिका",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "अध्याय 2: लॉगिन और नेविगेशन",
+        "timestamp": "00:07"
+      },
+      {
+        "chapter": 3,
+        "title": "अध्याय 3: विभाग, वार्ड, कमरे और बेड",
+        "timestamp": "00:11"
+      },
+      {
+        "chapter": 4,
+        "title": "अध्याय 4: व्यावहारिक संरचना अपडेट",
+        "timestamp": "00:17"
+      },
+      {
+        "chapter": 5,
+        "title": "अध्याय 5: स्पष्ट कार्य सीमा",
+        "timestamp": "00:24"
+      },
+      {
+        "chapter": 6,
+        "title": "अध्याय 6: दैनिक कार्य",
+        "timestamp": "00:30"
+      },
+      {
+        "chapter": 7,
+        "title": "अध्याय 7: सारांश",
+        "timestamp": "00:35"
+      }
+    ]
+  },
+  {
+    "moduleId": "03-hospital-admin",
+    "language": "hi",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/03-hospital-admin-hi.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/03-hospital-admin-hi.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 57.48,
+    "sizeBytes": 1135807,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "अध्याय 1: अस्पताल प्रशासन की भूमिका",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "अध्याय 2: लॉगिन और नेविगेशन",
+        "timestamp": "00:12"
+      },
+      {
+        "chapter": 3,
+        "title": "अध्याय 3: कस्टम रोल, एसेट्स, सुरक्षा और गुणवत्ता",
+        "timestamp": "00:18"
+      },
+      {
+        "chapter": 4,
+        "title": "अध्याय 4: कस्टम रोल देने का उदाहरण",
+        "timestamp": "00:30"
+      },
+      {
+        "chapter": 5,
+        "title": "अध्याय 5: अधिकारों का पृथक्करण",
+        "timestamp": "00:37"
+      },
+      {
+        "chapter": 6,
+        "title": "अध्याय 6: दैनिक निगरानी",
+        "timestamp": "00:44"
+      },
+      {
+        "chapter": 7,
+        "title": "अध्याय 7: सारांश",
+        "timestamp": "00:51"
+      }
+    ]
+  },
+  {
+    "moduleId": "06-patient-registrar-cashier",
+    "language": "hi",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/06-patient-registrar-cashier-hi.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/06-patient-registrar-cashier-hi.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 65.86,
+    "sizeBytes": 1560108,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "अध्याय 1: फ्रंट-डेस्क और बिलिंग भूमिका",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "अध्याय 2: लॉगिन और पेशेंट डेस्क नेविगेशन",
+        "timestamp": "00:10"
+      },
+      {
+        "chapter": 3,
+        "title": "अध्याय 3: रजिस्ट्रेशन, कतार और बिलिंग प्रक्रिया",
+        "timestamp": "00:21"
+      },
+      {
+        "chapter": 4,
+        "title": "अध्याय 4: मरीज आगमन से रसीद तक का पूरा उदाहरण",
+        "timestamp": "00:35"
+      },
+      {
+        "chapter": 5,
+        "title": "अध्याय 5: सामान्य गलतियां और गोपनीयता सीमा",
+        "timestamp": "00:44"
+      },
+      {
+        "chapter": 6,
+        "title": "अध्याय 6: दैनिक फ्रंट-डेस्क कार्य",
+        "timestamp": "00:52"
+      },
+      {
+        "chapter": 7,
+        "title": "अध्याय 7: सारांश",
+        "timestamp": "00:59"
+      }
+    ]
+  },
+  {
+    "moduleId": "09-nursing-mar",
+    "language": "en",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/09-nursing-mar-en.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/09-nursing-mar-en.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 55.84,
+    "sizeBytes": 1125560,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "Chapter 1: Ward Nursing & Medication Safety",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "Chapter 2: Opening the Nursing Workspace",
+        "timestamp": "00:12"
+      },
+      {
+        "chapter": 3,
+        "title": "Chapter 3: Assessments, Vitals, SBAR & Identity-Confirmed MAR",
+        "timestamp": "00:19"
+      },
+      {
+        "chapter": 4,
+        "title": "Chapter 4: Practical Ward Shift Scenario",
+        "timestamp": "00:32"
+      },
+      {
+        "chapter": 5,
+        "title": "Chapter 5: Common Mistakes & Restrictions",
+        "timestamp": "00:37"
+      },
+      {
+        "chapter": 6,
+        "title": "Chapter 6: Daily Shift Handover Routine",
+        "timestamp": "00:45"
+      },
+      {
+        "chapter": 7,
+        "title": "Chapter 7: Summary",
+        "timestamp": "00:50"
+      }
+    ]
+  },
+  {
+    "moduleId": "08-ipd-coordinator",
+    "language": "en",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/08-ipd-coordinator-en.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/08-ipd-coordinator-en.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 59.02,
+    "sizeBytes": 1184014,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "Chapter 1: Dual-Control Inpatient Governance",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "Chapter 2: Navigating Admission Decisions & Bed Board",
+        "timestamp": "00:09"
+      },
+      {
+        "chapter": 3,
+        "title": "Chapter 3: 6-State Bed Lifecycle & Overrides",
+        "timestamp": "00:16"
+      },
+      {
+        "chapter": 4,
+        "title": "Chapter 4: End-to-End Admission Scenario",
+        "timestamp": "00:29"
+      },
+      {
+        "chapter": 5,
+        "title": "Chapter 5: Common Mistakes & Restrictions",
+        "timestamp": "00:38"
+      },
+      {
+        "chapter": 6,
+        "title": "Chapter 6: Daily Bed-Board Routine",
+        "timestamp": "00:48"
+      },
+      {
+        "chapter": 7,
+        "title": "Chapter 7: Summary",
+        "timestamp": "00:54"
+      }
+    ]
+  },
+  {
+    "moduleId": "10-pharmacist",
+    "language": "en",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/10-pharmacist-en.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/10-pharmacist-en.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 57.7,
+    "sizeBytes": 1195309,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "Chapter 1: Pharmacy Role & Medication Lifecycle",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "Chapter 2: Opening the Pharmacy Workspace",
+        "timestamp": "00:15"
+      },
+      {
+        "chapter": 3,
+        "title": "Chapter 3: Hand-Off Acknowledgement, FEFO & Dispensing",
+        "timestamp": "00:20"
+      },
+      {
+        "chapter": 4,
+        "title": "Chapter 4: Practical Dispensing & Batch Recall",
+        "timestamp": "00:32"
+      },
+      {
+        "chapter": 5,
+        "title": "Chapter 5: Common Mistakes & Restrictions",
+        "timestamp": "00:38"
+      },
+      {
+        "chapter": 6,
+        "title": "Chapter 6: Daily Pharmacy Routine",
+        "timestamp": "00:45"
+      },
+      {
+        "chapter": 7,
+        "title": "Chapter 7: Summary",
+        "timestamp": "00:51"
+      }
+    ]
+  },
+  {
+    "moduleId": "07-doctor-clinical-user",
+    "language": "en",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/07-doctor-clinical-user-en.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/07-doctor-clinical-user-en.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 78.84,
+    "sizeBytes": 1525228,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "Chapter 1: Clinical Care & Privilege Governance",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "Chapter 2: Login & Clinical Worklist",
+        "timestamp": "00:16"
+      },
+      {
+        "chapter": 3,
+        "title": "Chapter 3: Identity Confirmation, Charting, Diagnosis & e-Rx",
+        "timestamp": "00:28"
+      },
+      {
+        "chapter": 4,
+        "title": "Chapter 4: Practical Consultation Workflow",
+        "timestamp": "00:45"
+      },
+      {
+        "chapter": 5,
+        "title": "Chapter 5: Common Clinical Mistakes & Restrictions",
+        "timestamp": "00:55"
+      },
+      {
+        "chapter": 6,
+        "title": "Chapter 6: Daily Clinical Routine",
+        "timestamp": "01:06"
+      },
+      {
+        "chapter": 7,
+        "title": "Chapter 7: Summary",
+        "timestamp": "01:12"
+      }
+    ]
+  },
+  {
+    "moduleId": "08-ipd-coordinator",
+    "language": "hi",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/08-ipd-coordinator-hi.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/08-ipd-coordinator-hi.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 50.19,
+    "sizeBytes": 999726,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "अध्याय 1: दोहरे नियंत्रण वाला आईपीडी प्रबंधन",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "अध्याय 2: एडमिशन और बेड बोर्ड नेविगेशन",
+        "timestamp": "00:07"
+      },
+      {
+        "chapter": 3,
+        "title": "अध्याय 3: बेड की 6 स्थितियां और ओवरराइड नियम",
+        "timestamp": "00:13"
+      },
+      {
+        "chapter": 4,
+        "title": "अध्याय 4: भर्ती से बेड आवंटन तक का उदाहरण",
+        "timestamp": "00:25"
+      },
+      {
+        "chapter": 5,
+        "title": "अध्याय 5: सामान्य गलतियां और सीमाएं",
+        "timestamp": "00:31"
+      },
+      {
+        "chapter": 6,
+        "title": "अध्याय 6: दैनिक बेड बोर्ड कार्य",
+        "timestamp": "00:40"
+      },
+      {
+        "chapter": 7,
+        "title": "अध्याय 7: सारांश",
+        "timestamp": "00:45"
+      }
+    ]
+  },
+  {
+    "moduleId": "10-pharmacist",
+    "language": "hi",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/10-pharmacist-hi.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/10-pharmacist-hi.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 51.76,
+    "sizeBytes": 1013294,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "अध्याय 1: फार्मासिस्ट की भूमिका",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "अध्याय 2: फार्मेसी वर्कस्पेस खोलना",
+        "timestamp": "00:12"
+      },
+      {
+        "chapter": 3,
+        "title": "अध्याय 3: हैंड-ऑफ स्वीकृति, एफईएफओ और वितरण",
+        "timestamp": "00:17"
+      },
+      {
+        "chapter": 4,
+        "title": "अध्याय 4: दवा वितरण और बैच रिकॉल उदाहरण",
+        "timestamp": "00:26"
+      },
+      {
+        "chapter": 5,
+        "title": "अध्याय 5: सामान्य गलतियां और सीमाएं",
+        "timestamp": "00:33"
+      },
+      {
+        "chapter": 6,
+        "title": "अध्याय 6: दैनिक फार्मेसी कार्य",
+        "timestamp": "00:40"
+      },
+      {
+        "chapter": 7,
+        "title": "अध्याय 7: सारांश",
+        "timestamp": "00:46"
+      }
+    ]
+  },
+  {
+    "moduleId": "09-nursing-mar",
+    "language": "hi",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/09-nursing-mar-hi.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/09-nursing-mar-hi.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 54.3,
+    "sizeBytes": 1092900,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "अध्याय 1: वार्ड नर्सिंग और दवा सुरक्षा",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "अध्याय 2: नर्सिंग वर्कस्पेस खोलना",
+        "timestamp": "00:10"
+      },
+      {
+        "chapter": 3,
+        "title": "अध्याय 3: वाइटल्स, एसबार और पहचान-पुष्ट एमएआर",
+        "timestamp": "00:16"
+      },
+      {
+        "chapter": 4,
+        "title": "अध्याय 4: वार्ड शिफ्ट का व्यावहारिक उदाहरण",
+        "timestamp": "00:26"
+      },
+      {
+        "chapter": 5,
+        "title": "अध्याय 5: सामान्य गलतियां और सीमाएं",
+        "timestamp": "00:34"
+      },
+      {
+        "chapter": 6,
+        "title": "अध्याय 6: दैनिक शिफ्ट कार्य",
+        "timestamp": "00:43"
+      },
+      {
+        "chapter": 7,
+        "title": "अध्याय 7: सारांश",
+        "timestamp": "00:49"
+      }
+    ]
+  },
+  {
+    "moduleId": "07-doctor-clinical-user",
+    "language": "hi",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/07-doctor-clinical-user-hi.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/07-doctor-clinical-user-hi.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 69.71,
+    "sizeBytes": 1348724,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "अध्याय 1: क्लिनिकल देखभाल और अधिकार नियम",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "अध्याय 2: लॉगिन और क्लिनिकल वर्कलिस्ट",
+        "timestamp": "00:15"
+      },
+      {
+        "chapter": 3,
+        "title": "अध्याय 3: पहचान पुष्टि, चार्टिंग, डायग्नोसिस और ई-प्रिस्क्रिप्शन",
+        "timestamp": "00:26"
+      },
+      {
+        "chapter": 4,
+        "title": "अध्याय 4: व्यावहारिक ओपीडी परामर्श",
+        "timestamp": "00:40"
+      },
+      {
+        "chapter": 5,
+        "title": "अध्याय 5: सामान्य गलतियां और सीमाएं",
+        "timestamp": "00:48"
+      },
+      {
+        "chapter": 6,
+        "title": "अध्याय 6: दैनिक क्लिनिकल दिनचर्या",
+        "timestamp": "00:58"
+      },
+      {
+        "chapter": 7,
+        "title": "अध्याय 7: सारांश",
+        "timestamp": "01:04"
+      }
+    ]
+  },
+  {
+    "moduleId": "11-diagnostics-acute-care",
+    "language": "en",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/11-diagnostics-acute-care-en.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/11-diagnostics-acute-care-en.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 64.9,
+    "sizeBytes": 1305004,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "Chapter 1: Clinical Support & Safety-Gated Care",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "Chapter 2: Navigating Diagnostics & Acute Care",
+        "timestamp": "00:12"
+      },
+      {
+        "chapter": 3,
+        "title": "Chapter 3: Immutable Reports & Mandatory Safety Gates",
+        "timestamp": "00:18"
+      },
+      {
+        "chapter": 4,
+        "title": "Chapter 4: Practical Safety-Gate Walkthrough",
+        "timestamp": "00:36"
+      },
+      {
+        "chapter": 5,
+        "title": "Chapter 5: Common Mistakes",
+        "timestamp": "00:44"
+      },
+      {
+        "chapter": 6,
+        "title": "Chapter 6: Daily Operational Guidance",
+        "timestamp": "00:53"
+      },
+      {
+        "chapter": 7,
+        "title": "Chapter 7: Summary",
+        "timestamp": "00:59"
+      }
+    ]
+  },
+  {
+    "moduleId": "12-procurement-assets-finance",
+    "language": "en",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/12-procurement-assets-finance-en.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/12-procurement-assets-finance-en.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 66.55,
+    "sizeBytes": 1330560,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "Chapter 1: Supply Chain, Equipment & Accounting",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "Chapter 2: Login & Operations Navigation",
+        "timestamp": "00:12"
+      },
+      {
+        "chapter": 3,
+        "title": "Chapter 3: Requisitions, Maker-Checker POs, GRN, Claims & GL",
+        "timestamp": "00:21"
+      },
+      {
+        "chapter": 4,
+        "title": "Chapter 4: End-to-End Procurement & Finance Scenario",
+        "timestamp": "00:39"
+      },
+      {
+        "chapter": 5,
+        "title": "Chapter 5: Common Mistakes",
+        "timestamp": "00:46"
+      },
+      {
+        "chapter": 6,
+        "title": "Chapter 6: Daily Operations",
+        "timestamp": "00:53"
+      },
+      {
+        "chapter": 7,
+        "title": "Chapter 7: Summary",
+        "timestamp": "00:59"
+      }
+    ]
+  },
+  {
+    "moduleId": "12-procurement-assets-finance",
+    "language": "hi",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/12-procurement-assets-finance-hi.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/12-procurement-assets-finance-hi.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 53,
+    "sizeBytes": 1070338,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "अध्याय 1: सप्लाई चेन, उपकरण और लेखा भूमिका",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "अध्याय 2: लॉगिन और नेविगेशन",
+        "timestamp": "00:09"
+      },
+      {
+        "chapter": 3,
+        "title": "अध्याय 3: मांग, पीओ, जीआरएन, क्लेम और जीएल",
+        "timestamp": "00:15"
+      },
+      {
+        "chapter": 4,
+        "title": "अध्याय 4: प्रोक्योरमेंट से लेखा तक का उदाहरण",
+        "timestamp": "00:27"
+      },
+      {
+        "chapter": 5,
+        "title": "अध्याय 5: सामान्य गलतियां",
+        "timestamp": "00:33"
+      },
+      {
+        "chapter": 6,
+        "title": "अध्याय 6: दैनिक कार्य",
+        "timestamp": "00:39"
+      },
+      {
+        "chapter": 7,
+        "title": "अध्याय 7: सारांश",
+        "timestamp": "00:44"
+      }
+    ]
+  },
+  {
+    "moduleId": "11-diagnostics-acute-care",
+    "language": "hi",
+    "mp4Path": "/Users/shatrughnaambhore/.gemini/antigravity/brain/362d7226-3403-4785-a4a7-ed695ea5dbdd/training-videos/11-diagnostics-acute-care-hi.mp4",
+    "srtPath": "/Users/shatrughnaambhore/CompileCare/HeapCare.Doc/training/subtitles/11-diagnostics-acute-care-hi.srt",
+    "hasVideo": true,
+    "hasAudio": true,
+    "durationSec": 50.24,
+    "sizeBytes": 969492,
+    "status": "PASS",
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "अध्याय 1: जांच और आपातकालीन देखभाल",
+        "timestamp": "00:00"
+      },
+      {
+        "chapter": 2,
+        "title": "अध्याय 2: लॉगिन और नेविगेशन",
+        "timestamp": "00:09"
+      },
+      {
+        "chapter": 3,
+        "title": "अध्याय 3: अपरिवर्तनीय रिपोर्ट और सुरक्षा गेट",
+        "timestamp": "00:14"
+      },
+      {
+        "chapter": 4,
+        "title": "अध्याय 4: व्यावहारिक सुरक्षा गेट प्रक्रिया",
+        "timestamp": "00:25"
+      },
+      {
+        "chapter": 5,
+        "title": "अध्याय 5: सामान्य गलतियां",
+        "timestamp": "00:31"
+      },
+      {
+        "chapter": 6,
+        "title": "अध्याय 6: दैनिक संचालन",
+        "timestamp": "00:38"
+      },
+      {
+        "chapter": 7,
+        "title": "अध्याय 7: सारांश",
+        "timestamp": "00:43"
+      }
+    ]
+  }
+]
