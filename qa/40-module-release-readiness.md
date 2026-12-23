@@ -20,3 +20,8 @@
    - `M22` (HR & Payroll), `M23` (Patient Portal & `HeapCare.Mobile`), `M38` (AI Ops), `M39` (Smart Hospital IoT) remain server-enforced disabled (`409 Conflict`) unless `TenantEntitlement.ActivationGateStatus == "Approved"`.
 4. **Finance, DR & Usability Gates:**
    - GST/statutory invoicing approval (M17/M19), live offsite PITR DR drill (M37), and manual hospital accessibility/usability evaluation (M40).
+
+
+## 2026-12-23 Pre-Commercial Technical Readiness Update
+- **Technical Controls Delivered (`HeapCare.Api #248`, `HeapCare.Web #365`):** Fail-closed governance approvals & audit trail, terminology licensing gate, IPD configurable policy, 7-state clinician credential constants, retention dry-run & legal-hold enforcement, `DEMO — NOT A TAX INVOICE` invoice/receipt watermarking, provider-neutral KMS abstraction (`IKeyManagementService`), `HeapCare.Database` local synthetic encrypted backup/PITR rehearsal (`3.426s`), security/KMS package (`qa/pre-commercial-security-kms-assessment-package-2026-12-23.md`), and offsite DR runbook (`qa/offsite-dr-and-synthetic-rehearsal-runbook-2026-12-23.md`).
+- **External Approvals Still Pending:** All external clinical, legal, licensing, GST, KMS, penetration-test, offsite DR, and hospital-usability gates above remain required before production operation.

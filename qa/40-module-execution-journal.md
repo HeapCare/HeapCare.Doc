@@ -111,3 +111,11 @@ This journal records repository-backed execution checkpoints. The feature regist
 2. Add real-Keycloak/browser cross-hospital acceptance for the new M14/M20 workspaces before treating the slices as broader acceptance-ready.
 3. Keep the master issue #268 aligned with each evidence checkpoint while preserving historical context.
 4. Continue the next safe vertical slice only after the clinical, privacy, legal, commercial, and production approval gates remain explicit.
+
+
+## 2026-12-23 Pre-Commercial Governance & Technical Readiness Checkpoint
+- `HeapCare.Api #248`: Implemented `GovernanceApprovalRecord` + fail-closed validation + immutable audit trail, `TerminologyReleaseLicense` content-import gate, `HospitalIpdPolicy` defaults, 7-state clinician credential constants, `PrivacyNoticeTemplate` + `RetentionPolicyRule` + dry-run/legal-hold disposal gate, inactive-by-default `HospitalTaxProfile` + `DEMO — NOT A TAX INVOICE` watermark, and `IKeyManagementService` with two-person recovery custody (`PreCommercialGovernanceApiTests` `1/1` PostgreSQL 16 + `HeapCare.UnitTests` `42/42`).
+- `HeapCare.Web #365`: Enforced `DEMO — NOT A TAX INVOICE` on operational invoices and payment receipts (`65/65` Vitest files, `618/618` tests, contrast checks, and `tsc -b && vite build` passed).
+- `HeapCare.OtpService`: Verified `5/5` security tests (`SecurityHoldActive` preserved).
+- `HeapCare.Database`: Executed `verify-encrypted-local.sh` synthetic encrypted backup & PITR rehearsal (`3.426s` total, passed).
+- `HeapCare.Doc #353`: Added `qa/pre-commercial-security-kms-assessment-package-2026-12-23.md` and `qa/offsite-dr-and-synthetic-rehearsal-runbook-2026-12-23.md`.
