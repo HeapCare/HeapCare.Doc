@@ -1,5 +1,8 @@
 # HeapCare 40-Module Release Readiness Assessment
 
+
+> **Pre-commercial Product Owner baseline (2026-12-23):** HeapCare is currently a standalone software product with no registered legal entity, GSTIN, or hospital partner. Product-level engineering defaults are recorded separately from external approvals. See the [Pre-Commercial Governance Baseline](../product/governance/pre-commercial-governance-baseline-2026-12-23.md) and [Pre-Commercial Approval & Evidence Register](pre-commercial-approval-evidence-register-2026-12-23.md). Do not interpret Product Owner decisions as hospital, legal, clinical, licensing, tax, independent security, or accessibility approval.
+
 **Assessment Date:** 2026-12-22
 **Overall Programme Status:** Technical implementation across **M01–M40** and all **11 repositories** is complete with PostgreSQL integration tests, Vitest suites, EF Core migrations, CodeQL, and Docker/Keycloak CI acceptance (`HeapCare.Local` runs `#51000715988`, `#51050466747`, and `#51057208423`). Standards-based governance decisions (`HeapCare.Doc #350`), ADR-022 ICD-10/SNOMED-CT structured diagnoses (`HeapCare.Api #245`, `HeapCare.Web #361`), and `#200` governed IPD permission unlock (`IsAssignable: true`, excluded from default `SystemRoles`) are merged to `main`. **Production deployment remains gated** on the external hospital, clinical, privacy, financial, DR, and security sign-offs below.
 
