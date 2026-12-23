@@ -1,12 +1,17 @@
 # HeapCare Master Feature Register
 
-**Baseline:** 2026-12-21
+**Baseline:** 2026-12-23
 **Authority:** [Enterprise Master Product Roadmap](enterprise-master-roadmap.md)  
 **Master tracker:** [HeapCare.Doc #268](https://github.com/HeapCare/HeapCare.Doc/issues/268)
 
-## Evidence-based progress snapshot — 21 December 2026
+## Evidence-based progress snapshot — 23 December 2026
 
-The 40-module register currently reports **13 Partial, 25 Planned, and 2 Deferred / optional**. No broad module group is marked `Implemented — verified`. These counts are module maturity labels, not feature completion percentages.
+Across all **40 modules / 109 atomic feature rows**:
+- **35 modules (M01–M21, M25–M37, M40):** Technical vertical slices implemented and verified across API, PostgreSQL migrations, Web UI, unit/integration tests, CodeQL, and `HeapCare.Local` real-Keycloak Docker acceptance (**87.5% technical verification**; external hospital, clinical, privacy, finance, DR, and manual M40 usability sign-off gates remain open).
+- **4 modules (`M22`, `M23`, `M38`, `M39`):** Server-enforced **Activation Gated (`409 Conflict`)** with technical & SDK foundations (`Wave4EcosystemService`, `HeapCare.Mobile #5`) implemented and tested.
+- **1 module (`M24` — `HeapCare.OtpService`):** **Security Hold** active (`HeapCare.OtpService #4` implements CSPRNG + keyed HMAC-SHA256 + atomic consumption + `OtpSecurityHoldOptions` block; live delivery remains blocked pending SMTP credential revocation confirmation).
+
+See [40-Module Acceptance Matrix](../qa/40-module-acceptance-matrix.md), [40-Module Release Readiness](../qa/40-module-release-readiness.md), and [M40 Manual Acceptance Checklist](../qa/m40-manual-hospital-acceptance-checklist.md).
 
 ### 21 December 2026 execution delta — bounded M14, M20, M37 and M40 slices
 
