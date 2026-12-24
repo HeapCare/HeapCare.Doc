@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:09,192
+Hi! Now let's see how inpatient admissions and beds are managed under dual-control governance. Let's sign in.
+
+2
+00:00:09,192 --> 00:00:12,960
+Signing in to open the IPD workspace.
+
+3
+00:00:12,960 --> 00:00:24,288
+First we check Admission decisions where doctor-recommended IPD requests arrive. Approving a request creates the inpatient episode without auto-assigning a bed.
+
+4
+00:00:24,288 --> 00:00:37,320
+Then on the Bed operational board, we manage Available, Reserved, Occupied, Cleaning, Blocked, and OutOfService states—and any blocked-bed override requires a written reason.

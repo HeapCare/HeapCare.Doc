@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:07,728
+Hi! Now let's look at what a Hospital Administrator does day to day. Let's sign in.
+
+2
+00:00:07,728 --> 00:00:11,544
+Entering the Hospital Administrator workspace.
+
+3
+00:00:11,544 --> 00:00:25,608
+First, I'll open Roles and permissions. Here you can create custom roles like Asset Manager or IPD Coordinator—notice that creating a role never automatically grants you clinical signing rights.
+
+4
+00:00:25,608 --> 00:00:40,512
+Next, let's check our Hospital operations menus for assets, procurement, break-glass security, DPDP privacy consents, and NABH quality metrics. Everything is audited automatically.

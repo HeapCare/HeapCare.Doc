@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:12,864
+Hi everyone! This is one of the busiest desks in the hospital—Reception and Billing. Let's sign in as our Patient Registrar and walk through a real patient visit.
+
+2
+00:00:12,864 --> 00:00:16,080
+I'm signing in with the registrar account.
+
+3
+00:00:16,080 --> 00:00:31,752
+Watch what happens first: I'm on Patient desk. Before registering anyone new, I select our Hospital and Working Department, type a patient name into the Search box, and click Search patients to prevent duplicates.
+
+4
+00:00:31,752 --> 00:00:45,960
+Now let's open Register a patient to see the demographic fields, then check Appointments and Arrival queue for OPD tokens, and finally open Billing and payments where we issue a clean Invoice and print the Payment Receipt.

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:10,008
+Hello Nurses! Let's walk through the Nursing and Medication Administration Record, or MAR, workflow. Click Sign in.
+
+2
+00:00:10,008 --> 00:00:13,536
+Signing in to the clinical ward workspace.
+
+3
+00:00:13,536 --> 00:00:24,792
+After selecting your Hospital and Ward, open Nursing & MAR. You review the ward census, log vitals observations, and complete SBAR shift handovers.
+
+4
+00:00:24,792 --> 00:00:34,944
+Before recording any MAR dose, you must confirm patient identity—keeping nursing administration safely separated from pharmacy dispensing.

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:09,480
+Hello Doctors! Let's walk through an outpatient consultation in HeapCare from start to finish. Let's click Sign in.
+
+2
+00:00:09,480 --> 00:00:12,960
+I'll sign in with my ClinicalUser account.
+
+3
+00:00:12,960 --> 00:00:29,208
+Here we are in Clinical worklist! First, I select my Hospital and Working Department on the right. Notice how the queue only shows Token numbers—patient identity stays protected until I click Open encounter.
+
+4
+00:00:29,208 --> 00:00:47,040
+Once inside the consultation, you confirm patient identity, review allergies and visit history, add ICD-10 or SNOMED CT diagnoses, write your e-prescription, and click Review and sign. Signed notes are immutable and audited!

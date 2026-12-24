@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:11,040
+Welcome to our Diagnostics and Acute Care walkthrough covering Lab, Radiology, Blood Bank, Emergency, OT, ICU, and Specialty clinics.
+
+2
+00:00:11,040 --> 00:00:15,696
+Signing in to access departmental clinical support tools.
+
+3
+00:00:15,696 --> 00:00:35,352
+Inside Diagnostics & Acute Care, Lab and Radiology teams verify immutable reports and attach DICOM Study UIDs. Notice our hard safety gates: Blood Bank blocks unit issue without a Crossmatch, and OT blocks surgery start without a WHO Surgical Safety Checklist.
+
+4
+00:00:35,352 --> 00:00:46,752
+Emergency triage, ICU APACHE/SOFA flowsheets, and Specialty dialysis or oncology sessions are all tracked under the same hospital-scoped audit trail.

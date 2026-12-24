@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:12,000
+Hi everyone! In this final role walkthrough, let's see how HeapCare handles biomedical assets, procurement, insurance claims, and GL accounting.
+
+2
+00:00:12,000 --> 00:00:15,888
+Signing in to the hospital operations workspace.
+
+3
+00:00:15,888 --> 00:00:33,168
+In Assets, you track equipment service history, preventive maintenance work orders, and calibration certificates. In Procurement, requisitions flow to vendor quotations, maker-checker Purchase Orders, and GRN stock inspections.
+
+4
+00:00:33,168 --> 00:00:43,488
+Finally, Insurance and Accounting enforce claim caps and balanced double-entry journals where Debit must equal Credit. Thanks for watching!

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:08,160
+Welcome! Let's walk through the Tenant Administrator's daily workflow. Click Sign in to begin.
+
+2
+00:00:08,160 --> 00:00:11,688
+Logging in to our organization workspace.
+
+3
+00:00:11,688 --> 00:00:25,464
+As Tenant Admin, I'll open Team access. Watch how I can view active staff memberships, filter by hospital scope, and prepare an invitation without ever touching patient clinical records.
+
+4
+00:00:25,464 --> 00:00:35,232
+Now let's click Facility and beds to check our hospital sites and departments. Everything stays neatly scoped to our organization.

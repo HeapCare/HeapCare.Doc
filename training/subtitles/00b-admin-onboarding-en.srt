@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:09,864
+Hello! If you are setting up a new hospital in HeapCare for the first time, this walkthrough is for you. Let's sign in first.
+
+2
+00:00:09,864 --> 00:00:16,920
+I'm signing in with my Administrator account so we can configure the hospital structure and staff access.
+
+3
+00:00:16,920 --> 00:00:29,448
+First, let's click Facility and beds on the left. Here you select your hospital and verify or add your departments, wards, rooms, and beds before patients arrive.
+
+4
+00:00:29,448 --> 00:00:46,728
+Next, let's open Team access and Roles and permissions. From here you invite new staff, scope them to a specific hospital or department, and keep clinical credentialing separated under medical review. That's all you need to get started!

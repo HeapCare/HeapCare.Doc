@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:10,008
+Hi Pharmacists! Today I'll show you how signed prescriptions flow into Pharmacy for FEFO dispensing. Let's sign in.
+
+2
+00:00:10,008 --> 00:00:13,632
+Logging in to inspect the pharmacy hand-off queue.
+
+3
+00:00:13,632 --> 00:00:26,712
+In the Pharmacy workspace, you acknowledge or reject incoming e-prescription hand-offs, select batches using First-Expired First-Out (FEFO), and record full or partial dispenses.
+
+4
+00:00:26,712 --> 00:00:35,088
+Negative stock is blocked automatically, and you can log pharmacist interventions or batch recalls with full audit history.

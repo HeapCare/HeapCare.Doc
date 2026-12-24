@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:13,536
+Hi everyone, welcome to HeapCare! Today I'll give you a quick, hands-on tour of how our hospital system works. Let's start right here on the sign-in screen and click Sign in.
+
+2
+00:00:13,536 --> 00:00:23,232
+Notice we're on the secure Keycloak login page. I'll enter my username and password and click Sign In to open my hospital workspace.
+
+3
+00:00:23,232 --> 00:00:40,512
+Great, we're logged in! Look at the top right bar: you can switch your Organization, Hospital, and Working Department here. Right next to it is the Change password button and the Language switcher for English, Hindi, and Marathi.
+
+4
+00:00:40,512 --> 00:00:57,864
+On the left sidebar, you only see the sections allowed for your role. As I click through Today's work, Hospital setup, and Team access, notice how fast and clean every workspace loads. Remember to click Sign out when you finish your shift!

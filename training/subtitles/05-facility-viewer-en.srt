@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:10,656
+Hi! If you have a Facility Viewer account, your job is read-only inspection and auditing. Let's sign in to see what that looks like.
+
+2
+00:00:10,656 --> 00:00:14,112
+Signing in to check the read-only dashboard.
+
+3
+00:00:14,112 --> 00:00:24,480
+On Today's work, look at the Hospital setup checklist at the bottom. You can review which departments are configured and open the read-only structure.
+
+4
+00:00:24,480 --> 00:00:35,760
+Here in Facility and beds, you can inspect the setup safely—any edit, patient search, or billing action is automatically blocked with 403 Forbidden.
