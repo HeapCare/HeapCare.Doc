@@ -1,34 +1,15 @@
 1
-00:00:00,000 --> 00:00:07,730
-Chapter 1: Read-Only Audit Role
-The Facility Viewer provides read-only visibility into hospital structure and setup readiness without modification privileges.
+00:00:00,000 --> 00:00:10,656
+Hi! If you have a Facility Viewer account, your job is read-only inspection and auditing. Let's sign in to see what that looks like.
 
 2
-00:00:07,730 --> 00:00:11,696
-Chapter 2: Login & Dashboard
-Sign in and review Today's work and the Hospital setup checklist.
+00:00:10,656 --> 00:00:14,112
+Signing in to check the read-only dashboard.
 
 3
-00:00:11,696 --> 00:00:20,578
-Chapter 3: What Is Visible & What Is Restricted
-You can inspect visible departments and wards, while all create, edit, patient, clinical, and billing actions remain blocked.
+00:00:14,112 --> 00:00:24,480
+On Today's work, look at the Hospital setup checklist at the bottom. You can review which departments are configured and open the read-only structure.
 
 4
-00:00:20,578 --> 00:00:24,580
-Chapter 4: Practical Inspection Walkthrough
-Review the hospital setup checklist and department list cleanly.
-
-5
-00:00:24,580 --> 00:00:32,182
-Chapter 5: Understanding 403 Restrictions
-If an operation shows a permission restriction, it is enforced server-side to protect clinical and financial integrity.
-
-6
-00:00:32,182 --> 00:00:35,685
-Chapter 6: Daily Review Routine
-Inspect structural readiness and sign out when finished.
-
-7
-00:00:35,685 --> 00:00:40,073
-Chapter 7: Summary
-You now know how to review hospital structure safely in read-only mode.
+00:00:24,480 --> 00:00:35,760
+Here in Facility and beds, you can inspect the setup safely—any edit, patient search, or billing action is automatically blocked with 403 Forbidden.

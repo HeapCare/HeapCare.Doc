@@ -1,34 +1,15 @@
 1
-00:00:00,000 --> 00:00:07,835
-Chapter 1: Structural Management Role
-The Facility Manager maintains the physical structure of the hospital: departments, wards, rooms, and beds.
+00:00:00,000 --> 00:00:09,216
+Hello! Today I'll show you how a Facility Manager sets up and checks hospital departments, wards, rooms, and beds.
 
 2
-00:00:07,835 --> 00:00:13,716
-Chapter 2: Accessing Facility & Beds
-Sign in, select your Hospital, and open Hospital operations → Facility and beds.
+00:00:09,216 --> 00:00:12,384
+Let's sign in and select our hospital.
 
 3
-00:00:13,716 --> 00:00:20,325
-Chapter 3: Departments, Wards, Rooms & Beds
-Add or update departments, configure ward capacities, and maintain room and bed records cleanly.
+00:00:12,384 --> 00:00:25,968
+I'm clicking Facility and beds now. Watch how we can inspect existing departments, scroll down to wards and rooms, and check bed availability—all without seeing any patient data.
 
 4
-00:00:20,325 --> 00:00:25,558
-Chapter 4: Practical Structure Update
-Inspect existing departments and wards and confirm updates persist accurately.
-
-5
-00:00:25,558 --> 00:00:33,216
-Chapter 5: Strict Non-Clinical Boundary
-Facility Managers receive 403 Forbidden on patient search, clinical notes, billing, and audit routes.
-
-6
-00:00:33,216 --> 00:00:37,600
-Chapter 6: Daily Operations
-Keep ward and bed inventory accurate before morning admissions begin.
-
-7
-00:00:37,600 --> 00:00:44,996
-Chapter 7: Summary
-You can now manage hospital departments, wards, rooms, and beds without risking clinical data exposure.
+00:00:25,968 --> 00:00:34,320
+Everything is clean and structured. Remember, Facility Managers cannot open clinical notes or billing.

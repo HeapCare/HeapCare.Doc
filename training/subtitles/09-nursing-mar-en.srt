@@ -1,34 +1,15 @@
 1
-00:00:00,000 --> 00:00:12,922
-Chapter 1: Ward Nursing & Medication Safety
-Nursing staff monitor admitted ward patients, document nursing assessments and care plans, record vitals flowsheets, complete SBAR shift handovers, and administer medications in MAR.
+00:00:00,000 --> 00:00:10,008
+Hello Nurses! Let's walk through the Nursing and Medication Administration Record, or MAR, workflow. Click Sign in.
 
 2
-00:00:12,922 --> 00:00:19,606
-Chapter 2: Opening the Nursing Workspace
-Sign in with nursing permissions, select your Hospital and Ward/Department, and open Nursing & MAR.
+00:00:10,008 --> 00:00:13,536
+Signing in to the clinical ward workspace.
 
 3
-00:00:19,606 --> 00:00:32,129
-Chapter 3: Assessments, Vitals, SBAR & Identity-Confirmed MAR
-Select the admitted patient, record vitals observations, log SBAR handover notes at shift change, and confirm patient identity before recording any MAR administration or exception.
+00:00:13,536 --> 00:00:24,792
+After selecting your Hospital and Ward, open Nursing & MAR. You review the ward census, log vitals observations, and complete SBAR shift handovers.
 
 4
-00:00:32,129 --> 00:00:37,072
-Chapter 4: Practical Ward Shift Scenario
-Verify how MAR tracks administered doses separately from pharmacy dispensing.
-
-5
-00:00:37,072 --> 00:00:45,045
-Chapter 5: Common Mistakes & Restrictions
-Never skip patient identity confirmation on MAR. Nurses cannot alter signed doctor prescriptions or dispense pharmacy stock.
-
-6
-00:00:45,045 --> 00:00:50,268
-Chapter 6: Daily Shift Handover Routine
-Update all pending vitals and complete your SBAR handover before signing out.
-
-7
-00:00:50,268 --> 00:00:55,794
-Chapter 7: Summary
-You are ready to deliver accurate, identity-verified ward nursing care in HeapCare.
+00:00:24,792 --> 00:00:34,944
+Before recording any MAR dose, you must confirm patient identity—keeping nursing administration safely separated from pharmacy dispensing.

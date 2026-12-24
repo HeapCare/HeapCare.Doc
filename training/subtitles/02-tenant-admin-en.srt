@@ -1,34 +1,15 @@
 1
-00:00:00,000 --> 00:00:11,306
-Chapter 1: Role & Organization Scope
-The Tenant Administrator manages hospitals, physical FacilitySite campuses, staff invitations, memberships, and workflow SLA rules within a single organization.
+00:00:00,000 --> 00:00:08,160
+Welcome! Let's walk through the Tenant Administrator's daily workflow. Click Sign in to begin.
 
 2
-00:00:11,306 --> 00:00:18,047
-Chapter 2: Login & Context
-Sign in and confirm your organization badge. Navigate between Team access and Facility and beds.
+00:00:08,160 --> 00:00:11,688
+Logging in to our organization workspace.
 
 3
-00:00:18,047 --> 00:00:28,538
-Chapter 3: Sites, Invitations & Scoped Roles
-Create or update care facilities and physical sites, send or revoke staff invitations, and assign non-clinical system roles scoped to specific hospitals.
+00:00:11,688 --> 00:00:25,464
+As Tenant Admin, I'll open Team access. Watch how I can view active staff memberships, filter by hospital scope, and prepare an invitation without ever touching patient clinical records.
 
 4
-00:00:28,538 --> 00:00:34,728
-Chapter 4: Practical Staff Invitation Scenario
-Open Team access, review existing memberships, and verify hospital-scoped assignments.
-
-5
-00:00:34,728 --> 00:00:45,460
-Chapter 5: Security Boundaries
-Tenant Administrators are denied patient records, clinical charts, billing ledgers, hospital deletion, and direct ClinicalUser grants without medical governance.
-
-6
-00:00:45,460 --> 00:00:50,112
-Chapter 6: Daily Operations
-Check pending staff invitations and SLA alerts daily, then sign out.
-
-7
-00:00:50,112 --> 00:00:55,360
-Chapter 7: Summary
-You are ready to administer your organization's facilities and staff access safely.
+00:00:25,464 --> 00:00:35,232
+Now let's click Facility and beds to check our hospital sites and departments. Everything stays neatly scoped to our organization.

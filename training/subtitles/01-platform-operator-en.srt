@@ -1,34 +1,15 @@
 1
-00:00:00,000 --> 00:00:12,862
-Chapter 1: Role & Control-Plane Scope
-The Platform Operator manages tenant provisioning, lifecycle transitions, Keycloak account controls, commercial subscriptions, and module activation gates without accessing patient records.
+00:00:00,000 --> 00:00:10,128
+Hi there! In this demo, I'm acting as a Platform Operator who manages multi-tenant onboarding. Let's click Sign in.
 
 2
-00:00:12,862 --> 00:00:23,086
-Chapter 2: Login & Platform Navigation
-Sign in as a Platform Operator. Notice the sidebar only displays Platform control-plane pages; clinical and patient menus are intentionally absent.
+00:00:10,128 --> 00:00:13,776
+I'll log in with the platform operator account.
 
 3
-00:00:23,086 --> 00:00:38,035
-Chapter 3: Tenant Lifecycle & Entitlements
-Create a new tenant in Provisioning state, issue the initial Tenant Administrator invitation, activate the tenant once accepted, and keep M22, M23, M38, and M39 gated until approved.
+00:00:13,776 --> 00:00:29,112
+Look at the sidebar: Platform Operators only see Tenant lifecycle and platform controls—patient charts and billing are completely hidden for privacy. Let's inspect the tenants list and check module activation gates.
 
 4
-00:00:38,035 --> 00:00:44,662
-Chapter 4: Practical Provisioning Scenario
-Inspect active tenants, review entitlement statuses, and verify observability health metrics.
-
-5
-00:00:44,662 --> 00:00:51,660
-Chapter 5: Common Mistakes & Boundaries
-Never attempt to bypass tenant isolation or enable restricted modules without documented approval evidence.
-
-6
-00:00:51,660 --> 00:00:59,343
-Chapter 6: Daily Operations
-Monitor tenant onboarding requests, review platform telemetry, and sign out after completing control-plane work.
-
-7
-00:00:59,343 --> 00:01:05,612
-Chapter 7: Summary
-You can now safely provision and govern HeapCare tenants while maintaining strict privacy boundaries.
+00:00:29,112 --> 00:00:42,768
+Here we can provision a new tenant, issue the initial Tenant Admin invite, and verify that restricted modules like HR, Patient Portal, AI, and IoT stay safely gated until approved.
